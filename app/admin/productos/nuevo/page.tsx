@@ -445,7 +445,7 @@ export default function NuevoProductoPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0] flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
             <div className="w-20 h-20 border-4 border-purple-200 rounded-full animate-spin"></div>
@@ -463,11 +463,11 @@ export default function NuevoProductoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0]">
       {/* Hero Header */}
       <div className="relative overflow-hidden">
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-green-600 via-emerald-600 to-teal-600"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#c82757] via-[#d4607a] to-[#e87eb2]"></div>
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -502,7 +502,7 @@ export default function NuevoProductoPage() {
             transition={{ delay: 0.1, duration: 0.5 }}
           >
             <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl">
-              <CardHeader className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-t-2xl p-4 sm:p-6">
+              <CardHeader className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] text-white rounded-t-2xl p-4 sm:p-6">
                 <CardTitle className="flex items-center gap-3 text-lg sm:text-xl font-bold">
                   <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                     <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -636,7 +636,7 @@ export default function NuevoProductoPage() {
                                   id={`size-${size}`}
                                   checked={newProduct.sizes.includes(size)}
                                   onCheckedChange={(checked) => handleSizeChange(size, checked as boolean)}
-                                  className="border-2 border-gray-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                                  className="border-2 border-gray-400 data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                                 />
                                 <label htmlFor={`size-${size}`} className="text-xs font-semibold text-gray-800 cursor-pointer">
                                   {size}
@@ -656,7 +656,7 @@ export default function NuevoProductoPage() {
                                   id={`size-${size}`}
                                   checked={newProduct.sizes.includes(size)}
                                   onCheckedChange={(checked) => handleSizeChange(size, checked as boolean)}
-                                  className="border-2 border-gray-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                                  className="border-2 border-gray-400 data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                                 />
                                 <label htmlFor={`size-${size}`} className="text-xs font-semibold text-gray-800 cursor-pointer">
                                   {size}
@@ -676,7 +676,7 @@ export default function NuevoProductoPage() {
                                   id={`size-${size}`}
                                   checked={newProduct.sizes.includes(size)}
                                   onCheckedChange={(checked) => handleSizeChange(size, checked as boolean)}
-                                  className="border-2 border-gray-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                                  className="border-2 border-gray-400 data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                                 />
                                 <label htmlFor={`size-${size}`} className="text-xs font-semibold text-gray-800 cursor-pointer">
                                   {size}
@@ -696,7 +696,7 @@ export default function NuevoProductoPage() {
                                   id={`size-${size}`}
                                   checked={newProduct.sizes.includes(size)}
                                   onCheckedChange={(checked) => handleSizeChange(size, checked as boolean)}
-                                  className="border-2 border-gray-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                                  className="border-2 border-gray-400 data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                                 />
                                 <label htmlFor={`size-${size}`} className="text-xs font-semibold text-gray-800 cursor-pointer">
                                   {size}
@@ -712,14 +712,14 @@ export default function NuevoProductoPage() {
                             <p className="text-xs font-semibold text-gray-600 mb-2">TALLAS PERSONALIZADAS ⭐</p>
                             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                               {customSizes.map(size => (
-                                <div key={`custom-${size}`} className="flex items-center space-x-2 p-2 bg-green-50 rounded-lg hover:bg-green-100 transition-colors border border-green-200">
+                                <div key={`custom-${size}`} className="flex items-center space-x-2 p-2 bg-[#f8eff0] rounded-lg hover:bg-[#f5e0e3] transition-colors border border-[#c82757]">
                                   <Checkbox
                                     id={`size-custom-${size}`}
                                     checked={newProduct.sizes.includes(size)}
                                     onCheckedChange={(checked) => handleSizeChange(size, checked as boolean)}
-                                    className="border-2 border-green-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                                    className="border-2 border-[#c82757] data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                                   />
-                                  <label htmlFor={`size-custom-${size}`} className="text-xs font-semibold text-green-800 cursor-pointer">
+                                  <label htmlFor={`size-custom-${size}`} className="text-xs font-semibold text-[#c82757] cursor-pointer">
                                     {size} ⭐
                                   </label>
                                 </div>
@@ -831,7 +831,7 @@ export default function NuevoProductoPage() {
                         id="active"
                         checked={newProduct.active}
                         onCheckedChange={(checked) => setNewProduct(prev => ({ ...prev, active: checked as boolean }))}
-                        className="border-2 border-gray-400 data-[state=checked]:bg-emerald-600 data-[state=checked]:border-emerald-600 data-[state=checked]:text-white"
+                        className="border-2 border-gray-400 data-[state=checked]:bg-[#c82757] data-[state=checked]:border-[#c82757] data-[state=checked]:text-white"
                       />
                       <label htmlFor="active" className="text-sm font-semibold text-gray-800 cursor-pointer">
                         Producto Activo
@@ -866,7 +866,7 @@ export default function NuevoProductoPage() {
                   <Button 
                     onClick={handleCreateProduct}
                     disabled={creating || uploadingImages}
-                    className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold w-full sm:w-auto"
+                    className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold w-full sm:w-auto"
                   >
                     {creating || uploadingImages ? (
                       <>
