@@ -322,7 +322,7 @@ export default function PreciosPage() {
         {message && (
           <div className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${
             message.type === 'success' 
-              ? 'bg-green-50 text-green-800 border border-green-200' 
+              ? 'bg-[#f8eff0] text-[#c82757] border border-[#c82757]' 
               : 'bg-red-50 text-red-800 border border-red-200'
           }`}>
             {message.type === 'success' ? (
@@ -385,7 +385,7 @@ export default function PreciosPage() {
                             onClick={() => setOperation('increase')}
                             className={`w-full sm:flex-1 py-3 rounded-xl transition-all duration-300 font-medium ${
                               operation === 'increase' 
-                                ? 'bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl' 
+                                ? 'bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white shadow-lg hover:shadow-xl' 
                                 : 'bg-white border-gray-300 hover:bg-gray-50 hover:shadow-md'
                             }`}
                           >
@@ -470,7 +470,7 @@ export default function PreciosPage() {
                               applyPriceChanges()
                             }} 
                             disabled={loading}
-                            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+                            className="w-full bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                           >
                             {loading ? 'Actualizando...' : 'Aplicar Cambios'}
                           </Button>
