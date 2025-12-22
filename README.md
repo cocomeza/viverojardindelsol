@@ -13,8 +13,8 @@ Plataforma e-commerce moderna para Boutique Local, tienda de ropa con catálogo 
 ### 1. Instalación
 
 ```bash
-git clone https://github.com/tu-usuario/tiendaderopazingaritokidsmayorista.git
-cd tiendaderopazingaritokidsmayorista
+git clone https://github.com/cocomeza/boutiquelocal-demo.git
+cd boutiquelocal-demo
 npm install
 ```
 
@@ -112,7 +112,7 @@ Abre [http://localhost:3000](http://localhost:3000)
 ## 📁 Estructura del Proyecto
 
 ```
-tiendaderopazingaritokidsmayorista/
+boutiquelocal-demo/
 ├── app/                    # Next.js App Router
 │   ├── (public)/          # Rutas públicas
 │   ├── admin/             # Panel administrativo
@@ -239,7 +239,6 @@ El proyecto incluye:
 ### Versión Actual (Enero 2025)
 - ✅ **Carrito sin restricciones**: Los usuarios pueden agregar productos sin estar autenticados
 - ✅ **Pedidos sin login**: Envío de pedidos por WhatsApp sin necesidad de cuenta
-- ✅ **Marca actualizada**: Cambio completo de "Zingarito Kids" a "Boutique Local"
 - ✅ **Paleta de colores**: Nueva paleta personalizada (Maroon Flush, Dawn Pink, Mirage, Carissma)
 - ✅ **WhatsApp actualizado**: Nuevo número 0340 753-2790
 - ✅ **Sin límites de compra**: Eliminada la restricción de cantidad mínima
@@ -259,15 +258,7 @@ Todos los derechos reservados © 2025 Boutique Local
 **Botón Creativo**
 - 🌐 Website: [botoncreativo.onrender.com](https://botoncreativo.onrender.com/)
 
----
 
-## 🎉 Agradecimientos
 
-- Supabase por el backend
-- Vercel por el hosting
-- Next.js por el framework
-- shadcn/ui por los componentes
 
----
 
-**Hecho con ❤️ para Boutique Local**
