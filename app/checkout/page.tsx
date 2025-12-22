@@ -46,12 +46,12 @@ export default function CheckoutPage() {
   const [profileData, setProfileData] = useState<any>(null)
   
   const businessInfo: BusinessInfo = {
-    name: "Zingarito Kids",
+    name: "Boutique Local",
     cbu: "0170123456789012345678",
-    alias: "ZINGARITO.KIDS",
-    phone: "+54 340 744-0243",
-    email: "zingaritokids@gmail.com",
-    address: "Argentina"
+    alias: "BOUTIQUE.LOCAL",
+    phone: "0340 753-2790",
+    email: "contacto@boutiquelocal.com",
+    address: "Provincia de Buenos Aires, Argentina"
   }
 
   useEffect(() => {
@@ -81,13 +81,13 @@ export default function CheckoutPage() {
   }
 
   const generateOrderNumber = async () => {
-    // Generar número de pedido: ZK-YYYYMMDD-0001
+    // Generar número de pedido: BL-YYYYMMDD-0001
     const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '')
     
     const { data } = await supabase
       .from('orders')
       .select('order_number')
-      .like('order_number', `ZK-${datePart}-%`)
+      .like('order_number', `BL-${datePart}-%`)
       .order('order_number', { ascending: false })
       .limit(1)
     
@@ -97,7 +97,7 @@ export default function CheckoutPage() {
       counter = parseInt(lastNumber) + 1
     }
     
-    return `ZK-${datePart}-${counter.toString().padStart(4, '0')}`
+    return `BL-${datePart}-${counter.toString().padStart(4, '0')}`
   }
 
   const formatPrice = (price: number) => {
@@ -191,7 +191,7 @@ export default function CheckoutPage() {
       console.log('Generando mensaje WhatsApp con orderNumber:', orderNumber)
       const message = generateWhatsAppMessage(orderNumber)
       console.log('Mensaje generado (sin encode):', decodeURIComponent(message))
-      const whatsappUrl = `https://wa.me/543407440243?text=${message}`
+      const whatsappUrl = `https://wa.me/543407532790?text=${message}`
       
       // Abrir WhatsApp en nueva ventana
       window.open(whatsappUrl, '_blank')
@@ -221,7 +221,7 @@ export default function CheckoutPage() {
     // Nuevo formato de mensaje simplificado
     const message = `Hola 👋, ¿cómo estás?
 
-Acabo de armar mi carrito en la web mayorista.
+Acabo de armar mi carrito en Boutique Local.
 
 📦 Número de pedido: ${orderNumber || 'Pendiente'}
 

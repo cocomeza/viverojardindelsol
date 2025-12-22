@@ -182,8 +182,8 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
       if (numberByTestIdCount > 0) {
         await expect(orderNumberByTestId.first()).toBeVisible({ timeout: 10000 });
       } else {
-        // Fallback: buscar por texto (formato ZK-YYYYMMDD-XXXX)
-        const orderNumberInCard = firstCard.locator('text=/ZK-[0-9]{8}-[0-9]{4}/');
+        // Fallback: buscar por texto (formato BL-YYYYMMDD-XXXX)
+        const orderNumberInCard = firstCard.locator('text=/BL-[0-9]{8}-[0-9]{4}/');
         const numberInCardCount = await orderNumberInCard.count();
         
         if (numberInCardCount > 0) {
@@ -194,8 +194,8 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
         }
       }
     } else {
-      // Buscar números de orden directamente en la página (formato ZK-YYYYMMDD-XXXX)
-      const orderNumbers = page.locator('text=/ZK-[0-9]{8}-[0-9]{4}/');
+      // Buscar números de orden directamente en la página (formato BL-YYYYMMDD-XXXX)
+      const orderNumbers = page.locator('text=/BL-[0-9]{8}-[0-9]{4}/');
       const orderCount = await orderNumbers.count();
       
       if (orderCount > 0) {
@@ -618,7 +618,7 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
         expect(pageContent).toBeTruthy();
         
         // Verificar que contiene información del pedido
-        expect(pageContent).toMatch(/ZINGARITO|Pedido|Producto/i);
+        expect(pageContent).toMatch(/Boutique Local|Pedido|Producto/i);
         
         // Verificar que hay un botón de imprimir en la nueva ventana
         const printButtonInNewPage = newPage.locator('button:has-text("Imprimir"), button:has-text("PDF")');
@@ -660,7 +660,7 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
         const pageContent = await newPage.textContent('body');
         
         // Verificar que contiene elementos clave del pedido
-        expect(pageContent).toMatch(/ZINGARITO/i);
+        expect(pageContent).toMatch(/Boutique Local/i);
         expect(pageContent).toMatch(/Pedido|pedido/i);
         
         // Verificar que tiene tabla de productos o información de productos
@@ -687,7 +687,7 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
     
     if (currentUrl.includes('mis-pedidos')) {
       // Buscar números de orden en la página
-      const orderNumbers = page.locator('text=/ZK-[0-9]{8}-[0-9]{4}/');
+      const orderNumbers = page.locator('text=/BL-[0-9]{8}-[0-9]{4}/');
       const orderCount = await orderNumbers.count();
       
       if (orderCount > 0) {
@@ -705,7 +705,7 @@ test.describe('Sincronización de Estados de Pedidos e Impresión', () => {
           const pageContent = await newPage.textContent('body');
           
           // Verificar que el número de orden aparece en el formato de impresión
-          const hasOrderNumber = pageContent?.match(/ZK-[0-9]{8}-[0-9]{4}/);
+          const hasOrderNumber = pageContent?.match(/BL-[0-9]{8}-[0-9]{4}/);
           expect(hasOrderNumber).toBeTruthy();
           
           await newPage.close();

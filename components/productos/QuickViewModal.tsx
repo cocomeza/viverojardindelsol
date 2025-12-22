@@ -340,19 +340,6 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
   }
 
   const handleAddToCart = () => {
-    if (!isAuthenticated) {
-      toast.error('Debes iniciar sesión para agregar productos al carrito', {
-        description: 'Serás redirigido al inicio de sesión',
-        duration: 3000,
-      })
-      
-      setTimeout(() => {
-        const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/productos'
-        router.push(`/auth/login?redirect=${encodeURIComponent(currentPath)}`)
-      }, 1500)
-      return
-    }
-
     if (hasVariants) {
       if (showSizeOptions && !currentSizeKey) {
         toast.error('Elegí un talle disponible antes de agregar al carrito')
@@ -639,7 +626,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         <div className="col-span-2 space-y-2">
                           <p className="text-sm font-semibold text-gray-700">
                             Talle:{' '}
-                            <span className="text-purple-600">{selectedSizeLabel || 'Elegí'}</span>
+                            <span className="text-pink-600">{selectedSizeLabel || 'Elegí'}</span>
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {sizeOptions.map((size) => {
@@ -654,7 +641,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                                   disabled={disabled}
                                   className={`px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
                                     currentSizeKey === size.key
-                                      ? 'border-purple-600 bg-purple-50 text-purple-600'
+                                      ? 'border-pink-600 bg-pink-50 text-pink-600'
                                       : 'border-gray-200 hover:border-gray-300 text-gray-700'
                                   } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                                   title={`Stock disponible: ${size.totalStock}`}
@@ -672,7 +659,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         <div className="col-span-2 space-y-2">
                           <p className="text-sm font-semibold text-gray-700">
                             Color:{' '}
-                            <span className="text-purple-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
+                            <span className="text-pink-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
                           </p>
                           {disableColorSelection && (
                             <p className="text-xs text-gray-500">Primero seleccioná un talle para ver los colores disponibles.</p>
@@ -690,7 +677,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                                   disabled={disabled}
                                   className={`w-10 h-10 rounded-full border-2 transition-all ${
                                     selectedColorKey === color.key
-                                      ? 'border-purple-600 scale-110 shadow-md'
+                                      ? 'border-[#c82757] scale-110 shadow-md'
                                       : 'border-gray-200 hover-border-gray-300'
                                   } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                                   title={`Stock disponible: ${color.stock}`}
@@ -715,10 +702,10 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                     </div>
 
                     {/* Precios */}
-                    <div className="space-y-2 bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-lg">
+                    <div className="space-y-2 bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-lg">
                       <div className="flex items-center justify-between">
-                        <span className="text-gray-600">Precio Mayorista:</span>
-                        <span className="text-2xl font-bold text-purple-600">
+                        <span className="text-gray-600">Precio:</span>
+                        <span className="text-2xl font-bold text-[#c82757]">
                           ${formatPrice(product.wholesale_price || product.price)}
                         </span>
                       </div>
@@ -758,7 +745,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                     <div className="space-y-3 pt-4">
                       <Button
                         onClick={handleAddToCart}
-                        className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 text-lg"
+                        className="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 text-lg"
                         disabled={availableStock === 0}
                       >
                         <ShoppingCart className="w-5 h-5 mr-2" />

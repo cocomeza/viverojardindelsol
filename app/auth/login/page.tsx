@@ -81,7 +81,7 @@ function LoginPageContent() {
               <div className="w-5"></div> {/* Spacer */}
             </div>
             <p className="text-gray-600 text-sm">
-              Accede a tu cuenta mayorista para continuar
+              Accede a tu cuenta para continuar
             </p>
           </CardHeader>
 

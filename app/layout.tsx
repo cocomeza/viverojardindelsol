@@ -11,27 +11,27 @@ export const viewport: Viewport = {
   maximumScale: 1,
   colorScheme: 'light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#7B3FBD' },
-    { media: '(prefers-color-scheme: dark)', color: '#8B5CF6' },
+    { media: '(prefers-color-scheme: light)', color: '#e97341' },
+    { media: '(prefers-color-scheme: dark)', color: '#d85a2a' },
   ],
 }
 
 export const metadata: Metadata = {
-  title: 'Zingarito Kids - Ventas Mayoristas de Ropa Infantil',
-  description: 'Ventas mayoristas de ropa infantil de diseño sin género desde Villa Ramallo, Buenos Aires. Empresa familiar especializada en comercios mayoristas.',
+  title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
+  description: 'Tienda de ropa minorista en provincia de Buenos Aires. Moda accesible y de calidad para toda la familia. Envíos a domicilio y atención personalizada.',
   keywords: [
-    'zingarito kids',
-    'ropa infantil',
-    'tienda mayorista',
-    'ropa para niños',
-    'ropa para niñas',
-    'mayorista argentina',
-    'villa ramallo',
-    'buenos aires'
+    'tienda de ropa',
+    'ropa provincia',
+    'moda accesible',
+    'ropa familia',
+    'boutique',
+    'buenos aires',
+    'argentina',
+    'comprar ropa online'
   ],
-  authors: [{ name: 'Zingarito Kids' }],
-  creator: 'Zingarito Kids',
-  publisher: 'Zingarito Kids',
+  authors: [{ name: 'Boutique Local' }],
+  creator: 'Boutique Local',
+  publisher: 'Boutique Local',
   formatDetection: {
     email: false,
     address: false,
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Zingarito Kids - Tienda Mayorista de Ropa Infantil',
-    description: 'Tienda mayorista especializada en ropa infantil de calidad. Productos para niños y niñas con compra mínima de 5 unidades.',
+    title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
+    description: 'Tienda de ropa minorista en provincia de Buenos Aires. Moda accesible y de calidad para toda la familia.',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-    siteName: 'Zingarito Kids',
+    siteName: 'Boutique Local',
     images: [
       {
-        url: '/logos/zingarito-kids-color.svg',
+        url: '/logo.svg',
         width: 1200,
         height: 630,
-        alt: 'Zingarito Kids Logo',
+        alt: 'Boutique Local Logo',
       },
     ],
     locale: 'es_AR',
@@ -59,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zingarito Kids - Tienda Mayorista de Ropa Infantil',
-    description: 'Tienda mayorista especializada en ropa infantil de calidad.',
-    images: ['/logos/zingarito-kids-color.svg'],
+    title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
+    description: 'Moda accesible y de calidad para toda la familia en provincia de Buenos Aires.',
+    images: ['/logo.svg'],
   },
   robots: {
     index: true,
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     google: 'tu-google-verification-code',
   },
   category: 'ecommerce',
-  classification: 'Tienda Mayorista',
+  classification: 'Tienda de Ropa',
   referrer: 'origin-when-cross-origin',
   icons: {
     icon: [
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    'msapplication-TileColor': '#7B3FBD',
+    'msapplication-TileColor': '#e97341',
   },
 }
 

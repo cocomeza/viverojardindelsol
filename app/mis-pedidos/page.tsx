@@ -437,7 +437,7 @@ export default function MisPedidosPage() {
         ` : ''}
 
         <div class="footer">
-          <p>Zingarito Kids - Mayorista de Ropa Infantil</p>
+          <p>Boutique Local - Tu tienda de ropa</p>
           <p>Este documento fue generado el ${new Date().toLocaleString('es-AR')}</p>
         </div>
 

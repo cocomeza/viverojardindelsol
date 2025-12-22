@@ -203,7 +203,7 @@ export default function ProductoDetallePage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-pink-600" />
       </div>
     )
   }
@@ -227,9 +227,9 @@ export default function ProductoDetallePage() {
       <div className="bg-white border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-2 text-sm">
-            <Link href="/" className="text-gray-600 hover:text-purple-600">Inicio</Link>
+            <Link href="/" className="text-gray-600 hover:text-pink-600">Inicio</Link>
             <span className="text-gray-400">/</span>
-            <Link href="/productos" className="text-gray-600 hover:text-purple-600">Productos</Link>
+            <Link href="/productos" className="text-gray-600 hover:text-pink-600">Productos</Link>
             <span className="text-gray-400">/</span>
             <span className="text-gray-900 font-medium">Producto</span>
           </div>
@@ -295,7 +295,7 @@ export default function ProductoDetallePage() {
           <div>
             {/* Header */}
             <div className="mb-6">
-              <p className="text-purple-600 font-semibold mb-2">{PRODUCTO_MOCK.categoria}</p>
+              <p className="text-pink-600 font-semibold mb-2">{PRODUCTO_MOCK.categoria}</p>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 {PRODUCTO_MOCK.nombre}
               </h1>
@@ -321,7 +321,7 @@ export default function ProductoDetallePage() {
 
               {/* Precio */}
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-4xl font-bold text-purple-600">
+                <span className="text-4xl font-bold text-pink-600">
                   {formatearPrecio(PRODUCTO_MOCK.precio)}
                 </span>
                 {PRODUCTO_MOCK.precioAnterior && (
@@ -349,7 +349,7 @@ export default function ProductoDetallePage() {
                     onClick={() => setTalleSeleccionado(talle)}
                     className={`w-12 h-12 rounded-lg border-2 font-semibold transition-all ${
                       talleSeleccionado === talle
-                        ? 'border-purple-600 bg-purple-50 text-purple-600'
+                        ? 'border-pink-600 bg-pink-50 text-pink-600'
                         : 'border-gray-200 hover:border-gray-300'
                     }`}
                   >
@@ -431,7 +431,7 @@ export default function ProductoDetallePage() {
             {/* Información adicional */}
             <div className="space-y-3 border-t pt-6">
               <div className="flex items-start gap-3">
-                <Truck className="w-5 h-5 text-purple-600 mt-1" />
+                <Truck className="w-5 h-5 text-pink-600 mt-1" />
                 <div>
                   <p className="font-semibold text-gray-900">Envío a todo el país</p>
                   <p className="text-sm text-gray-600">Entrega estimada en 5-7 días hábiles</p>
@@ -484,7 +484,7 @@ export default function ProductoDetallePage() {
               <ul className="space-y-2">
                 {PRODUCTO_MOCK.cuidados.map((cuidado, index) => (
                   <li key={index} className="flex items-start gap-2">
-                    <span className="text-purple-600 mt-1">•</span>
+                    <span className="text-pink-600 mt-1">•</span>
                     <span className="text-gray-700">{cuidado}</span>
                   </li>
                 ))}
@@ -511,7 +511,7 @@ export default function ProductoDetallePage() {
                     <h3 className="font-semibold text-gray-900 mb-2 hover:text-purple-600">
                       {producto.nombre}
                     </h3>
-                    <p className="text-xl font-bold text-purple-600">
+                    <p className="text-xl font-bold text-pink-600">
                       {formatearPrecio(producto.precio)}
                     </p>
                   </CardContent>

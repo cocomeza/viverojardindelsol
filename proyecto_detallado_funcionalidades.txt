@@ -1,0 +1,79 @@
+Resumen de funcionalidades de la plataforma web “Zingarito Kids Mayorista”
+---------------------------------------------------------------------------
+
+1. Experiencia para clientes (mayoristas)
+   - Catálogo completo de productos con imágenes, precios mayoristas y variantes.
+   - Filtros por categoría/subcategoría y barra de búsqueda.
+   - Carrito persistente (Zustand) con control de cantidades y variantes.
+   - Checkout simplificado para pedidos al por mayor (mínimos y aviso).
+   - Envío del pedido vía WhatsApp con resumen, totales y datos de pago (alias, CBU, medios aceptados).
+   - Registro de usuarios y autenticación (Supabase Auth) con validaciones, recuperar contraseña y sesión persistente.
+   - Perfil de usuario para editar información básica.
+
+2. Panel administrativo (Next.js App Router + Supabase)
+   - Dashboard general con accesos rápidos a gestión de productos, inventario manual y otras acciones clave.
+   - Gestión de productos:
+     • Alta, edición y baja.
+     • Variantes (talles/colores) con stock individual, campos iniciales vacíos para carga rápida.
+     • Eliminación masiva con filtros y respaldo CSV de los productos filtrados.
+   - Inventario:
+     • Vista con filtros rápidos de categorías y buscador (sincronizado con productos).
+     • Acceso directo desde el dashboard y la navbar (sólo para admins).
+     • Registro manual de salidas de stock (`/admin/inventario/descontar`) con:
+       · Búsqueda por nombre/SKU.
+       · Selección de producto y variante.
+       · Ingreso de cantidad y notas.
+       · Actualización automática de stock en producto/variante.
+       · Historial de movimientos guardado en `stock_history`.
+   - Pedidos (`/admin/pedidos`):
+     • Listado con filtros (número, estado, pago, rango de fechas).
+     • Exportación de pedidos filtrados a CSV.
+     • Tarjetas de pedidos con:
+       · Resumen de cliente, total, badges de estado/pago.
+       · Selectores rápidos para cambiar estado del pedido y estado de pago sin abrir modales.
+       · Botón “Ver detalle”.
+     • Modal de detalle con:
+       · Información completa del cliente y del pedido.
+       · Selectores para actualizar estado/pago.
+       · Listado de ítems con cantidades y subtotales.
+       · Totales, descuento y notas.
+   - Clientes (`/admin/clientes`):
+     • Listado filtrable de clientes con estado activo/inactivo.
+     • Modal “Ver pedidos” con:
+       · Selectores rápidos para estado y pago (igual que en pedidos).
+       · Resumen de items y total por pedido.
+       · Botón para ir a la vista completa de pedidos de ese cliente (`/admin/clientes/pedidos`).
+   - Nueva ruta `@admin/clientes/pedidos` que reutiliza la experiencia del panel de pedidos en la sección de clientes (consistencia de navegación).
+
+3. Backend y datos
+   - Supabase Postgres: tablas de productos, variantes, categorías, pedidos, `order_items`, clientes (`profiles`), y `stock_history`.
+   - Row Level Security (RLS) para proteger datos sensibles; vistas y operaciones restringidas a admins.
+   - Scripts SQL provistos para crear tablas y políticas.
+   - Cliente Supabase en frontend (`lib/supabase/client`) con manejo de sesión.
+
+4. UX/UI
+   - Tailwind CSS + shadcn/ui para componentes reutilizables.
+   - Feedback con toasts (`sonner`) en acciones clave (guardado, errores, exportaciones).
+   - Diseño responsive en todas las vistas (grid adaptable, tarjetas, modales).
+   - Iconografía consistente (Lucide) y colores diferenciados por estado.
+
+5. Utilidades adicionales
+   - Exportaciones a CSV: pedidos e inventario masivo.
+   - Limpieza de filtros y estados en paneles administrativos.
+   - Loader visuales en botones mientras se actualiza estado/pago.
+   - Navegación con atajos (`Volver al Admin`, `Home`, acceso a inventario desde navbar para admins).
+
+6. Infraestructura y deploy
+   - Proyecto Next.js 15 con App Router.
+   - Deploy en Vercel con variables de entorno (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, etc.).
+   - Scripts de documentación (`docs`, `scripts-sql`, `tests-docs`) para onboarding rápido.
+   - Tests configurados (Playwright, Jest, lint), listos para correr si se habilitan en CI.
+
+Notas para el cliente:
+----------------------
+- El descuento de stock es manual desde `/admin/inventario/descontar` para evitar errores en pedidos no confirmados.
+- Para mantener el sistema consistente, registrar cada salida de mercadería en esa vista.
+- El panel de pedidos permite cambiar estados en segundos; actualizar pago/entrega allí mantiene al día los reportes.
+- Los respaldos CSV sirven como backup rápido antes de una eliminación masiva.
+
+

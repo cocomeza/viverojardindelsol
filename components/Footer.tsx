@@ -1,9 +1,11 @@
 'use client'
 
+import { MapPin, Clock, Phone, Mail, Instagram } from 'lucide-react'
 import { SocialLinks } from '@/components/ui/social-links'
+import { brandInfo } from '@/lib/brand-config'
+import Link from 'next/link'
 
 export default function Footer() {
-
   return (
     <footer className="relative overflow-hidden">
       {/* Background Pattern */}
@@ -14,45 +16,127 @@ export default function Footer() {
       
       {/* Main Footer Content */}
       <div className="relative">
-
         {/* Main Footer */}
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center">
+        <div className="container mx-auto px-4 py-12 sm:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Brand Section */}
-            <div className="flex items-center justify-center mb-6">
-              <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
-                ZINGARITO
+            <div className="lg:col-span-1">
+              <div className="flex items-center mb-4">
+                <div className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#e87eb2] to-[#c82757]">
+                  Boutique
+                </div>
+                <span className="ml-2 text-xl sm:text-2xl font-extrabold text-[#e87eb2]">Local</span>
               </div>
-              <span className="ml-2 text-2xl font-bold text-purple-400">KIDS</span>
+              <p className="text-gray-300 leading-relaxed mb-6 text-sm sm:text-base">
+                Tu tienda de ropa en provincia de Buenos Aires. 
+                Moda accesible y de calidad para toda la familia.
+              </p>
+              
+              {/* Social Links */}
+              <SocialLinks size="sm" showWhatsApp={true} />
             </div>
-            <p className="text-gray-300 leading-relaxed mb-8 max-w-2xl mx-auto">
-              Tu proveedor de confianza para ropa infantil de diseño. 
-              Calidad premium, precios mayoristas y atención personalizada.
-            </p>
-            
-            {/* Social Links */}
-            <SocialLinks size="md" showWhatsApp={true} />
+
+            {/* Contacto */}
+            <div>
+              <h3 className="text-white font-bold text-lg mb-4 sm:mb-6">Contacto</h3>
+              <ul className="space-y-3 sm:space-y-4">
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#e87eb2] mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-300 text-sm sm:text-base">{brandInfo.address}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-[#e87eb2] flex-shrink-0" />
+                  <a 
+                    href={`tel:${brandInfo.phone.replace(/\s/g, '')}`}
+                    className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base"
+                  >
+                    {brandInfo.phone}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-[#e87eb2] flex-shrink-0" />
+                  <a 
+                    href={`mailto:${brandInfo.email}`}
+                    className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base"
+                  >
+                    {brandInfo.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Instagram className="w-5 h-5 text-[#e87eb2] flex-shrink-0" />
+                  <a 
+                    href={`https://www.instagram.com/${brandInfo.social.instagram.replace('@', '')}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base"
+                  >
+                    {brandInfo.social.instagram}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Horarios */}
+            <div>
+              <h3 className="text-white font-bold text-lg mb-4 sm:mb-6">Horarios</h3>
+              <div className="flex items-start gap-3 mb-4">
+                <Clock className="w-5 h-5 text-[#e87eb2] mt-0.5 flex-shrink-0" />
+                <ul className="space-y-2 text-gray-300 text-sm sm:text-base">
+                  <li><span className="font-semibold">Lunes a Viernes:</span> {brandInfo.hours.monday}</li>
+                  <li><span className="font-semibold">Sábado:</span> {brandInfo.hours.saturday}</li>
+                  <li><span className="font-semibold">Domingo:</span> {brandInfo.hours.sunday}</li>
+                  <li className="text-[#e87eb2] font-semibold mt-2">WhatsApp: 24/7</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Enlaces Rápidos */}
+            <div>
+              <h3 className="text-white font-bold text-lg mb-4 sm:mb-6">Enlaces</h3>
+              <ul className="space-y-2 sm:space-y-3">
+                <li>
+                  <Link href="/" className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base">
+                    Inicio
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/productos" className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base">
+                    Productos
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/sobre-nosotros" className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base">
+                    Sobre Nosotros
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contacto" className="text-gray-300 hover:text-[#e87eb2] transition-colors text-sm sm:text-base">
+                    Contacto
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-700/50 bg-black/20">
-          <div className="container mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="flex flex-col md:flex-row items-center gap-4">
-                <p className="text-gray-300 text-sm">
-                  © {new Date().getFullYear()} Zingarito Kids Mayorista. Todos los derechos reservados.
+          <div className="container mx-auto px-4 py-6 sm:py-8">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+                <p className="text-gray-300 text-xs sm:text-sm text-center md:text-left">
+                  © {new Date().getFullYear()} Boutique Local. Todos los derechos reservados.
                 </p>
               </div>
               
-              <div className="flex items-center gap-6">
-                <p className="text-sm text-gray-400">
+              <div className="flex items-center">
+                <p className="text-xs sm:text-sm text-gray-400 text-center">
                   Desarrollado por{' '}
                   <a 
                     href="https://botoncreativo.onrender.com/" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 transition-all duration-300 font-semibold"
+                    className="text-transparent bg-clip-text bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] transition-all duration-300 font-semibold"
                   >
                     Botón Creativo
                   </a>

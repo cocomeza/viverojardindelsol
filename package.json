@@ -1,7 +1,7 @@
 {
-  "name": "boton-creativo-zingarito",
+  "name": "distribuidora-ba",
   "version": "1.0.0",
-  "description": "Sistema de gestión para Zingarito Kids",
+  "description": "Sistema de gestión mayorista - DistribuidoraBA",
   "private": true,
   "scripts": {
     "dev": "next dev",

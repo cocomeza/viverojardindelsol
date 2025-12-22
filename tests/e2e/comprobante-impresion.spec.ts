@@ -47,7 +47,7 @@ test.describe('Comprobante de Impresión de Pedidos', () => {
       expect(pageContent).toBeTruthy();
       
       // Verificar que contiene información del pedido
-      expect(pageContent).toMatch(/ZINGARITO|Pedido|Producto/i);
+      expect(pageContent).toMatch(/Boutique Local|Pedido|Producto/i);
       
       await newPage.close();
     } else {

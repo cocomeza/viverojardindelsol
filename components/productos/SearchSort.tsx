@@ -30,7 +30,7 @@ export function SearchSort({
           placeholder="¿Qué estás buscando?"
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="pl-10 border-2 border-gray-300 focus:border-purple-500"
+          className="pl-10 border-2 border-gray-300 focus:border-pink-500"
         />
       </div>
 
@@ -44,7 +44,7 @@ export function SearchSort({
             onSortOrderChange(newSortOrder)
           }
         }}>
-          <SelectTrigger className="w-48 border-2 border-gray-300 focus:border-purple-500">
+          <SelectTrigger className="w-48 border-2 border-gray-300 focus:border-pink-500">
             <SelectValue placeholder="Ordenar por" />
           </SelectTrigger>
           <SelectContent>

@@ -1,0 +1,16 @@
+id,name,description,sku,price,wholesale_price,cost_price,stock,low_stock_threshold,category_id,sizes,colors,images,active
+,Remera Poker Adulto,Remera de algodón con estampado poker,REPOKER-001,35000.00,24149.00,,0,10,<category_id>,S M L XL XXL,Blanco Negro Azul,https://ejemplo.com/remera-poker-1.jpg https://ejemplo.com/remera-poker-2.jpg,true
+,Body Bebé Estampado,Body de algodón para bebés con estampado,BOBY-001,15000.00,12000.00,,0,5,<category_id>,0-3M 3-6M 6-12M,Rosa Celeste Blanco,https://ejemplo.com/body-bebe-1.jpg,true
+,Remera Niños Básica,Remera básica de algodón para niños,REMNIN-001,20000.00,15000.00,,0,10,<category_id>,2 4 6 8 10 12,Blanco Negro Rojo Azul,https://ejemplo.com/remera-ninos-1.jpg,true
+,Campera Niños Canguro,Campera con capucha tipo canguro para niños,CAMPNIN-001,45000.00,32000.00,,0,8,<category_id>,4 6 8 10 12 14,Negro Azul Rojo Gris,https://ejemplo.com/campera-canguro-1.jpg https://ejemplo.com/campera-canguro-2.jpg,true
+,Pantalón Niños Jogging,Pantalón tipo jogging para niños,PANTNIN-001,30000.00,22000.00,,0,10,<category_id>,4 6 8 10 12 14,Negro Gris Azul marino,https://ejemplo.com/pantalon-jogging-1.jpg,true
+,Remera Bebé Manga Corta,Remera de manga corta para bebés,REMBEB-001,18000.00,14000.00,,0,5,<category_id>,0-3M 3-6M 6-12M 12-18M,Rosa Celeste Blanco Amarillo,https://ejemplo.com/remera-bebe-1.jpg,true
+,Buzo BACK TO SCHOOL,Buzo para volver al colegio,BUZO-BTS-001,50000.00,38000.00,,0,8,<category_id>,4 6 8 10 12 14 16,Azul marino Negro Gris Rojo,https://ejemplo.com/buzo-bts-1.jpg https://ejemplo.com/buzo-bts-2.jpg,true
+,Remera River Plate,Remera oficial River Plate para niños,REMRIVER-001,28000.00,21000.00,,0,10,<category_id>,4 6 8 10 12 14,Rojo Blanco,https://ejemplo.com/remera-river-1.jpg,true
+,Remera Boca Juniors,Remera oficial Boca Juniors para niños,REMBOCA-001,28000.00,21000.00,,0,10,<category_id>,4 6 8 10 12 14,Amarillo Azul,https://ejemplo.com/remera-boca-1.jpg,true
+,Body Bebé Messi,Body con estampado de Messi para bebés,BOBYMESSI-001,16000.00,12500.00,,0,5,<category_id>,0-3M 3-6M 6-12M,Azul Blanco Celeste,https://ejemplo.com/body-messi-1.jpg,true
+,Remera Argentina Selección,Remera de la selección argentina para niños,REMSELEC-001,32000.00,24000.00,,0,10,<category_id>,4 6 8 10 12 14,Azul Blanco,https://ejemplo.com/remera-seleccion-1.jpg,true
+,Pantalón Cargo Niños,Pantalón cargo con bolsillos para niños,PANTCARGO-001,35000.00,26000.00,,0,8,<category_id>,4 6 8 10 12 14,Verde militar Negro Beige,https://ejemplo.com/pantalon-cargo-1.jpg,true
+,Short Niños Deportivo,Short deportivo para niños,SHORTNIN-001,18000.00,14000.00,,0,10,<category_id>,4 6 8 10 12 14,Negro Azul Rojo Gris,https://ejemplo.com/short-ninos-1.jpg,true
+,Remera Bebé Unisex,Remera unisex para bebés,REMBEBUNI-001,17000.00,13000.00,,0,5,<category_id>,0-3M 3-6M 6-12M 12-18M,Blanco Gris Amarillo Verde,https://ejemplo.com/remera-bebe-uni-1.jpg,true
+,Campera Bebé Abrigada,Campera abrigada para bebés,CAMPBEB-001,42000.00,31000.00,,0,5,<category_id>,0-3M 3-6M 6-12M 12-18M,Rosa Celeste Azul marino,https://ejemplo.com/campera-bebe-1.jpg,true

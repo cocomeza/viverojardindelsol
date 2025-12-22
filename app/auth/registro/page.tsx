@@ -253,12 +253,12 @@ function RegisterPageContent() {
                 <ArrowLeft className="w-5 h-5" />
               </Link>
               <CardTitle className="text-2xl font-bold text-gray-900">
-                Registro Mayorista
+                Registro
               </CardTitle>
               <div className="w-5"></div> {/* Spacer */}
             </div>
             <p className="text-gray-600 text-sm">
-              Completa todos los datos para acceder a precios mayoristas
+              Completa todos los datos para crear tu cuenta
           </p>
           </CardHeader>
 
@@ -489,7 +489,7 @@ function RegisterPageContent() {
                 className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-colors"
                 disabled={loading}
               >
-                {loading ? 'Creando cuenta...' : 'Crear Cuenta Mayorista'}
+                {loading ? 'Creando cuenta...' : 'Crear Cuenta'}
               </Button>
 
               <p className="text-xs text-gray-500 text-center mt-2">

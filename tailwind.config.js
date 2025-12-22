@@ -8,66 +8,63 @@ module.exports = {
   ],
   theme: {
     extend: {
-      // Colores personalizados de Zingarito Kids
+      // Colores personalizados - Paleta Custom
       colors: {
-        // Colores principales de la marca
+        // Primary - Maroon Flush (#c82757)
         primary: {
-          50: '#f3e8ff',
-          100: '#e9d5ff',
-          200: '#d8b4fe',
-          300: '#c084fc',
-          400: '#a855f7',
-          500: '#7B3FBD', // Color principal Zingarito
-          600: '#6d28d9',
-          700: '#5b21b6',
-          800: '#4c1d95',
-          900: '#3b0764',
+          50: '#f8eff0', // Dawn Pink
+          100: '#f5e0e3',
+          200: '#ecc0c7',
+          300: '#e0a0ab',
+          400: '#d4607a',
+          500: '#c82757', // Maroon Flush - Principal
+          600: '#b0234d',
+          700: '#981f43',
+          800: '#801b39',
+          900: '#68172f',
         },
         
+        // Secondary - Carissma (#e87eb2)
         secondary: {
-          50: '#ecfeff',
-          100: '#cffafe',
-          200: '#a5f3fc',
-          300: '#67e8f9',
-          400: '#22d3ee',
-          500: '#00D9D4', // Celeste vibrante
-          600: '#0891b2',
-          700: '#0e7490',
-          800: '#155e75',
-          900: '#164e63',
+          50: '#fdf2f8',
+          100: '#fce7f3',
+          200: '#f5cfe6',
+          300: '#f0b7d9',
+          400: '#ec9fcc',
+          500: '#e87eb2', // Carissma - Secundario
+          600: '#d16a9e',
+          700: '#ba568a',
+          800: '#a34276',
+          900: '#8c2e62',
         },
         
+        // Accent - Mirage (#19222d)
         accent: {
-          50: '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#FFB700', // Amarillo energético
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
+          50: '#e8eaed',
+          100: '#d1d5db',
+          200: '#a3abb7',
+          300: '#758193',
+          400: '#47576f',
+          500: '#19222d', // Mirage - Acento oscuro
+          600: '#141b24',
+          700: '#0f141b',
+          800: '#0a0d12',
+          900: '#050609',
         },
         
-        // Colores del gradiente del logo
-        gradient: {
-          orange: '#FF6B35',
-          yellow: '#F7931E',
-          red: '#FF1744',
-          pink: '#E91E63',
-          purple: '#9C27B0',
-          blue: '#2196F3',
-          cyan: '#00BCD4',
-          lightCyan: '#00E5FF',
+        // Background - Dawn Pink (#f8eff0)
+        background: {
+          light: '#f8eff0', // Dawn Pink
+          DEFAULT: '#ffffff',
+          dark: '#f5e0e3',
         },
         
         // Colores específicos para productos
         product: {
-          boys: '#3b82f6',    // Azul para niños
-          girls: '#ec4899',   // Rosa para niñas
-          unisex: '#6b7280',  // Gris para unisex
-          baby: '#fbbf24',    // Amarillo para bebés
+          category1: '#c82757',    // Maroon Flush
+          category2: '#e87eb2',     // Carissma
+          category3: '#f8eff0',     // Dawn Pink
+          category4: '#19222d',     // Mirage
         },
         
         // Colores para estados de pedidos
@@ -94,8 +91,7 @@ module.exports = {
       
       // Fuentes personalizadas
       fontFamily: {
-        'zingarito': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        'kids': ['Brush Script MT', 'Lucida Handwriting', 'cursive'],
+        'brand': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         'mono': ['Fira Code', 'Monaco', 'Consolas', 'monospace'],
       },
       
@@ -114,8 +110,8 @@ module.exports = {
       
       // Sombras personalizadas
       boxShadow: {
-        'zingarito': '0 4px 20px -2px rgba(123, 63, 189, 0.3)',
-        'zingarito-lg': '0 10px 40px -4px rgba(123, 63, 189, 0.4)',
+        'brand': '0 4px 20px -2px rgba(200, 39, 87, 0.3)',
+        'brand-lg': '0 10px 40px -4px rgba(200, 39, 87, 0.4)',
         'card': '0 2px 8px rgba(0, 0, 0, 0.1)',
         'card-hover': '0 8px 25px rgba(0, 0, 0, 0.15)',
       },
@@ -186,9 +182,8 @@ module.exports = {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'gradient-zingarito': 'linear-gradient(135deg, #FF6B35 0%, #E91E63 50%, #00BCD4 100%)',
-        'gradient-zingarito-horizontal': 'linear-gradient(90deg, #FF6B35 0%, #F7931E 20%, #FF1744 40%, #E91E63 60%, #9C27B0 80%, #2196F3 100%)',
-        'gradient-kids': 'linear-gradient(90deg, #00BCD4 0%, #00E5FF 100%)',
+        'gradient-brand': 'linear-gradient(135deg, #c82757 0%, #e87eb2 50%, #c82757 100%)',
+        'gradient-brand-horizontal': 'linear-gradient(90deg, #c82757 0%, #e87eb2 50%, #c82757 100%)',
       },
       
       // Configuración de contenedores
@@ -244,7 +239,7 @@ module.exports = {
       const newUtilities = {
         '.scrollbar-thin': {
           scrollbarWidth: 'thin',
-          scrollbarColor: '#7B3FBD #f1f1f1',
+          scrollbarColor: '#3b82f6 #f1f1f1',
         },
         '.scrollbar-none': {
           scrollbarWidth: 'none',
@@ -262,10 +257,10 @@ module.exports = {
             borderRadius: '4px',
           },
           '&::-webkit-scrollbar-thumb': {
-            background: '#7B3FBD',
+            background: '#ec4899',
             borderRadius: '4px',
             '&:hover': {
-              background: '#6d28d9',
+              background: '#db2777',
             },
           },
         },
@@ -277,28 +272,28 @@ module.exports = {
     function({ addUtilities, theme }) {
       const newUtilities = {
         '.text-gradient': {
-          background: 'linear-gradient(135deg, #FF6B35 0%, #E91E63 50%, #00BCD4 100%)',
+          background: 'linear-gradient(135deg, #e97341 0%, #d85a2a 50%, #b84822 100%)',
           '-webkit-background-clip': 'text',
           '-webkit-text-fill-color': 'transparent',
           'background-clip': 'text',
         },
         '.text-gradient-horizontal': {
-          background: 'linear-gradient(90deg, #FF6B35 0%, #F7931E 20%, #FF1744 40%, #E91E63 60%, #9C27B0 80%, #2196F3 100%)',
+          background: 'linear-gradient(90deg, #e97341 0%, #d85a2a 50%, #b84822 100%)',
           '-webkit-background-clip': 'text',
           '-webkit-text-fill-color': 'transparent',
           'background-clip': 'text',
         },
-        '.bg-gradient-zingarito': {
-          background: 'linear-gradient(135deg, #FF6B35 0%, #E91E63 50%, #00BCD4 100%)',
+        '.bg-gradient-brand': {
+          background: 'linear-gradient(135deg, #e97341 0%, #d85a2a 50%, #b84822 100%)',
         },
-        '.bg-gradient-zingarito-horizontal': {
-          background: 'linear-gradient(90deg, #FF6B35 0%, #F7931E 20%, #FF1744 40%, #E91E63 60%, #9C27B0 80%, #2196F3 100%)',
+        '.bg-gradient-brand-horizontal': {
+          background: 'linear-gradient(90deg, #e97341 0%, #d85a2a 50%, #b84822 100%)',
         },
-        '.shadow-zingarito': {
-          boxShadow: '0 4px 20px -2px rgba(123, 63, 189, 0.3)',
+        '.shadow-brand': {
+          boxShadow: '0 4px 20px -2px rgba(233, 115, 65, 0.3)',
         },
-        '.shadow-zingarito-lg': {
-          boxShadow: '0 10px 40px -4px rgba(123, 63, 189, 0.4)',
+        '.shadow-brand-lg': {
+          boxShadow: '0 10px 40px -4px rgba(233, 115, 65, 0.4)',
         },
         '.card-hover': {
           transition: 'all 0.3s ease',

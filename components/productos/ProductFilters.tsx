@@ -222,7 +222,11 @@ export function ProductFilters({ products, onFilterChange, categories, available
                   <Button
                     variant={filters.category === '' ? 'default' : 'ghost'}
                     size="sm"
-                    className="w-full justify-start font-semibold"
+                    className={`w-full justify-start font-semibold ${
+                      filters.category === '' 
+                        ? 'bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white border-0 focus-visible:ring-[#c82757]' 
+                        : ''
+                    }`}
                     onClick={() => {
                       const clearedFilters = {
                         ...filters,
@@ -242,7 +246,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                       <div
                         key={category.id}
                         className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 transition-colors ${
-                          isSelected ? 'bg-purple-50 border border-purple-200' : ''
+                          isSelected ? 'bg-pink-50 border border-pink-200' : ''
                         }`}
                         onClick={() => {
                           const updatedFilters = {
@@ -288,7 +292,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                   <div
                     key={color}
                     className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.colors.includes(color) ? 'bg-purple-50 border border-purple-200' : ''
+                      filters.colors.includes(color) ? 'bg-pink-50 border border-pink-200' : ''
                     }`}
                     onClick={() => handleArrayFilterChange('colors', color)}
                   >
@@ -335,7 +339,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                   <div
                     key={size}
                     className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.sizes.includes(size) ? 'bg-purple-50 border border-purple-200' : ''
+                      filters.sizes.includes(size) ? 'bg-pink-50 border border-pink-200' : ''
                     }`}
                     onClick={() => handleArrayFilterChange('sizes', size)}
                   >
@@ -376,7 +380,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                     type="number"
                     value={filters.priceMin}
                     onChange={(e) => handleFilterChange('priceMin', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-purple-500"
+                    className="border-2 border-gray-300 focus:border-[#c82757]"
                   />
                 </div>
                 <div className="flex-1">
@@ -386,11 +390,11 @@ export function ProductFilters({ products, onFilterChange, categories, available
                     type="number"
                     value={filters.priceMax}
                     onChange={(e) => handleFilterChange('priceMax', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-purple-500"
+                    className="border-2 border-gray-300 focus:border-[#c82757]"
                   />
                 </div>
               </div>
-              <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+              <Button className="w-full bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white">
                 →
               </Button>
             </div>

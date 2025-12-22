@@ -27,8 +27,8 @@ export function SocialLinks({
   }
 
   const abrirWhatsApp = () => {
-    const numero = '543407440243'
-    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Zingarito Kids Mayorista.')
+    const numero = '543407532790'
+    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Boutique Local.')
     window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank')
   }
 
@@ -37,26 +37,26 @@ export function SocialLinks({
       name: 'Instagram',
       href: 'https://www.instagram.com/zingaritokids/',
       icon: Instagram,
-      gradient: 'from-purple-500 via-pink-500 to-orange-500',
-      hoverGradient: 'from-purple-400 via-pink-400 to-orange-400',
-      className: 'hover:shadow-purple-500/50'
+      gradient: 'from-gray-600 to-gray-700',
+      hoverGradient: 'from-pink-500 to-rose-500',
+      className: 'hover:shadow-pink-500/30'
     },
     {
       name: 'Facebook',
       href: 'https://www.facebook.com/zingara.ramallo',
       icon: Facebook,
-      gradient: 'from-blue-600 to-blue-700',
-      hoverGradient: 'from-blue-500 to-blue-600',
-      className: 'hover:shadow-blue-500/50'
+      gradient: 'from-gray-600 to-gray-700',
+      hoverGradient: 'from-pink-500 to-rose-500',
+      className: 'hover:shadow-pink-500/30'
     }
   ]
 
   const whatsAppLink = {
     name: 'WhatsApp',
     icon: MessageCircle,
-    gradient: 'from-green-500 to-emerald-600',
-    hoverGradient: 'from-green-400 to-emerald-500',
-    className: 'hover:shadow-green-500/50'
+    gradient: 'from-gray-600 to-gray-700',
+    hoverGradient: 'from-pink-500 to-rose-500',
+    className: 'hover:shadow-pink-500/30'
   }
 
   return (

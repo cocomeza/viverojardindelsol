@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Menu, X, Phone, MessageCircle, ShoppingCart } from 'lucide-react'
 import { Button } from './ui/button'
 import { UserMenu } from '@/components/navigation/UserMenu'
+import { CartDrawer } from '@/components/cart/CartDrawer'
 import { useAuth } from '@/lib/hooks/useAuth'
 import { useAdmin } from '@/lib/hooks/useAdmin'
 import { useCartStore } from '@/lib/stores/cart'
@@ -26,8 +27,8 @@ export default function Navbar() {
   }, [])
 
   const abrirWhatsApp = () => {
-    const numero = '543407440243'
-    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Zingarito Kids.')
+    const numero = '543407532790'
+    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Boutique Local.')
     window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank')
   }
 
@@ -52,13 +53,13 @@ export default function Navbar() {
   return (
     <>
       {/* Barra superior con contacto */}
-      <div className="bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-700 text-white text-xs sm:text-sm py-2.5 shadow-sm">
+      <div className="bg-gradient-to-r from-[#c82757] via-[#b0234d] to-[#981f43] text-white text-xs sm:text-sm py-2.5 shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3 sm:gap-5">
-              <a href="tel:+543407440243" className="flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+              <a href="tel:+543407532790" className="flex items-center gap-1.5 hover:opacity-90 transition-opacity">
                 <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span className="font-medium">3407 440243</span>
+                <span className="font-medium">0340 753-2790</span>
               </a>
               <div className="h-4 w-px bg-white/30"></div>
               <button onClick={abrirWhatsApp} className="flex items-center gap-1.5 hover:opacity-90 transition-opacity">
@@ -67,8 +68,8 @@ export default function Navbar() {
               </button>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-lg">🎉</span>
-              <span className="hidden sm:inline font-medium">Envíos a todo el país</span>
+              <span className="text-lg">📍</span>
+              <span className="hidden sm:inline font-medium">Buenos Aires, Argentina</span>
             </div>
           </div>
         </div>
@@ -79,14 +80,14 @@ export default function Navbar() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-baseline gap-2 group" onClick={cerrarMenu}>
-              <div className="text-3xl sm:text-4xl font-black tracking-tight leading-none">
-                <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-                  ZINGARITO
+            <Link href="/" className="flex items-center gap-2 group" onClick={cerrarMenu}>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight leading-none">
+                <span className="bg-gradient-to-r from-pink-600 via-rose-600 to-pink-700 bg-clip-text text-transparent">
+                  Boutique
                 </span>
               </div>
-              <span className="text-base sm:text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 leading-none">
-                KIDS
+              <span className="text-xl sm:text-2xl font-extrabold text-pink-600 leading-none">
+                Local
               </span>
             </Link>
 
@@ -97,25 +98,25 @@ export default function Navbar() {
                 <>
                   <Link
                     href="/"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-gray-900 font-semibold transition-all hover:bg-gray-50 rounded-lg"
                   >
                     Inicio
                   </Link>
                   <Link
                     href="/productos"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-gray-900 font-semibold transition-all hover:bg-gray-50 rounded-lg"
                   >
                     Productos
                   </Link>
                   <Link
                     href="/sobre-nosotros"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-gray-900 font-semibold transition-all hover:bg-gray-50 rounded-lg"
                   >
                     Nosotros
                   </Link>
                   <Link
                     href="/contacto"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-gray-900 font-semibold transition-all hover:bg-gray-50 rounded-lg"
                   >
                     Contacto
                   </Link>
@@ -127,31 +128,31 @@ export default function Navbar() {
                 <>
                   <Link
                     href="/admin"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
                   >
                     Panel Admin
                   </Link>
                   <Link
                     href="/admin/productos"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
                   >
                     Productos
                   </Link>
                   <Link
                     href="/admin/clientes"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
                   >
                     Clientes
                   </Link>
                   <Link
                     href="/admin/precios"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
                   >
                     Precios
                   </Link>
                   <Link
                     href="/admin/inventario"
-                    className="px-4 py-2 text-gray-700 hover:text-purple-600 font-semibold transition-all hover:bg-purple-50 rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
                   >
                     Inventario
                   </Link>
@@ -161,8 +162,8 @@ export default function Navbar() {
 
             {/* Acciones - Desktop */}
             <div className="hidden md:flex items-center gap-3">
-              {/* Botón del Carrito - Solo para clientes autenticados, NO para admin */}
-              {!isAdmin && isAuthenticated && (
+              {/* Botón del Carrito - Para todos los usuarios (excepto admin) */}
+              {!isAdmin && (
                 <Button
                   variant="outline"
                   onClick={handleCartClick}
@@ -177,7 +178,7 @@ export default function Navbar() {
                 </Button>
               )}
               
-              {/* UserMenu Dropdown - Solo opciones de perfil para clientes */}
+              {/* UserMenu Dropdown - Solo opciones de perfil para clientes autenticados */}
               {!isAdmin && isAuthenticated && (
                 <UserMenu cartDrawerOpen={cartDrawerOpen} setCartDrawerOpen={setCartDrawerOpen} />
               )}
@@ -205,7 +206,7 @@ export default function Navbar() {
                   </Button>
                   <Button
                     onClick={() => window.location.href = '/auth/registro'}
-                    className="h-10 px-4 bg-green-600 hover:bg-green-700"
+                    className="h-10 px-4 bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white"
                   >
                     Registrarse
                   </Button>
@@ -215,15 +216,15 @@ export default function Navbar() {
 
             {/* Acciones - Mobile */}
             <div className="flex md:hidden items-center gap-2">
-              {/* Botón del Carrito Mobile - Solo para clientes autenticados, NO para admin */}
-              {!isAdmin && isAuthenticated && (
+              {/* Botón del Carrito Mobile - Para todos los usuarios (excepto admin) */}
+              {!isAdmin && (
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleCartClick}
-                  className="relative h-9 w-9 p-0 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-50"
+                  className="relative h-9 w-9 p-0 border-2 border-pink-200 hover:border-pink-400 hover:bg-pink-50"
                 >
-                  <ShoppingCart className="w-5 h-5 text-purple-600" />
+                  <ShoppingCart className="w-5 h-5 text-pink-600" />
                   {mounted && totalCartItems > 0 && (
                     <Badge className="absolute -top-1.5 -right-1.5 h-5 w-5 flex items-center justify-center p-0 bg-gradient-to-r from-red-500 to-pink-500 border-2 border-white text-white font-bold text-xs animate-pulse">
                       {totalCartItems}
@@ -271,35 +272,35 @@ export default function Navbar() {
                     <Link
                       href="/"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       🏠 Inicio
                     </Link>
                     <Link
                       href="/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/sobre-nosotros"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       ℹ️ Nosotros
                     </Link>
                     <Link
                       href="/contacto"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📧 Contacto
                     </Link>
                     <Link
                       href="/auth/login"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 font-semibold transition-all rounded-lg text-base shadow-md"
+                      className="block py-3 px-4 text-center bg-gradient-to-r from-[#e87eb2] to-[#c82757] text-white hover:from-[#d16a9e] hover:to-[#b0234d] font-semibold transition-all rounded-lg text-base shadow-md"
                     >
                       🔐 Iniciar Sesión
                     </Link>
@@ -312,28 +313,28 @@ export default function Navbar() {
                     <Link
                       href="/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/mis-pedidos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📋 Mis Pedidos
                     </Link>
                     <Link
                       href="/favoritos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       ❤️ Favoritos
                     </Link>
                     <Link
                       href="/mi-perfil"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       ⚙️ Mi Perfil
                     </Link>
@@ -346,35 +347,35 @@ export default function Navbar() {
                     <Link
                       href="/admin"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-purple-700 hover:text-purple-900 hover:bg-purple-50 font-semibold transition-all rounded-lg text-base bg-purple-50/50"
+                      className="block py-3 px-4 text-center text-pink-700 hover:text-pink-900 hover:bg-pink-50 font-semibold transition-all rounded-lg text-base bg-pink-50/50"
                     >
                       🏠 Panel Admin
                     </Link>
                     <Link
                       href="/admin/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/admin/clientes"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       👥 Clientes
                     </Link>
                     <Link
                       href="/admin/precios"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       💰 Precios
                     </Link>
                     <Link
                       href="/admin/inventario"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-purple-600 hover:bg-purple-50 font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Inventario
                     </Link>
@@ -398,6 +399,11 @@ export default function Navbar() {
           </div>
         )}
       </nav>
+
+      {/* CartDrawer - Disponible para todos los usuarios (excepto admin) */}
+      {!isAdmin && (
+        <CartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
+      )}
     </>
   )
 }

@@ -2,12 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Variables CSS personalizadas para la tienda mayorista */
+/* Variables CSS personalizadas para Boutique Local */
 :root {
-  --primary: #6366f1;
-  --primary-dark: #4f46e5;
-  --secondary: #f59e0b;
-  --accent: #ec4899;
+  --primary: #e97341;
+  --primary-dark: #d85a2a;
+  --secondary: #a8957d;
+  --accent: #dc5277;
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
@@ -58,7 +58,7 @@ body {
   }
   
   .input-modern {
-    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-300 bg-white;
+    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all duration-300 bg-white;
   }
   
   .badge-modern {
@@ -66,7 +66,7 @@ body {
   }
   
   .badge-primary {
-    @apply bg-indigo-100 text-indigo-800;
+    @apply bg-primary-100 text-primary-800;
   }
   
   .badge-success {
@@ -193,25 +193,16 @@ body {
 }
 
 /* ===================================================== */
-/* ZINGARITO KIDS - ESTILOS GLOBALES */
+/* DISTRIBUIDORA BA - ESTILOS GLOBALES */
 /* ===================================================== */
 
 @layer base {
   :root {
-    /* Colores principales de Zingarito Kids */
-    --primary: 123 63 189; /* #7B3FBD */
-    --secondary: 0 217 212; /* #00D9D4 */
-    --accent: 255 183 0; /* #FFB700 */
-    
-    /* Colores del gradiente del logo */
-    --gradient-orange: 255 107 53;
-    --gradient-yellow: 247 147 30;
-    --gradient-red: 255 23 68;
-    --gradient-pink: 233 30 99;
-    --gradient-purple: 156 39 176;
-    --gradient-blue: 33 150 243;
-    --gradient-cyan: 0 188 212;
-    --gradient-light-cyan: 0 229 255;
+    /* Colores principales - Paleta Custom */
+    --primary: 200 39 87; /* #c82757 - Maroon Flush */
+    --secondary: 232 126 178; /* #e87eb2 - Carissma */
+    --accent: 25 34 45; /* #19222d - Mirage */
+    --background-light: 248 239 240; /* #f8eff0 - Dawn Pink */
   }
 }
 
@@ -226,32 +217,28 @@ body {
   }
   
   /* Fuentes personalizadas */
-  .font-zingarito {
+  .font-brand {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  }
-  
-  .font-kids {
-    font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
   }
 }
 
 @layer components {
-  /* Componentes personalizados de Zingarito Kids */
+  /* Componentes personalizados - DistribuidoraBA */
   
   /* Botones con estilo de marca */
   .btn-primary {
-    @apply bg-purple-600 text-white hover:bg-purple-700;
+    @apply bg-[#c82757] text-white hover:bg-[#b0234d];
     @apply inline-flex items-center justify-center rounded-md text-sm font-medium;
     @apply transition-colors focus-visible:outline-none focus-visible:ring-2;
-    @apply focus-visible:ring-purple-500 focus-visible:ring-offset-2;
+    @apply focus-visible:ring-[#c82757] focus-visible:ring-offset-2;
     @apply disabled:pointer-events-none disabled:opacity-50;
   }
   
   .btn-secondary {
-    @apply bg-cyan-500 text-white hover:bg-cyan-600;
+    @apply bg-[#e87eb2] text-white hover:bg-[#d16a9e];
     @apply inline-flex items-center justify-center rounded-md text-sm font-medium;
     @apply transition-colors focus-visible:outline-none focus-visible:ring-2;
-    @apply focus-visible:ring-cyan-500 focus-visible:ring-offset-2;
+    @apply focus-visible:ring-[#e87eb2] focus-visible:ring-offset-2;
     @apply disabled:pointer-events-none disabled:opacity-50;
   }
   
@@ -264,44 +251,26 @@ body {
   }
   
   /* Gradientes del logo */
-  .text-gradient-zingarito {
-    background: linear-gradient(135deg, 
-      rgb(var(--gradient-orange)) 0%, 
-      rgb(var(--gradient-pink)) 50%, 
-      rgb(var(--gradient-cyan)) 100%);
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   
   .text-gradient-horizontal {
-    background: linear-gradient(90deg, 
-      rgb(var(--gradient-orange)) 0%, 
-      rgb(var(--gradient-yellow)) 20%, 
-      rgb(var(--gradient-red)) 40%, 
-      rgb(var(--gradient-pink)) 60%, 
-      rgb(var(--gradient-purple)) 80%, 
-      rgb(var(--gradient-blue)) 100%);
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   
-  .bg-gradient-zingarito {
-    background: linear-gradient(135deg, 
-      rgb(var(--gradient-orange)) 0%, 
-      rgb(var(--gradient-pink)) 50%, 
-      rgb(var(--gradient-cyan)) 100%);
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
   }
   
-  .bg-gradient-zingarito-horizontal {
-    background: linear-gradient(90deg, 
-      rgb(var(--gradient-orange)) 0%, 
-      rgb(var(--gradient-yellow)) 20%, 
-      rgb(var(--gradient-red)) 40%, 
-      rgb(var(--gradient-pink)) 60%, 
-      rgb(var(--gradient-purple)) 80%, 
-      rgb(var(--gradient-blue)) 100%);
+  .bg-gradient-brand-horizontal {
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
   }
   
   /* Cards con hover effect */
@@ -314,46 +283,34 @@ body {
   }
   
   /* Sombras personalizadas */
-  .shadow-zingarito {
-    box-shadow: 0 4px 20px -2px rgba(123, 63, 189, 0.3);
+  .shadow-brand {
+    box-shadow: 0 4px 20px -2px rgba(33, 37, 41, 0.3);
   }
   
-  .shadow-zingarito-lg {
-    box-shadow: 0 10px 40px -4px rgba(123, 63, 189, 0.4);
+  .shadow-brand-lg {
+    box-shadow: 0 10px 40px -4px rgba(33, 37, 41, 0.4);
   }
 }
 
-/* Estilos específicos para Zingarito Kids */
-.zingarito-header {
-  @apply bg-gradient-zingarito-horizontal text-white;
+/* Estilos específicos para DistribuidoraBA */
+.brand-header {
+  @apply bg-gradient-brand-horizontal text-white;
 }
 
-.zingarito-logo {
-  @apply font-zingarito font-bold text-gradient-horizontal;
-}
-
-.zingarito-kids-text {
-  @apply font-kids text-gradient-zingarito;
+.brand-logo {
+  @apply font-brand font-bold text-gradient-horizontal;
 }
 
 /* Responsive design */
 @media (max-width: 640px) {
-  .zingarito-logo {
+  .brand-logo {
     @apply text-2xl;
-  }
-  
-  .zingarito-kids-text {
-    @apply text-lg;
   }
 }
 
 @media (min-width: 641px) {
-  .zingarito-logo {
+  .brand-logo {
     @apply text-4xl;
-  }
-  
-  .zingarito-kids-text {
-    @apply text-2xl;
   }
 }
 

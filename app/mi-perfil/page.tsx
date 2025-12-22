@@ -446,7 +446,7 @@ export default function MiPerfilPage() {
                     onChange={(e) => handleInputChange('phone', e.target.value)}
                     disabled={!isEditing}
                     className={isEditing ? '' : 'bg-slate-50'}
-                    placeholder="11 1234 5678"
+                    placeholder="0340 753-2790"
                   />
                 </div>
               </CardContent>

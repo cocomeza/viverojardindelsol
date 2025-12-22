@@ -3,6 +3,7 @@
 import { ErrorBoundary } from '@/components/ui/error-boundary'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { WhatsAppFloatButton } from '@/components/WhatsAppFloatButton'
 import { Toaster } from 'sonner'
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <WhatsAppFloatButton />
       <Toaster 
         position="top-right"
         expand={true}

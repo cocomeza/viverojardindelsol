@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * Test de navegación en la página principal
  * Verifica que la página cargue correctamente y los elementos importantes estén visibles
  */
-test.describe('Página Principal - Zingarito Kids', () => {
+test.describe('Página Principal - Boutique Local', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
   });
@@ -14,11 +14,11 @@ test.describe('Página Principal - Zingarito Kids', () => {
     await page.waitForLoadState('networkidle');
     
     // Verificar que el logo esté presente (con timeout extendido)
-    const logo = page.locator('text=ZINGARITO').first();
+    const logo = page.locator('text=Boutique').first();
     await expect(logo).toBeVisible({ timeout: 10000 });
     
-    const kids = page.locator('text=KIDS').first();
-    await expect(kids).toBeVisible({ timeout: 10000 });
+    const local = page.locator('text=Local').first();
+    await expect(local).toBeVisible({ timeout: 10000 });
   });
 
   test('debe tener navegación principal', async ({ page }) => {

@@ -27,11 +27,26 @@ export function CartButton() {
   )
 }
 
-export function CartDrawer() {
+interface CartDrawerProps {
+  isOpen?: boolean
+  onClose?: () => void
+}
+
+export function CartDrawer({ isOpen: externalIsOpen, onClose: externalOnClose }: CartDrawerProps = {}) {
   const router = useRouter()
   const { user, isAuthenticated } = useAuth()
-  const [isOpen, setIsOpen] = useState(false)
+  const [internalIsOpen, setInternalIsOpen] = useState(false)
   const { items, updateQuantity, removeItem, clearCart, getTotalWholesalePrice, getTotalItems } = useCartStore()
+
+  // Usar estado externo si está disponible, sino el interno
+  const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen
+  const handleClose = () => {
+    if (externalOnClose) {
+      externalOnClose()
+    } else {
+      setInternalIsOpen(false)
+    }
+  }
 
   const total = getTotalWholesalePrice()
   const totalItems = getTotalItems()
@@ -39,12 +54,12 @@ export function CartDrawer() {
   const generateOrderNumber = async () => {
     const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '')
     
-    const { data } = await supabase
-      .from('orders')
-      .select('order_number')
-      .like('order_number', `ZK-${datePart}-%`)
-      .order('order_number', { ascending: false })
-      .limit(1)
+      const { data } = await supabase
+        .from('orders')
+        .select('order_number')
+        .like('order_number', `BL-${datePart}-%`)
+        .order('order_number', { ascending: false })
+        .limit(1)
     
     let counter = 1
     if (data && data.length > 0) {
@@ -52,156 +67,154 @@ export function CartDrawer() {
       counter = parseInt(lastNumber) + 1
     }
     
-    return `ZK-${datePart}-${counter.toString().padStart(4, '0')}`
+    return `BL-${datePart}-${counter.toString().padStart(4, '0')}`
   }
 
   const abrirWhatsApp = async () => {
-    // Verificar que el total de unidades sea >= 5
-    if (totalItems < 5) {
-      toast.error('Compra mínima requerida', {
-        description: 'Debes agregar al menos 5 unidades en total para realizar un pedido. Actualmente tienes ' + totalItems + ' unidades.',
-        duration: 5000,
-      })
-      return
-    }
-
-    // Verificar autenticación
-    if (!isAuthenticated || !user) {
-      toast.info('Debes iniciar sesión para crear un pedido', {
-        description: 'Serás redirigido al login...',
-        duration: 3000,
-      })
-      setTimeout(() => {
-        router.push('/auth/login?redirect=/productos')
-      }, 1000)
-      return
-    }
-
     try {
-      // Cargar o crear perfil del usuario
-      let { data: profileData, error: profileError } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .single()
-
-      // Si el perfil no existe, crearlo
-      if (profileError || !profileData) {
-        console.log('⚠️ Perfil no encontrado, creando perfil para usuario:', user.id)
-        const { data: newProfile, error: createError } = await supabase
+      let orderNumber = ''
+      
+      // Si el usuario está autenticado, crear el pedido en la base de datos
+      if (isAuthenticated && user) {
+        // Cargar o crear perfil del usuario
+        let { data: profileData, error: profileError } = await supabase
           .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .single()
+
+        // Si el perfil no existe, crearlo
+        if (profileError || !profileData) {
+          console.log('⚠️ Perfil no encontrado, creando perfil para usuario:', user.id)
+          const { data: newProfile, error: createError } = await supabase
+            .from('profiles')
+            .insert({
+              id: user.id,
+              email: user.email || '',
+              full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || '',
+              is_admin: false,
+              is_active: true,
+              is_wholesale_client: true
+            })
+            .select()
+            .single()
+
+          if (createError) {
+            console.error('Error creando perfil:', createError)
+            toast.error('Error al crear el perfil: ' + createError.message)
+            return
+          }
+          profileData = newProfile
+        }
+
+        // Generar número de orden
+        orderNumber = await generateOrderNumber()
+        
+        const subtotal = total
+        const totalAmount = subtotal
+
+        // Preparar datos de envío y facturación (siempre debe ser un objeto, nunca null)
+        const shippingAddress = {
+          name: profileData?.full_name || user.email || '',
+          phone: profileData?.phone || '',
+          address: profileData?.address || '',
+          city: profileData?.city || '',
+          province: profileData?.province || '',
+          postal_code: profileData?.postal_code || ''
+        }
+
+        const billingAddress = {
+          name: profileData?.full_name || user.email || '',
+          cuit: profileData?.cuit || '',
+          email: user.email || '',
+          phone: profileData?.phone || '',
+          address: profileData?.billing_address || profileData?.address || '',
+          city: profileData?.city || '',
+          province: profileData?.province || '',
+          postal_code: profileData?.postal_code || ''
+        }
+
+        // Crear el pedido en la base de datos
+        const { data: newOrder, error: orderError } = await supabase
+          .from('orders')
           .insert({
-            id: user.id,
-            email: user.email || '',
-            full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || '',
-            is_admin: false,
-            is_active: true,
-            is_wholesale_client: true
+            order_number: orderNumber,
+            user_id: user.id,
+            status: 'pendiente',
+            payment_status: 'pendiente',
+            subtotal: subtotal,
+            total: totalAmount,
+            notes: null,
+            shipping_address: shippingAddress,
+            billing_address: billingAddress
           })
           .select()
           .single()
 
-        if (createError) {
-          console.error('Error creando perfil:', createError)
-          toast.error('Error al crear el perfil: ' + createError.message)
+        if (orderError) {
+          console.error('Error creando pedido:', orderError)
+          toast.error('Error al crear el pedido: ' + orderError.message)
           return
         }
-        profileData = newProfile
-      }
 
-      // Generar número de orden
-      const orderNumber = await generateOrderNumber()
-      
-      const subtotal = total
-      const totalAmount = subtotal
-
-      // Preparar datos de envío y facturación (siempre debe ser un objeto, nunca null)
-      const shippingAddress = {
-        name: profileData?.full_name || user.email || '',
-        phone: profileData?.phone || '',
-        address: profileData?.address || '',
-        city: profileData?.city || '',
-        province: profileData?.province || '',
-        postal_code: profileData?.postal_code || ''
-      }
-
-      const billingAddress = {
-        name: profileData?.full_name || user.email || '',
-        cuit: profileData?.cuit || '',
-        email: user.email || '',
-        phone: profileData?.phone || '',
-        address: profileData?.billing_address || profileData?.address || '',
-        city: profileData?.city || '',
-        province: profileData?.province || '',
-        postal_code: profileData?.postal_code || ''
-      }
-
-      // Crear el pedido en la base de datos
-      const { data: newOrder, error: orderError } = await supabase
-        .from('orders')
-        .insert({
-          order_number: orderNumber,
-          user_id: user.id,
-          status: 'pendiente',
-          payment_status: 'pendiente',
-          subtotal: subtotal,
-          total: totalAmount,
-          notes: null,
-          shipping_address: shippingAddress,
-          billing_address: billingAddress
+        // Crear los items del pedido
+        const orderItems = items.map(item => {
+          const subtotal = Number(item.wholesale_price * item.quantity)
+          const orderItem: any = {
+            order_id: newOrder.id,
+            product_id: item.productId,
+            product_name: item.name,
+            quantity: item.quantity,
+            unit_price: Number(item.wholesale_price),
+            subtotal: subtotal,
+            total_price: subtotal // total_price es igual a subtotal
+          }
+          
+          // Agregar campos opcionales solo si tienen valores
+          if (item.size) {
+            orderItem.size = item.size
+          }
+          if (item.color) {
+            orderItem.color = item.color
+          }
+          
+          return orderItem
         })
-        .select()
-        .single()
 
-      if (orderError) {
-        console.error('Error creando pedido:', orderError)
-        toast.error('Error al crear el pedido: ' + orderError.message)
-        return
+        const { error: itemsError } = await supabase
+          .from('order_items')
+          .insert(orderItems)
+
+        if (itemsError) {
+          console.error('Error creando items del pedido:', itemsError)
+          console.error('Items que se intentaron insertar:', orderItems)
+          toast.error('Error al guardar los items del pedido: ' + (itemsError.message || 'Error desconocido'))
+          return
+        }
+      } else {
+        // Si no está autenticado, generar un número de pedido temporal
+        const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+        const timestamp = Date.now().toString().slice(-6)
+        orderNumber = `BL-${datePart}-${timestamp}`
       }
 
-      // Crear los items del pedido
-      const orderItems = items.map(item => {
-        const subtotal = Number(item.wholesale_price * item.quantity)
-        const orderItem: any = {
-          order_id: newOrder.id,
-          product_id: item.productId,
-          product_name: item.name,
-          quantity: item.quantity,
-          unit_price: Number(item.wholesale_price),
-          subtotal: subtotal,
-          total_price: subtotal // total_price es igual a subtotal
-        }
-        
-        // Agregar campos opcionales solo si tienen valores
-        if (item.size) {
-          orderItem.size = item.size
-        }
-        if (item.color) {
-          orderItem.color = item.color
-        }
-        
-        return orderItem
-      })
+      // Generar lista de productos para el mensaje
+      const productosList = items.map((item, index) => {
+        let productoInfo = `${index + 1}. ${item.name}`
+        if (item.size) productoInfo += ` - Talle: ${item.size}`
+        if (item.color) productoInfo += ` - Color: ${item.color}`
+        productoInfo += ` x${item.quantity}`
+        productoInfo += ` - $${(item.wholesale_price * item.quantity).toLocaleString('es-AR')}`
+        return productoInfo
+      }).join('\n')
 
-      const { error: itemsError } = await supabase
-        .from('order_items')
-        .insert(orderItems)
-
-      if (itemsError) {
-        console.error('Error creando items del pedido:', itemsError)
-        console.error('Items que se intentaron insertar:', orderItems)
-        toast.error('Error al guardar los items del pedido: ' + (itemsError.message || 'Error desconocido'))
-        return
-      }
-
-      // Generar mensaje de WhatsApp con formato simplificado
+      // Generar mensaje de WhatsApp
       const mensaje = `Hola 👋, ¿cómo estás?
 
-Acabo de armar mi carrito en la web mayorista.
+Acabo de armar mi carrito en Boutique Local.
 
-📦 Número de pedido: ${orderNumber}
-
-🧸 Cantidad de artículos: ${totalItems}
+${orderNumber ? `📦 Número de pedido: ${orderNumber}\n\n` : ''}🧸 Productos:
+${productosList}
 
 💵 Total del pedido: $${total.toLocaleString('es-AR')}
 
@@ -210,28 +223,29 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
 ¡Gracias!`
       
       // Codificar mensaje para WhatsApp
-      // encodeURIComponent codifica correctamente UTF-8, pero WhatsApp a veces tiene problemas
-      // con emojis. Usamos una función que asegura la codificación correcta.
       const encodeWhatsAppMessage = (text: string): string => {
-        // encodeURIComponent codifica UTF-8 correctamente, incluyendo emojis
         return encodeURIComponent(text)
       }
       
       const encodedMessage = encodeWhatsAppMessage(mensaje)
       
       // Abrir WhatsApp - usar wa.me que funciona en web y móvil
-      const numero = '543407440243'
+      const numero = '543407532790'
       const whatsappUrl = `https://wa.me/${numero}?text=${encodedMessage}`
       window.open(whatsappUrl, '_blank')
       
       // Mostrar mensaje de éxito
-      toast.success(`Pedido ${orderNumber} creado exitosamente`)
+      if (isAuthenticated && user) {
+        toast.success(`Pedido ${orderNumber} creado exitosamente`)
+      } else {
+        toast.success('Mensaje enviado por WhatsApp')
+      }
       
-      // Limpiar carrito después de crear el pedido
+      // Limpiar carrito después de enviar el pedido
       clearCart()
       
       // Cerrar el drawer
-      setIsOpen(false)
+      handleClose()
 
     } catch (error) {
       console.error('Error general:', error)
@@ -241,16 +255,6 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)} variant="outline" className="relative">
-        <ShoppingCart className="w-4 h-4 mr-2" />
-        Carrito
-        {totalItems > 0 && (
-          <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">
-            {totalItems}
-          </span>
-        )}
-      </Button>
-
       {/* Drawer con animación CSS pura */}
       {isOpen && (
         <>
@@ -267,7 +271,7 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
               >
                 <X className="w-4 h-4" />
               </Button>
@@ -308,7 +312,7 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
                             {item.color && <span>Color: {item.color}</span>}
                           </p>
                         )}
-                        <p className="text-sm font-semibold text-purple-600">
+                        <p className="text-sm font-semibold text-[#c82757]">
                           ${(item.wholesale_price * item.quantity).toLocaleString('es-AR')}
                         </p>
                       </div>
@@ -349,27 +353,12 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
 
             {items.length > 0 && (
               <div className="border-t p-4 space-y-4">
-                <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-3 border border-purple-100 mb-3">
+                <div className="bg-gradient-to-r from-[#f8eff0] to-[#f5e0e3] rounded-xl p-3 border border-[#e87eb2]/30 mb-3">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-lg font-semibold text-gray-700">Total:</span>
-                    <span className="text-xl font-bold text-purple-600">
+                    <span className="text-xl font-bold text-[#c82757]">
                       ${total.toLocaleString('es-AR')}
                     </span>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-xs text-gray-600 text-center">
-                      Compra mínima: 5 unidades en total
-                    </p>
-                    {totalItems < 5 && (
-                      <p className="text-xs font-semibold text-orange-600 text-center bg-orange-50 rounded-lg py-1 px-2">
-                        ⚠️ Faltan {5 - totalItems} unidad{5 - totalItems !== 1 ? 'es' : ''} para realizar el pedido
-                      </p>
-                    )}
-                    {totalItems >= 5 && (
-                      <p className="text-xs font-semibold text-green-600 text-center bg-green-50 rounded-lg py-1 px-2">
-                        ✅ Cumples con el mínimo de compra
-                      </p>
-                    )}
                   </div>
                 </div>
                 
@@ -383,15 +372,10 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
                   </Button>
                   <Button
                     onClick={abrirWhatsApp}
-                    disabled={totalItems < 5}
-                    className={`flex-1 h-11 font-bold transition-all duration-200 ${
-                      totalItems >= 5
-                        ? 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-60'
-                    }`}
+                    className="flex-1 h-11 font-bold transition-all duration-200 bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white shadow-lg hover:shadow-xl"
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
-                    {totalItems >= 5 ? 'Pedir por WhatsApp' : `Faltan ${5 - totalItems} unidades`}
+                    Pedir por WhatsApp
                   </Button>
                 </div>
               </div>

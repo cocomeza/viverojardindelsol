@@ -1,0 +1,25 @@
+id,name,description,parent_id,group_type,age_range,display_order,active
+,Calzado,Calzado para todas las edades,,menu,,1,true
+,Accesorios,Accesorios diversos,,menu,,2,true
+,Ropa,Ropa para todas las edades,,menu,,3,true
+,Mochilas,Mochilas y mochilitas,,menu,,4,true
+,Gorros Rocky,Gorros y accesorios Rocky,,menu,,5,true
+,Remeras BEBÉS,Remeras para bebés,,age,BEBÉS,1,true
+,Bodys BEBÉS,Bodys para bebés,,age,BEBÉS,2,true
+,Camperas BEBÉS,Camperas para bebés,,age,BEBÉS,3,true
+,Pantalones BEBÉS,Pantalones para bebés,,age,BEBÉS,4,true
+,Accesorios BEBÉS,Accesorios para bebés,,age,BEBÉS,5,true
+,Calzado BEBÉS,Calzado para bebés,,age,BEBÉS,6,true
+,Remeras NIÑOS,Remeras para niños,,age,NIÑOS,1,true
+,Pantalones bermudas NIÑOS,Pantalones y bermudas para niños,,age,NIÑOS,2,true
+,Camperas NIÑOS,Camperas para niños,,age,NIÑOS,3,true
+,Accesorios NIÑOS,Accesorios para niños,,age,NIÑOS,4,true
+,Calzado NIÑOS,Calzado para niños,,age,NIÑOS,5,true
+,Remeras ADULTOS,Remeras para adultos,,age,ADULTOS,1,true
+,Camperas ADULTOS,Camperas para adultos,,age,ADULTOS,2,true
+,Remeras BACK TO SCHOOL,Remeras para volver al colegio,,back-to-school,,1,true
+,Buzos BACK TO SCHOOL,Buzos para volver al colegio,,back-to-school,,2,true
+,Camperas BACK TO SCHOOL,Camperas para volver al colegio,,back-to-school,,3,true
+,Pantalones BACK TO SCHOOL,Pantalones para volver al colegio,,back-to-school,,4,true
+,Accesorios BACK TO SCHOOL,Accesorios para volver al colegio,,back-to-school,,5,true
+,Calzado BACK TO SCHOOL,Calzado para volver al colegio,,back-to-school,,6,true

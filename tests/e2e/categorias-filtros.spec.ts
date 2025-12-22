@@ -10,7 +10,7 @@ test.describe('Filtros de Categorías en Página de Productos', () => {
 
   test('debe cargar la página de productos correctamente', async ({ page }) => {
     // Verificar que la página carga
-    await expect(page.locator('h1')).toContainText(/Catálogo Mayorista|Productos/i, { timeout: 10000 })
+    await expect(page.locator('h1')).toContainText(/Catálogo de Productos|Productos/i, { timeout: 10000 })
     
     // Verificar que hay productos visibles o mensaje de "no hay productos"
     const productCards = page.locator('[data-testid="product-card"], .product-card, article').first()

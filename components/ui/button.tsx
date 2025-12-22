@@ -12,12 +12,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
     
     const variantClasses = {
-      default: "bg-purple-600 text-white hover:bg-purple-700 focus-visible:ring-purple-500",
+      default: "bg-gradient-to-r from-[#e87eb2] to-[#c82757] text-white hover:from-[#d16a9e] hover:to-[#b0234d] focus-visible:ring-[#c82757]",
       destructive: "bg-red-500 text-white hover:bg-red-600 focus-visible:ring-red-500",
       outline: "border border-gray-300 bg-white hover:bg-gray-50 hover:text-gray-900 focus-visible:ring-gray-500",
       secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-500",
       ghost: "hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-gray-500",
-      link: "text-purple-600 underline-offset-4 hover:underline focus-visible:ring-purple-500",
+      link: "text-[#c82757] underline-offset-4 hover:underline focus-visible:ring-[#c82757]",
     }
     
     const sizeClasses = {

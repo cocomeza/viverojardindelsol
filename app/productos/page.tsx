@@ -365,10 +365,10 @@ export default function ProductosPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50">
         {/* Hero Skeleton */}
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-pink-600 via-rose-600 to-pink-700"></div>
           <div className="relative container mx-auto px-4 py-12 sm:py-16 md:py-20 text-center">
             <div className="animate-pulse">
               <div className="h-8 sm:h-10 md:h-12 bg-white/20 rounded-lg mb-4 w-64 mx-auto"></div>
@@ -412,7 +412,7 @@ export default function ProductosPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50 flex items-center justify-center">
         <div className="text-center">
           <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 max-w-md mx-auto">
             <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -433,7 +433,7 @@ export default function ProductosPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50">
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         {/* Background Effects */}
@@ -441,7 +441,7 @@ export default function ProductosPage() {
         <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="white" />
         
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-600 via-rose-600 to-pink-700"></div>
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -451,20 +451,20 @@ export default function ProductosPage() {
           <div className="animate-fadeInUp">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 sm:mb-4 leading-tight text-white">
               <TextGenerateEffect 
-                words="Catálogo Mayorista" 
+                words="Catálogo de Productos" 
                 className="text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-200 to-purple-200"
                 duration={0.1}
               />
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl mb-4 sm:mb-6 max-w-2xl mx-auto text-white/90 font-light px-4">
-              Ropa infantil de calidad premium - Compra mínima 5 unidades
+              Ropa de calidad premium para toda la familia
             </p>
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 max-w-xl mx-auto hover:bg-white/20 transition-all duration-300 mx-4">
               <p className="text-white font-semibold text-base sm:text-lg mb-2">
                 🛍️ {filteredProducts.length} de {allProducts.length} productos disponibles
               </p>
               <p className="text-white/90 text-sm sm:text-base">
-                Precios mayoristas - Compra mínima 5 unidades por producto
+                Precios competitivos - Sin límite de compra
               </p>
             </div>
           </div>
@@ -539,7 +539,7 @@ export default function ProductosPage() {
             {filteredProducts.length === 0 ? (
               <div className="text-center py-12 sm:py-16">
                 <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 shadow-lg border border-white/20 max-w-md mx-auto">
-                  <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-2xl">🔍</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2">

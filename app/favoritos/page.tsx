@@ -145,9 +145,9 @@ export default function FavoritosPage() {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Mis Favoritos Mayoristas</h1>
+          <h1 className="text-3xl font-bold mb-2">Mis Favoritos</h1>
           <p className="text-gray-600">
-            {products.length} producto{products.length !== 1 ? 's' : ''} guardado{products.length !== 1 ? 's' : ''} - Compra mínima 5 unidades
+            {products.length} producto{products.length !== 1 ? 's' : ''} guardado{products.length !== 1 ? 's' : ''}
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export default function FavoritosPage() {
               No tienes productos favoritos
             </h2>
             <p className="text-gray-500 mb-6">
-              Agrega productos a tus favoritos desde el catálogo mayorista
+              Agrega productos a tus favoritos desde el catálogo
             </p>
             <Button asChild>
               <a href="/productos">Ver Productos</a>
@@ -272,8 +272,8 @@ export default function FavoritosPage() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className={`w-2 h-2 rounded-full ${
-                          product.stock > 10 ? 'bg-green-500' : 
-                          product.stock > 0 ? 'bg-yellow-500' : 'bg-red-500'
+                          product.stock > 10 ? 'bg-[#c82757]' : 
+                          product.stock > 0 ? 'bg-[#e87eb2]' : 'bg-[#19222d]'
                         }`} />
                         <span className="text-sm text-gray-600">
                           {product.stock > 0 ? `${product.stock} disponibles` : 'Sin stock'}
@@ -285,7 +285,7 @@ export default function FavoritosPage() {
                     <Button
                       onClick={() => handleAddToCart(product)}
                       disabled={product.stock === 0}
-                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+                      className="w-full bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                     >
                       <ShoppingCart className="w-4 h-4 mr-2" />
                       {product.stock === 0 ? 'Sin Stock' : 'Agregar al Carrito'}

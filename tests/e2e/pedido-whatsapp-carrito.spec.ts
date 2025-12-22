@@ -61,11 +61,6 @@ test.describe('Crear Pedido desde Carrito y Enviar por WhatsApp', () => {
           
           // Verificar que se agregó (puede aparecer un toast o cambiar el contador del carrito)
           totalUnits += 1; // Asumimos 1 unidad por producto agregado
-          
-          // Si ya tenemos 5 unidades, salir del loop
-          if (totalUnits >= 5) {
-            break;
-          }
         }
       } catch (error) {
         console.log(`Error agregando producto ${i}:`, error);
@@ -120,7 +115,7 @@ test.describe('Crear Pedido desde Carrito y Enviar por WhatsApp', () => {
       
       // Verificar que la URL es de WhatsApp
       expect(whatsappUrl).toContain('wa.me');
-      expect(whatsappUrl).toContain('543407440243');
+      expect(whatsappUrl).toContain('543407532790');
 
       // Extraer el mensaje de la URL
       const urlParams = new URLSearchParams(whatsappUrl.split('?')[1]);
@@ -135,10 +130,10 @@ test.describe('Crear Pedido desde Carrito y Enviar por WhatsApp', () => {
       expect(message).toMatch(/Hola.*cómo estás/i);
       
       // Debe contener el mensaje sobre el carrito
-      expect(message).toMatch(/carrito.*mayorista/i);
+      expect(message).toMatch(/carrito.*Boutique Local|Boutique Local/i);
       
       // Debe contener el número de pedido
-      expect(message).toMatch(/Número de pedido|📦.*ZK-/i);
+      expect(message).toMatch(/Número de pedido|📦.*BL-/i);
       
       // Debe contener la cantidad de artículos
       expect(message).toMatch(/Cantidad de artículos|🧸/i);
@@ -189,8 +184,8 @@ test.describe('Crear Pedido desde Carrito y Enviar por WhatsApp', () => {
       return;
     }
 
-    // Agregar productos múltiples veces para llegar a 5 unidades
-    for (let i = 0; i < 5; i++) {
+    // Agregar productos al carrito (sin restricción de cantidad mínima)
+    for (let i = 0; i < 2; i++) {
       await addButton.click();
       await page.waitForTimeout(500);
     }

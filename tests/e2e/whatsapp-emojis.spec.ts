@@ -134,9 +134,9 @@ test.describe('Emojis en Mensaje de WhatsApp', () => {
     // Test unitario para verificar la codificación
     const testMessage = `Hola 👋, ¿cómo estás?
 
-Acabo de armar mi carrito en la web mayorista.
+Acabo de armar mi carrito en Boutique Local.
 
-📦 Número de pedido: ZK-20251208-0018
+📦 Número de pedido: BL-20251208-0018
 
 🧸 Cantidad de artículos: 5
 

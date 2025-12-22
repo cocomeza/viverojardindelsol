@@ -15,21 +15,21 @@ interface SEOProps {
 }
 
 export function SEO({
-  title = 'Zingarito Kids - Tienda Mayorista de Ropa Infantil',
-  description = 'Tienda mayorista especializada en ropa infantil de calidad. Productos para niños y niñas con compra mínima de 5 unidades.',
-  keywords = ['zingarito kids', 'ropa infantil', 'mayorista', 'villa ramallo'],
+  title = 'DistribuidoraBA - Sistema de Gestión Mayorista',
+  description = 'Plataforma de gestión para distribuidoras mayoristas. Sistema completo de administración de inventario, pedidos y clientes.',
+  keywords = ['distribuidora', 'mayorista', 'sistema de gestión', 'inventario', 'buenos aires'],
   image = '/og-image.jpg',
-  url = 'https://zingaritokids.com',
+  url = 'https://distribuidoraba.com',
   type = 'website',
-  author = 'Zingarito Kids',
+  author = 'DistribuidoraBA',
   publishedTime,
   modifiedTime,
   section,
   tags = [],
 }: SEOProps) {
-  const fullTitle = title.includes('Zingarito Kids') ? title : `${title} | Zingarito Kids`
-  const fullUrl = url.startsWith('http') ? url : `https://zingaritokids.com${url}`
-  const fullImage = image.startsWith('http') ? image : `https://zingaritokids.com${image}`
+  const fullTitle = title.includes('DistribuidoraBA') ? title : `${title} | DistribuidoraBA`
+  const fullUrl = url.startsWith('http') ? url : `https://distribuidoraba.com${url}`
+  const fullImage = image.startsWith('http') ? image : `https://distribuidoraba.com${image}`
 
   return (
     <Head>
@@ -47,7 +47,7 @@ export function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={fullImage} />
       <meta property="og:url" content={fullUrl} />
-      <meta property="og:site_name" content="Zingarito Kids" />
+      <meta property="og:site_name" content="DistribuidoraBA" />
       <meta property="og:locale" content="es_AR" />
       
       {/* Twitter */}
@@ -57,8 +57,8 @@ export function SEO({
       <meta name="twitter:image" content={fullImage} />
       
       {/* Additional Meta Tags */}
-      <meta name="theme-color" content="#8B5CF6" />
-      <meta name="msapplication-TileColor" content="#8B5CF6" />
+      <meta name="theme-color" content="#3b82f6" />
+      <meta name="msapplication-TileColor" content="#3b82f6" />
       
       {/* Article specific */}
       {type === 'article' && publishedTime && (
@@ -86,25 +86,24 @@ export function SEO({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Organization',
-            name: 'Zingarito Kids',
-            description: 'Tienda mayorista especializada en ropa infantil de calidad',
-            url: 'https://zingaritokids.com',
-            logo: 'https://zingaritokids.com/logo.png',
+            name: 'DistribuidoraBA',
+            description: 'Sistema de gestión mayorista profesional',
+            url: 'https://distribuidoraba.com',
+            logo: 'https://distribuidoraba.com/logo.svg',
             contactPoint: {
               '@type': 'ContactPoint',
-              telephone: '+54-3407-440243',
+              telephone: '+54-11-1234-5678',
               contactType: 'customer service',
               availableLanguage: 'Spanish'
             },
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'San Martín 17',
-              addressLocality: 'Villa Ramallo',
+              addressLocality: 'Buenos Aires',
               addressRegion: 'Buenos Aires',
               addressCountry: 'AR'
             },
             sameAs: [
-              'https://www.instagram.com/zingaritokids'
+              'https://www.linkedin.com/company/distribuidoraba'
             ]
           })
         }}
