@@ -28,7 +28,7 @@ export default function Navbar() {
 
   const abrirWhatsApp = () => {
     const numero = '543407532790'
-    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Boutique Local.')
+    const mensaje = encodeURIComponent('Hola! Me gustaría obtener más información sobre Jardin del Sol - plantas y vivero.')
     window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank')
   }
 
@@ -53,7 +53,7 @@ export default function Navbar() {
   return (
     <>
       {/* Barra superior con contacto */}
-      <div className="bg-gradient-to-r from-[#c82757] via-[#b0234d] to-[#981f43] text-white text-xs sm:text-sm py-2.5 shadow-sm">
+      <div className="bg-gradient-to-r from-[#16a34a] via-[#15803d] to-[#166534] text-white text-xs sm:text-sm py-2.5 shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3 sm:gap-5">
@@ -69,7 +69,7 @@ export default function Navbar() {
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-lg">📍</span>
-              <span className="hidden sm:inline font-medium">Buenos Aires, Argentina</span>
+              <span className="hidden sm:inline font-medium">Villa Ramallo, Pcia. de Bs As</span>
             </div>
           </div>
         </div>
@@ -82,12 +82,12 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group" onClick={cerrarMenu}>
               <div className="text-2xl sm:text-3xl font-bold tracking-tight leading-none">
-                <span className="bg-gradient-to-r from-pink-600 via-rose-600 to-pink-700 bg-clip-text text-transparent">
-                  Boutique
+                <span className="bg-gradient-to-r from-emerald-600 via-green-600 to-teal-700 bg-clip-text text-transparent">
+                  Jardín
                 </span>
               </div>
-              <span className="text-xl sm:text-2xl font-extrabold text-pink-600 leading-none">
-                Local
+              <span className="text-xl sm:text-2xl font-extrabold text-green-600 leading-none">
+                del Sol
               </span>
             </Link>
 
@@ -128,31 +128,31 @@ export default function Navbar() {
                 <>
                   <Link
                     href="/admin"
-                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#16a34a] font-semibold transition-all hover:bg-[#f0fdf4] rounded-lg"
                   >
                     Panel Admin
                   </Link>
                   <Link
                     href="/admin/productos"
-                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#16a34a] font-semibold transition-all hover:bg-[#f0fdf4] rounded-lg"
                   >
                     Productos
                   </Link>
                   <Link
                     href="/admin/clientes"
-                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#16a34a] font-semibold transition-all hover:bg-[#f0fdf4] rounded-lg"
                   >
                     Clientes
                   </Link>
                   <Link
                     href="/admin/precios"
-                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#16a34a] font-semibold transition-all hover:bg-[#f0fdf4] rounded-lg"
                   >
                     Precios
                   </Link>
                   <Link
                     href="/admin/inventario"
-                    className="px-4 py-2 text-gray-700 hover:text-[#c82757] font-semibold transition-all hover:bg-[#f8eff0] rounded-lg"
+                    className="px-4 py-2 text-gray-700 hover:text-[#16a34a] font-semibold transition-all hover:bg-[#f0fdf4] rounded-lg"
                   >
                     Inventario
                   </Link>
@@ -167,11 +167,11 @@ export default function Navbar() {
                 <Button
                   variant="outline"
                   onClick={handleCartClick}
-                  className="relative h-10 px-4 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-50 transition-all duration-200"
+                  className="relative h-10 px-4 border-2 border-green-200 hover:border-green-400 hover:bg-green-50 transition-all duration-200"
                 >
-                  <ShoppingCart className="w-5 h-5 text-purple-600" />
+                  <ShoppingCart className="w-5 h-5 text-green-600" />
                   {mounted && totalCartItems > 0 && (
-                    <Badge className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-gradient-to-r from-red-500 to-pink-500 border-2 border-white text-white font-bold text-xs animate-pulse">
+                    <Badge className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-gradient-to-r from-green-500 to-emerald-600 border-2 border-white text-white font-bold text-xs animate-pulse">
                       {totalCartItems}
                     </Badge>
                   )}
@@ -206,7 +206,7 @@ export default function Navbar() {
                   </Button>
                   <Button
                     onClick={() => window.location.href = '/auth/registro'}
-                    className="h-10 px-4 bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white"
+                    className="h-10 px-4 bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:from-[#15803d] hover:to-[#166534] text-white"
                   >
                     Registrarse
                   </Button>
@@ -222,11 +222,11 @@ export default function Navbar() {
                   variant="outline"
                   size="sm"
                   onClick={handleCartClick}
-                  className="relative h-9 w-9 p-0 border-2 border-pink-200 hover:border-pink-400 hover:bg-pink-50"
+                  className="relative h-9 w-9 p-0 border-2 border-green-200 hover:border-green-400 hover:bg-green-50"
                 >
-                  <ShoppingCart className="w-5 h-5 text-pink-600" />
+                  <ShoppingCart className="w-5 h-5 text-green-600" />
                   {mounted && totalCartItems > 0 && (
-                    <Badge className="absolute -top-1.5 -right-1.5 h-5 w-5 flex items-center justify-center p-0 bg-gradient-to-r from-red-500 to-pink-500 border-2 border-white text-white font-bold text-xs animate-pulse">
+                    <Badge className="absolute -top-1.5 -right-1.5 h-5 w-5 flex items-center justify-center p-0 bg-gradient-to-r from-green-500 to-emerald-600 border-2 border-white text-white font-bold text-xs animate-pulse">
                       {totalCartItems}
                     </Badge>
                   )}
@@ -272,35 +272,35 @@ export default function Navbar() {
                     <Link
                       href="/"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       🏠 Inicio
                     </Link>
                     <Link
                       href="/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/sobre-nosotros"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       ℹ️ Nosotros
                     </Link>
                     <Link
                       href="/contacto"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📧 Contacto
                     </Link>
                     <Link
                       href="/auth/login"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center bg-gradient-to-r from-[#e87eb2] to-[#c82757] text-white hover:from-[#d16a9e] hover:to-[#b0234d] font-semibold transition-all rounded-lg text-base shadow-md"
+                      className="block py-3 px-4 text-center bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white hover:from-[#15803d] hover:to-[#166534] font-semibold transition-all rounded-lg text-base shadow-md"
                     >
                       🔐 Iniciar Sesión
                     </Link>
@@ -313,28 +313,28 @@ export default function Navbar() {
                     <Link
                       href="/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/mis-pedidos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📋 Mis Pedidos
                     </Link>
                     <Link
                       href="/favoritos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       ❤️ Favoritos
                     </Link>
                     <Link
                       href="/mi-perfil"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       ⚙️ Mi Perfil
                     </Link>
@@ -347,35 +347,35 @@ export default function Navbar() {
                     <Link
                       href="/admin"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-pink-700 hover:text-pink-900 hover:bg-pink-50 font-semibold transition-all rounded-lg text-base bg-pink-50/50"
+                      className="block py-3 px-4 text-center text-green-700 hover:text-green-900 hover:bg-green-50 font-semibold transition-all rounded-lg text-base bg-green-50/50"
                     >
                       🏠 Panel Admin
                     </Link>
                     <Link
                       href="/admin/productos"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Productos
                     </Link>
                     <Link
                       href="/admin/clientes"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       👥 Clientes
                     </Link>
                     <Link
                       href="/admin/precios"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       💰 Precios
                     </Link>
                     <Link
                       href="/admin/inventario"
                       onClick={cerrarMenu}
-                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#c82757] hover:bg-[#f8eff0] font-medium transition-all rounded-lg text-base"
+                      className="block py-3 px-4 text-center text-gray-700 hover:text-[#16a34a] hover:bg-[#f0fdf4] font-medium transition-all rounded-lg text-base"
                     >
                       📦 Inventario
                     </Link>

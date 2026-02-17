@@ -289,14 +289,14 @@ export function ProductCard({ product }: ProductCardProps) {
 
     if (hasVariants) {
       if (showSizeOptions && !currentSizeKey) {
-        toast.error('Elegí un talle disponible antes de agregar al carrito')
+        toast.error('Elegí un tamaño disponible antes de agregar al carrito')
         return
       }
 
       if (showColorOptions && !selectedColorKey) {
-        toast.error(
+          toast.error(
           disableColorSelection
-            ? 'Elegí un talle para ver los colores disponibles'
+            ? 'Elegí un tamaño para ver los colores disponibles'
             : 'Elegí un color disponible antes de agregar al carrito'
         )
         return
@@ -455,7 +455,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <>
-      <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 border-0 bg-gradient-to-br from-white to-gray-50 rounded-2xl relative shadow-lg hover:shadow-pink-500/30 animate-in fade-in">
+      <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 border-0 bg-gradient-to-br from-white to-gray-50 rounded-2xl relative shadow-lg hover:shadow-green-500/30 animate-in fade-in">
         {/* Botón de favoritos - Solo para clientes, no para admins */}
         {!isAdmin && (
           <div
@@ -488,7 +488,7 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
 
         {/* Imagen del producto */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50 mb-0 z-10">
+        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 mb-0 z-10">
           {images.length > 0 ? (
             <OptimizedImage
               src={images[currentImageIndex]}
@@ -553,7 +553,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 e.stopPropagation()
                 setIsQuickViewOpen(true)
               }}
-              className="bg-white text-pink-600 hover:bg-pink-50 font-semibold px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition-all pointer-events-auto"
+              className="bg-white text-green-600 hover:bg-green-50 font-semibold px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition-all pointer-events-auto"
             >
               <Eye className="w-5 h-5 mr-2" />
               Vista Rápida
@@ -561,9 +561,9 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
           
           {/* Badge de descuento */}
-        {hasDiscount && (
+          {hasDiscount && (
             <div className="absolute bottom-4 left-4 z-20">
-              <Badge className="bg-gradient-to-r from-red-500 to-pink-500 text-white font-bold px-3 py-1 text-sm rounded-full shadow-lg">
+              <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-3 py-1 text-sm rounded-full shadow-lg">
                 -{discountPercentage}%
               </Badge>
             </div>
@@ -583,26 +583,26 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Título del producto */}
           <div className="space-y-1">
-            <h3 className="font-bold text-lg line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-600 group-hover:to-rose-600 transition-all duration-300 leading-tight text-gray-900">
+            <h3 className="font-bold text-lg line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-green-600 group-hover:to-emerald-600 transition-all duration-300 leading-tight text-gray-900">
               {product.name}
             </h3>
             
           </div>
 
-          {/* Precio Mayorista - Sección Mejorada */}
-          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0] border-2 border-[#e87eb2]/30 p-4 shadow-sm hover:shadow-md transition-all duration-300">
+          {/* Precio - Sección */}
+          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#f0fdf4] border-2 border-[#22c55e]/30 p-4 shadow-sm hover:shadow-md transition-all duration-300">
             {/* Decoración de fondo */}
-            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#e87eb2]/30 to-[#c82757]/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
-            <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-[#c82757]/30 to-[#e87eb2]/30 rounded-full blur-xl -ml-8 -mb-8"></div>
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#4ade80]/30 to-[#22c55e]/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
+            <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-[#22c55e]/30 to-[#4ade80]/30 rounded-full blur-xl -ml-8 -mb-8"></div>
             
             <div className="relative space-y-3">
               {/* Badge destacado */}
               <div className="flex items-center justify-between">
-                <Badge className="bg-gradient-to-r from-[#e87eb2] to-[#c82757] text-white font-bold px-3 py-1 text-xs shadow-md border-0">
-                  💼 Precio
+                <Badge className="bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-white font-bold px-3 py-1 text-xs shadow-md border-0">
+                  🌿 Precio
                 </Badge>
                 {hasDiscount && (
-                  <Badge className="bg-gradient-to-r from-[#c82757] to-[#b0234d] text-white font-bold px-2 py-1 text-xs shadow-md border-0">
+                  <Badge className="bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white font-bold px-2 py-1 text-xs shadow-md border-0">
                     Ahorra {discountPercentage}%
                   </Badge>
                 )}
@@ -610,10 +610,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
               {/* Precio destacado */}
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold bg-gradient-to-r from-[#c82757] to-[#e87eb2] bg-clip-text text-transparent">
+                <span className="text-3xl font-extrabold bg-gradient-to-r from-[#16a34a] to-[#22c55e] bg-clip-text text-transparent">
                   {formatPrice(product.wholesale_price)}
                 </span>
-                <span className="text-sm font-medium text-[#c82757]">por unidad</span>
+                <span className="text-sm font-medium text-[#16a34a]">por unidad</span>
               </div>
 
               {/* Precio regular tachado si hay descuento */}
@@ -627,11 +627,11 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           </div>
 
-          {/* Selección de Talle */}
+          {/* Selección de Tamaño */}
           {showSizeOptions && (
             <div className="space-y-2">
               <label className="text-sm font-semibold text-gray-900">
-                Talle: {selectedSizeLabel || 'Elegí'}
+                Tamaño: {selectedSizeLabel || 'Elegí'}
                 {selectedSizeLabel && (
                   <span className="text-xs text-gray-500 ml-2">({availableStock} disponibles)</span>
                 )}
@@ -650,7 +650,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       disabled={sizeDisabled}
                       className={`px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
                         currentSizeKey === size.key
-                          ? 'border-[#c82757] bg-[#f8eff0] text-[#c82757]'
+                          ? 'border-[#16a34a] bg-[#f0fdf4] text-[#16a34a]'
                           : 'border-gray-200 hover:border-gray-300 text-gray-700'
                       } ${sizeDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                       title={`Stock disponible: ${size.totalStock}`}
@@ -669,13 +669,13 @@ export function ProductCard({ product }: ProductCardProps) {
             <div className="space-y-2">
               <label className="text-sm font-semibold text-gray-900">
                 Color:{' '}
-                <span className="text-pink-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
+                <span className="text-green-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
                 {selectedColorLabel && (
                   <span className="text-xs text-gray-500 ml-2">({availableStock} disponibles)</span>
                 )}
               </label>
               {disableColorSelection && (
-                <p className="text-xs text-gray-500">Primero elegí un talle para ver los colores disponibles.</p>
+                <p className="text-xs text-gray-500">Primero elegí un tamaño para ver los colores disponibles.</p>
               )}
               <div className="flex flex-wrap gap-2">
                 {colorOptions.map((color) => {
@@ -691,7 +691,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       disabled={colorDisabled}
                       className={`w-10 h-10 rounded-full border-2 transition-all ${
                         selectedColorKey === color.key
-                          ? 'border-purple-600 scale-110 shadow-md'
+                          ? 'border-green-600 scale-110 shadow-md'
                           : 'border-gray-200 hover:border-gray-300'
                       } ${colorDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                       title={`Stock disponible: ${color.stock}`}
@@ -718,8 +718,8 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className={`w-2 h-2 rounded-full ${
-                availableStock > 10 ? 'bg-[#c82757]' :
-                availableStock > 0 ? 'bg-[#e87eb2]' : 'bg-[#19222d]'
+                availableStock > 10 ? 'bg-[#16a34a]' :
+                availableStock > 0 ? 'bg-[#22c55e]' : 'bg-[#1a3d21]'
               }`} />
               <span className="text-sm text-gray-600">
                 {availableStock > 0 ? `${availableStock} disponibles` : 'Sin stock'}
@@ -732,7 +732,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <Button
               onClick={handleAddToCart}
               disabled={availableStock === 0}
-              className="w-full bg-gradient-to-r from-pink-600 via-rose-600 to-pink-700 hover:from-pink-700 hover:via-rose-700 hover:to-pink-800 text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-pink-500/30 transform hover:scale-105"
+              className="w-full bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 hover:from-green-700 hover:via-emerald-700 hover:to-green-800 text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-green-500/30 transform hover:scale-105"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
               {availableStock === 0 ? 'Sin Stock' : 'Agregar al Carrito'}

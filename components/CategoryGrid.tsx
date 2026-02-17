@@ -43,26 +43,30 @@ export function CategoryGrid() {
     }
   }
 
-  // Iconos por tipo de categoría
+  // Iconos por tipo de categoría - Plantas
   const getCategoryIcon = (category: Category) => {
     const name = category.name.toLowerCase()
-    if (name.includes('mujer') || name.includes('dama')) return '👗'
-    if (name.includes('hombre') || name.includes('caballero')) return '👔'
-    if (name.includes('niño') || name.includes('niña') || name.includes('kids')) return '👶'
-    if (name.includes('bebé') || name.includes('baby')) return '🍼'
-    if (name.includes('accesorio')) return '👜'
-    return '👕'
+    if (name.includes('interior') || name.includes('interiores')) return '🪴'
+    if (name.includes('exterior') || name.includes('exteriores')) return '🌿'
+    if (name.includes('cactus')) return '🌵'
+    if (name.includes('suculent') || name.includes('suculenta')) return '🪷'
+    if (name.includes('semilla') || name.includes('seeds')) return '🌱'
+    if (name.includes('fertilizante') || name.includes('abono')) return '🧪'
+    if (name.includes('herramienta') || name.includes('maceta')) return '🪴'
+    if (name.includes('flor') || name.includes('flores')) return '🌸'
+    if (name.includes('arbusto') || name.includes('árbol')) return '🌳'
+    return '🌿'
   }
 
-  // Colores por categoría - Nueva paleta custom
+  // Colores por categoría - Paleta verde Jardin del Sol
   const getCategoryColor = (index: number) => {
     const colors = [
-      'from-[#c82757] to-[#b0234d]', // Maroon Flush
-      'from-[#e87eb2] to-[#d16a9e]', // Carissma
-      'from-[#c82757] to-[#e87eb2]', // Maroon a Carissma
-      'from-[#19222d] to-[#c82757]', // Mirage a Maroon
-      'from-[#e87eb2] to-[#c82757]', // Carissma a Maroon
-      'from-[#c82757] to-[#981f43]', // Maroon oscuro
+      'from-[#16a34a] to-[#15803d]',
+      'from-[#2d8a5e] to-[#256f4a]',
+      'from-[#16a34a] to-[#2d8a5e]',
+      'from-[#1a3d21] to-[#16a34a]',
+      'from-[#2d8a5e] to-[#16a34a]',
+      'from-[#16a34a] to-[#166534]',
     ]
     return colors[index % colors.length]
   }
@@ -89,7 +93,7 @@ export function CategoryGrid() {
         </h2>
         <Link
           href="/productos"
-          className="flex items-center gap-2 text-[#c82757] hover:text-[#b0234d] font-semibold text-sm sm:text-base transition-colors"
+          className="flex items-center gap-2 text-[#16a34a] hover:text-[#15803d] font-semibold text-sm sm:text-base transition-colors"
         >
           Ver todas
           <ArrowRight className="w-4 h-4" />

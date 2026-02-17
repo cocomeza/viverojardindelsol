@@ -1,7 +1,7 @@
 {
-  "name": "distribuidora-ba",
+  "name": "jardin-del-sol",
   "version": "1.0.0",
-  "description": "Sistema de gestión mayorista - DistribuidoraBA",
+  "description": "Jardin del Sol - Vivero de plantas en Villa Ramallo, Pcia de Bs As",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -1,53 +1,53 @@
 // =====================================================
-// BOUTIQUE LOCAL - CONFIGURACIÓN DE MARCA Y ESTILOS
-// Tienda de ropa minorista - Estilo provincia de Buenos Aires
+// JARDÍN DEL SOL - CONFIGURACIÓN DE MARCA Y ESTILOS
+// Vivero de plantas - Villa Ramallo, Provincia de Buenos Aires
 // =====================================================
 
 export const brandColors = {
-  // Colores principales - Paleta Custom
+  // Colores principales - Paleta Verde Natural (referencia imágenes)
   primary: {
-    50: '#f8eff0', // Dawn Pink
-    100: '#f5e0e3',
-    200: '#ecc0c7',
-    300: '#e0a0ab',
-    400: '#d4607a',
-    500: '#c82757', // Maroon Flush - Principal
-    600: '#b0234d',
-    700: '#981f43',
-    800: '#801b39',
-    900: '#68172f',
+    50: '#f0fdf4', // Verde muy claro
+    100: '#dcfce7',
+    200: '#bbf7d0',
+    300: '#86efac',
+    400: '#4ade80',
+    500: '#22c55e', // Verde principal - Jardin del Sol
+    600: '#16a34a',
+    700: '#15803d',
+    800: '#166534',
+    900: '#14532d',
   },
   
   secondary: {
-    50: '#fdf2f8',
-    100: '#fce7f3',
-    200: '#f5cfe6',
-    300: '#f0b7d9',
-    400: '#ec9fcc',
-    500: '#e87eb2', // Carissma - Secundario
-    600: '#d16a9e',
-    700: '#ba568a',
-    800: '#a34276',
-    900: '#8c2e62',
+    50: '#f0fdf4',
+    100: '#dcfce7',
+    200: '#bbf7d0',
+    300: '#86efac',
+    400: '#4ade80',
+    500: '#2d8a5e', // Verde teal - Secundario
+    600: '#256f4a',
+    700: '#1e5639',
+    800: '#173d28',
+    900: '#0f2518',
   },
   
   accent: {
-    50: '#e8eaed',
-    100: '#d1d5db',
-    200: '#a3abb7',
-    300: '#758193',
-    400: '#47576f',
-    500: '#19222d', // Mirage - Acento oscuro
-    600: '#141b24',
-    700: '#0f141b',
-    800: '#0a0d12',
-    900: '#050609',
+    50: '#f8faf8',
+    100: '#e8eee9',
+    200: '#d1ddd3',
+    300: '#a3bba7',
+    400: '#75997b',
+    500: '#1a3d21', // Verde oscuro - Acento
+    600: '#153119',
+    700: '#102611',
+    800: '#0a1c0a',
+    900: '#051104',
   },
   
   background: {
-    light: '#f8eff0', // Dawn Pink
+    light: '#f0fdf4', // Verde muy suave
     DEFAULT: '#ffffff',
-    dark: '#f5e0e3',
+    dark: '#ecfdf5',
   },
   
   // Colores funcionales
@@ -73,12 +73,12 @@ export const brandColors = {
   // WhatsApp verde
   whatsapp: '#25D366',
   
-  // Colores específicos para productos
+  // Colores específicos para productos (plantas)
   product: {
-    category1: '#c82757',    // Maroon Flush
-    category2: '#e87eb2',     // Carissma
-    category3: '#f8eff0',     // Dawn Pink
-    category4: '#19222d',     // Mirage
+    category1: '#22c55e',    // Verde principal
+    category2: '#2d8a5e',    // Verde teal
+    category3: '#f0fdf4',    // Verde claro
+    category4: '#1a3d21',    // Verde oscuro
   },
   
   // Colores para estados de pedidos
@@ -231,7 +231,7 @@ export const brandComponents = {
   
   input: {
     borderColor: brandColors.gray[300],
-    focusBorderColor: brandColors.primary[500],
+    focusBorderColor: brandColors.primary[600],
     errorBorderColor: brandColors.error,
     borderRadius: brandRadius.md,
   },
@@ -273,20 +273,20 @@ export const brandThemes = {
 
 // Configuración de la marca
 export const brandInfo = {
-  name: 'Boutique Local',
-  tagline: 'Tu tienda de ropa en provincia',
-  description: 'Tienda de ropa minorista en provincia de Buenos Aires. Moda accesible y de calidad para toda la familia',
-  website: 'https://boutiquelocal.com',
-  email: 'contacto@boutiquelocal.com',
+  name: 'Jardin del Sol',
+  tagline: 'Traé la belleza de la naturaleza a tu hogar',
+  description: 'Vivero de plantas en Villa Ramallo, provincia de Buenos Aires. Plantas de interior, exterior, cactus, suculentas y más. Asesoramiento personalizado.',
+  website: 'https://jardindelsol.com.ar',
+  email: 'contacto@jardindelsol.com.ar',
   phone: '0340 753-2790',
   whatsapp: '543407532790',
-  address: 'Provincia de Buenos Aires, Argentina',
+  address: 'Villa Ramallo, Provincia de Buenos Aires, Argentina',
   
   // Configuración de redes sociales
   social: {
-    instagram: '@boutiquelocal',
-    facebook: 'BoutiqueLocal',
-    tiktok: '@boutiquelocal',
+    instagram: '@jardindelsol',
+    facebook: 'JardinDelSol',
+    tiktok: '@jardindelsol',
   },
   
   // Configuración de horarios
@@ -319,7 +319,7 @@ export const brandInfo = {
   retail: {
     minOrderAmount: 0,
     freeShippingThreshold: 15000, // Envío gratis desde $15.000
-    discountPercentage: 0, // Sin descuentos por defecto en minorista
+    discountPercentage: 0,
   },
 };
 

@@ -1,6 +1,6 @@
-# 🛍️ Boutique Local - Tienda de Ropa
+# 🌿 Jardin del Sol - Vivero de Plantas
 
-Plataforma e-commerce moderna para Boutique Local, tienda de ropa con catálogo completo, carrito de compras, pedidos por WhatsApp y panel administrativo.
+Plataforma e-commerce moderna para Jardin del Sol, vivero de plantas en Villa Ramallo (Pcia. de Bs As) con catálogo completo, carrito de compras, pedidos por WhatsApp y panel administrativo.
 
 [![Deploy](https://vercel.com/button)](https://vercel.com/new)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
@@ -68,14 +68,14 @@ Abre [http://localhost:3000](http://localhost:3000)
 
 ## ✨ Características
 
-### 🛍️ E-commerce Público
-- ✅ Catálogo de productos con filtros avanzados
-- ✅ Filtrado por categorías, precios, colores y talles
+### 🌿 E-commerce Público
+- ✅ Catálogo de plantas con filtros avanzados
+- ✅ Filtrado por categorías, precios, colores y tamaños
 - ✅ Carrito de compras persistente (sin necesidad de login)
 - ✅ Sistema de favoritos (requiere login)
 - ✅ Búsqueda en tiempo real
 - ✅ Vista previa rápida de productos
-- ✅ Agregar productos al carrito sin autenticación
+- ✅ Agregar plantas al carrito sin autenticación
 - ✅ Envío de pedidos por WhatsApp sin autenticación
 
 ### 📦 Sistema de Pedidos
@@ -183,20 +183,20 @@ Ver [INSTRUCCIONES-MIGRACION-SUPABASE.md](./INSTRUCCIONES-MIGRACION-SUPABASE.md)
 
 ## 🎨 Paleta de Colores
 
-La aplicación utiliza una paleta de colores personalizada:
+La aplicación utiliza una paleta verde natural:
 
-- **Maroon Flush**: `#c82757` - Color principal
-- **Dawn Pink**: `#f8eff0` - Fondo suave
-- **Mirage**: `#19222d` - Texto oscuro
-- **Carissma**: `#e87eb2` - Acentos
+- **Verde Principal**: `#16a34a` - Color principal
+- **Verde Claro**: `#f0fdf4` - Fondo suave
+- **Verde Oscuro**: `#1a3d21` - Acentos
+- **Verde Teal**: `#2d8a5e` - Secundario
 
 ---
 
 ## 📱 Información de Contacto
 
 - **WhatsApp**: 0340 753-2790
-- **Email**: contacto@boutiquelocal.com
-- **Ubicación**: Argentina
+- **Email**: contacto@jardindelsol.com.ar
+- **Ubicación**: Villa Ramallo, Provincia de Buenos Aires, Argentina
 
 ---
 
@@ -236,11 +236,11 @@ El proyecto incluye:
 
 ## 🆕 Características Recientes
 
-### Versión Actual (Enero 2025)
-- ✅ **Carrito sin restricciones**: Los usuarios pueden agregar productos sin estar autenticados
+### Versión Actual (2025)
+- ✅ **Carrito sin restricciones**: Los usuarios pueden agregar plantas sin estar autenticados
 - ✅ **Pedidos sin login**: Envío de pedidos por WhatsApp sin necesidad de cuenta
-- ✅ **Paleta de colores**: Nueva paleta personalizada (Maroon Flush, Dawn Pink, Mirage, Carissma)
-- ✅ **WhatsApp actualizado**: Nuevo número 0340 753-2790
+- ✅ **Paleta verde**: Paleta natural para vivero (verdes, teal, tonos tierra)
+- ✅ **Jardin del Sol**: Vivero en Villa Ramallo, Pcia. de Bs As
 - ✅ **Sin límites de compra**: Eliminada la restricción de cantidad mínima
 - ✅ **Base de datos consolidada**: Script SQL único para migración fácil
 - ✅ **Tests actualizados**: Suite completa de tests E2E actualizada y expandida (29+ tests)
@@ -249,7 +249,7 @@ El proyecto incluye:
 
 ## 📝 Licencia
 
-Todos los derechos reservados © 2025 Boutique Local
+Todos los derechos reservados © 2025 Jardin del Sol
 
 ---
 

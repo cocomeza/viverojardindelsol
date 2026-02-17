@@ -11,27 +11,29 @@ export const viewport: Viewport = {
   maximumScale: 1,
   colorScheme: 'light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#e97341' },
-    { media: '(prefers-color-scheme: dark)', color: '#d85a2a' },
+    { media: '(prefers-color-scheme: light)', color: '#16a34a' },
+    { media: '(prefers-color-scheme: dark)', color: '#15803d' },
   ],
 }
 
 export const metadata: Metadata = {
-  title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
-  description: 'Tienda de ropa minorista en provincia de Buenos Aires. Moda accesible y de calidad para toda la familia. Envíos a domicilio y atención personalizada.',
+  title: 'Jardin del Sol - Vivero de Plantas en Villa Ramallo',
+  description: 'Vivero de plantas en Villa Ramallo, provincia de Buenos Aires. Plantas de interior, exterior, cactus, suculentas y más. Asesoramiento personalizado y envíos a domicilio.',
   keywords: [
-    'tienda de ropa',
-    'ropa provincia',
-    'moda accesible',
-    'ropa familia',
-    'boutique',
+    'vivero',
+    'plantas',
+    'villa ramallo',
+    'plantas de interior',
+    'cactus',
+    'suculentas',
     'buenos aires',
     'argentina',
-    'comprar ropa online'
+    'comprar plantas online',
+    'jardin del sol'
   ],
-  authors: [{ name: 'Boutique Local' }],
-  creator: 'Boutique Local',
-  publisher: 'Boutique Local',
+  authors: [{ name: 'Jardin del Sol' }],
+  creator: 'Jardin del Sol',
+  publisher: 'Jardin del Sol',
   formatDetection: {
     email: false,
     address: false,
@@ -42,16 +44,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
-    description: 'Tienda de ropa minorista en provincia de Buenos Aires. Moda accesible y de calidad para toda la familia.',
+    title: 'Jardin del Sol - Vivero de Plantas en Villa Ramallo',
+    description: 'Vivero de plantas en Villa Ramallo, provincia de Buenos Aires. Plantas de interior, exterior, cactus y suculentas. Asesoramiento personalizado.',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-    siteName: 'Boutique Local',
+    siteName: 'Jardin del Sol',
     images: [
       {
         url: '/logo.svg',
         width: 1200,
         height: 630,
-        alt: 'Boutique Local Logo',
+        alt: 'Jardin del Sol - Vivero de Plantas',
       },
     ],
     locale: 'es_AR',
@@ -59,8 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Boutique Local - Tu Tienda de Ropa en Provincia',
-    description: 'Moda accesible y de calidad para toda la familia en provincia de Buenos Aires.',
+    title: 'Jardin del Sol - Vivero de Plantas en Villa Ramallo',
+    description: 'Plantas de interior, exterior, cactus y suculentas en Villa Ramallo, provincia de Buenos Aires.',
     images: ['/logo.svg'],
   },
   robots: {
@@ -78,7 +80,7 @@ export const metadata: Metadata = {
     google: 'tu-google-verification-code',
   },
   category: 'ecommerce',
-  classification: 'Tienda de Ropa',
+  classification: 'Vivero de Plantas',
   referrer: 'origin-when-cross-origin',
   icons: {
     icon: [
@@ -90,7 +92,7 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    'msapplication-TileColor': '#e97341',
+    'msapplication-TileColor': '#16a34a',
   },
 }
 

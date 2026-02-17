@@ -224,7 +224,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                     size="sm"
                     className={`w-full justify-start font-semibold ${
                       filters.category === '' 
-                        ? 'bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white border-0 focus-visible:ring-[#c82757]' 
+                        ? 'bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:from-[#15803d] hover:to-[#166534] text-white border-0 focus-visible:ring-[#16a34a]' 
                         : ''
                     }`}
                     onClick={() => {
@@ -246,7 +246,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                       <div
                         key={category.id}
                         className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 transition-colors ${
-                          isSelected ? 'bg-pink-50 border border-pink-200' : ''
+                          isSelected ? 'bg-green-50 border border-green-200' : ''
                         }`}
                         onClick={() => {
                           const updatedFilters = {
@@ -292,7 +292,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                   <div
                     key={color}
                     className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.colors.includes(color) ? 'bg-pink-50 border border-pink-200' : ''
+                      filters.colors.includes(color) ? 'bg-green-50 border border-green-200' : ''
                     }`}
                     onClick={() => handleArrayFilterChange('colors', color)}
                   >
@@ -328,7 +328,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
               onClick={() => toggleSection('sizes')}
             >
               <span className="font-bold text-gray-800 text-left">
-                📏 TALLE ({allSizes.length})
+                📏 TAMAÑO ({allSizes.length})
               </span>
               {expandedSections.sizes ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
             </Button>
@@ -339,7 +339,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                   <div
                     key={size}
                     className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.sizes.includes(size) ? 'bg-pink-50 border border-pink-200' : ''
+                      filters.sizes.includes(size) ? 'bg-green-50 border border-green-200' : ''
                     }`}
                     onClick={() => handleArrayFilterChange('sizes', size)}
                   >
@@ -380,7 +380,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
                     type="number"
                     value={filters.priceMin}
                     onChange={(e) => handleFilterChange('priceMin', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-[#c82757]"
+                    className="border-2 border-gray-300 focus:border-[#16a34a]"
                   />
                 </div>
                 <div className="flex-1">
@@ -390,11 +390,11 @@ export function ProductFilters({ products, onFilterChange, categories, available
                     type="number"
                     value={filters.priceMax}
                     onChange={(e) => handleFilterChange('priceMax', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-[#c82757]"
+                    className="border-2 border-gray-300 focus:border-[#16a34a]"
                   />
                 </div>
               </div>
-              <Button className="w-full bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white">
+              <Button className="w-full bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:from-[#15803d] hover:to-[#166534] text-white">
                 →
               </Button>
             </div>
