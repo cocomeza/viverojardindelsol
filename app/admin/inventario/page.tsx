@@ -788,7 +788,7 @@ export default function AdminInventarioPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#2E6A4B]"></div>
       </div>
     )
   }
@@ -1063,7 +1063,7 @@ export default function AdminInventarioPage() {
                     {entry.change_type === 'entrada' && <TrendingUp className="w-5 h-5 text-green-600" />}
                     {entry.change_type === 'salida' && <TrendingDown className="w-5 h-5 text-red-600" />}
                     {entry.change_type === 'ajuste' && <RefreshCw className="w-5 h-5 text-blue-600" />}
-                    {entry.change_type === 'importación' && <FileText className="w-5 h-5 text-purple-600" />}
+                    {entry.change_type === 'importación' && <FileText className="w-5 h-5 text-[#2E6A4B]" />}
                     <div>
                       <p className="font-medium">{entry.product_name}</p>
                       <p className="text-sm text-gray-600">{entry.notes || entry.change_type}</p>
@@ -1132,7 +1132,7 @@ export default function AdminInventarioPage() {
                 <Button variant="outline" className="flex-1" onClick={() => setSelectedProduct(null)}>
                   Cancelar
                 </Button>
-                <Button className="flex-1 bg-purple-600 hover:bg-purple-700" onClick={handleAdjustStock}>
+                <Button className="flex-1 bg-[#2E6A4B] hover:bg-[#166534]" onClick={handleAdjustStock}>
                   Aplicar Ajuste
                 </Button>
               </div>

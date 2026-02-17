@@ -123,19 +123,19 @@ export default function AdminDashboard() {
 
   if (isCheckingAuth || loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#f0fdf4] flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
-            <div className="w-20 h-20 border-4 border-purple-200 rounded-full animate-spin"></div>
-            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-purple-600 rounded-full animate-spin"></div>
+            <div className="w-20 h-20 border-4 border-[#bbf7d0] rounded-full animate-spin"></div>
+            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-[#2E6A4B] rounded-full animate-spin"></div>
           </div>
           <p className="mt-6 text-gray-600 font-medium">
             {isCheckingAuth ? 'Verificando acceso...' : 'Cargando panel administrativo...'}
           </p>
           <div className="mt-4 flex justify-center space-x-1">
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce"></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
           </div>
         </div>
       </div>
@@ -143,9 +143,9 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0]">
+    <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#f0fdf4]">
       {/* Hero Header with Spotlight and TextGenerateEffect */}
-      <div className="relative h-[40vh] w-full flex items-center justify-center overflow-hidden rounded-b-3xl shadow-xl bg-gradient-to-br from-[#c82757] via-[#d4607a] to-[#e87eb2]">
+      <div className="relative h-[40vh] w-full flex items-center justify-center overflow-hidden rounded-b-3xl shadow-xl bg-gradient-to-br from-[#2E6A4B] via-[#256f4a] to-[#16a34a]">
         <Spotlight
           className="-top-40 left-0 md:left-60 md:-top-20"
           fill="white"
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
             className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg"
           />
           <p className="text-lg md:text-xl text-gray-200 mb-8 drop-shadow-md">
-            Dashboard principal de Zingarito Kids
+            Jardín del Sol - Vivero
           </p>
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-8 max-w-xl mx-auto hover:bg-white/20 transition-all duration-300">
             <p className="text-white font-semibold text-lg mb-2">
@@ -193,7 +193,7 @@ export default function AdminDashboard() {
             transition={{ delay: 0.8, duration: 0.5 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+            <Button className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
               <Plus className="w-5 h-5 mr-2" />
               Nuevo Producto
             </Button>
@@ -215,15 +215,15 @@ export default function AdminDashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
             >
-              <Card className="bg-gradient-to-br from-white to-[#f8eff0] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
+              <Card className="bg-gradient-to-br from-white to-[#f0fdf4] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-gray-700">Total Productos</CardTitle>
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#c82757] to-[#e87eb2] rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] rounded-full flex items-center justify-center">
                     <Package className="h-5 w-5 text-white" />
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-black text-[#c82757]">{stats.totalProducts}</div>
+                  <div className="text-3xl font-black text-[#2E6A4B]">{stats.totalProducts}</div>
                   <p className="text-sm text-gray-600 font-medium">
                     {stats.activeProducts} activos
                   </p>
@@ -238,15 +238,15 @@ export default function AdminDashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              <Card className="bg-gradient-to-br from-white to-[#f8eff0] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
+              <Card className="bg-gradient-to-br from-white to-[#f0fdf4] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-gray-700">Clientes</CardTitle>
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#c82757] to-[#e87eb2] rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] rounded-full flex items-center justify-center">
                     <Users className="h-5 w-5 text-white" />
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-black text-[#c82757]">{stats.totalCustomers}</div>
+                  <div className="text-3xl font-black text-[#2E6A4B]">{stats.totalCustomers}</div>
                   <p className="text-sm text-gray-600 font-medium">
                     Registrados
                   </p>
@@ -261,15 +261,15 @@ export default function AdminDashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
-              <Card className="bg-gradient-to-br from-white to-[#f8eff0] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
+              <Card className="bg-gradient-to-br from-white to-[#f0fdf4] border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-2xl">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-gray-700">Stock Bajo</CardTitle>
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#c82757] to-[#e87eb2] rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] rounded-full flex items-center justify-center">
                     <TrendingUp className="h-5 w-5 text-white" />
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-black text-[#c82757]">{stats.lowStockProducts}</div>
+                  <div className="text-3xl font-black text-[#2E6A4B]">{stats.lowStockProducts}</div>
                   <p className="text-sm text-gray-600 font-medium">
                     Requieren reposición
                   </p>
@@ -296,7 +296,7 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.5 }}
-            className="rounded-2xl bg-gradient-to-br from-[#c82757] via-[#d4607a] to-[#e87eb2] text-white shadow-xl p-6 space-y-4"
+            className="rounded-2xl bg-gradient-to-br from-[#2E6A4B] via-[#256f4a] to-[#16a34a] text-white shadow-xl p-6 space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -319,7 +319,7 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.5 }}
-            className="rounded-2xl bg-gradient-to-br from-[#c82757] via-[#d4607a] to-[#e87eb2] text-white shadow-xl p-6 space-y-4"
+            className="rounded-2xl bg-gradient-to-br from-[#2E6A4B] via-[#256f4a] to-[#16a34a] text-white shadow-xl p-6 space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -339,7 +339,7 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.5 }}
-            className="rounded-2xl bg-gradient-to-br from-[#c82757] via-[#e87eb2] to-[#d4607a] text-white shadow-xl p-6 space-y-4"
+            className="rounded-2xl bg-gradient-to-br from-[#2E6A4B] via-[#16a34a] to-[#256f4a] text-white shadow-xl p-6 space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -359,7 +359,7 @@ export default function AdminDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.5 }}
-            className="rounded-2xl bg-gradient-to-br from-[#c82757] via-[#e87eb2] to-[#d4607a] text-white shadow-xl p-6 space-y-4"
+            className="rounded-2xl bg-gradient-to-br from-[#2E6A4B] via-[#16a34a] to-[#256f4a] text-white shadow-xl p-6 space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 rounded-2xl bg-white/20 flex items-center justify-center">
@@ -378,7 +378,7 @@ export default function AdminDashboard() {
 
           {/* Gestión de Pedidos */}
         <Card className="mt-12 bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300">
-          <CardHeader className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] text-white rounded-t-lg">
+          <CardHeader className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] text-white rounded-t-lg">
             <CardTitle className="flex items-center gap-3 text-xl font-bold">
               <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                 <ShoppingBag className="w-5 h-5" />
@@ -388,18 +388,18 @@ export default function AdminDashboard() {
           </CardHeader>
           <CardContent className="p-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Button className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl" asChild>
+              <Button className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl" asChild>
                 <a href="/admin/pedidos">
                   Ver Todos los Pedidos
                 </a>
               </Button>
-              <Button className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
+              <Button className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
                 Pedidos Pendientes
               </Button>
-              <Button className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
+              <Button className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
                 Nuevos Registros
               </Button>
-              <Button className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
+              <Button className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl">
                 Exportar Lista
               </Button>
             </div>

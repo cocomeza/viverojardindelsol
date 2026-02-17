@@ -305,8 +305,8 @@ export default function AdminPedidosPage() {
     const statusMap: Record<string, { color: string; bg: string; label: string; icon: any }> = {
       pendiente: { color: 'yellow', bg: 'bg-yellow-50', label: 'Pendiente', icon: Package },
       confirmado: { color: 'blue', bg: 'bg-blue-50', label: 'Confirmado', icon: CheckCircle },
-      preparando: { color: 'purple', bg: 'bg-purple-50', label: 'Preparando', icon: Package },
-      en_preparacion: { color: 'purple', bg: 'bg-purple-50', label: 'EN PREPARACIÓN', icon: Package },
+      preparando: { color: 'purple', bg: 'bg-[#f0fdf4]', label: 'Preparando', icon: Package },
+      en_preparacion: { color: 'purple', bg: 'bg-[#f0fdf4]', label: 'EN PREPARACIÓN', icon: Package },
       enviado: { color: 'indigo', bg: 'bg-indigo-50', label: 'Enviado', icon: Truck },
       entregado: { color: 'green', bg: 'bg-green-50', label: 'ENTREGADO', icon: CheckCircle },
       cancelado: { color: 'red', bg: 'bg-red-50', label: 'Cancelado', icon: XCircle }
@@ -340,7 +340,7 @@ export default function AdminPedidosPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#2E6A4B]"></div>
       </div>
     )
   }
@@ -493,8 +493,8 @@ export default function AdminPedidosPage() {
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-3">
-                        <div className="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center">
-                          <FileText className="w-6 h-6 text-purple-600" />
+                        <div className="w-12 h-12 bg-[#f0fdf4] rounded-full flex items-center justify-center">
+                          <FileText className="w-6 h-6 text-[#2E6A4B]" />
                         </div>
                         <div>
                           <h3 className="text-lg font-bold text-gray-900">{order.order_number}</h3>
@@ -522,7 +522,7 @@ export default function AdminPedidosPage() {
                         </div>
                         <div>
                           <p className="text-sm text-gray-600 mb-1">Total</p>
-                          <p className="text-2xl font-bold text-purple-600">{formatPrice(order.total)}</p>
+                          <p className="text-2xl font-bold text-[#2E6A4B]">{formatPrice(order.total)}</p>
                         </div>
                       </div>
 
@@ -613,9 +613,9 @@ export default function AdminPedidosPage() {
 
             <div className="overflow-y-auto max-h-[calc(90vh-200px)] p-6">
               {/* ORDEN DE COMPRA */}
-              <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4 mb-6">
-                <h3 className="font-bold text-purple-900 mb-2 text-lg">📋 ORDEN DE COMPRA</h3>
-                <p className="text-2xl font-bold text-purple-600">{selectedOrder.order_number}</p>
+              <div className="bg-[#f0fdf4] border-2 border-[#bbf7d0] rounded-lg p-4 mb-6">
+                <h3 className="font-bold text-[#166534] mb-2 text-lg">📋 ORDEN DE COMPRA</h3>
+                <p className="text-2xl font-bold text-[#2E6A4B]">{selectedOrder.order_number}</p>
                 <p className="text-sm text-gray-600 mt-1">
                   Fecha: {new Date(selectedOrder.created_at).toLocaleDateString('es-AR', {
                     day: '2-digit',
@@ -841,7 +841,7 @@ export default function AdminPedidosPage() {
                 </div>
               )}
 
-              <div className="bg-purple-50 p-4 rounded-lg space-y-2 mb-6">
+              <div className="bg-[#f0fdf4] p-4 rounded-lg space-y-2 mb-6">
                 <div className="flex justify-between">
                   <span>Subtotal:</span>
                   <span className="font-bold">{formatPrice(selectedOrder.subtotal)}</span>
@@ -854,7 +854,7 @@ export default function AdminPedidosPage() {
                 )}
                 <div className="flex justify-between text-xl font-bold">
                   <span>Total:</span>
-                  <span className="text-purple-600">{formatPrice(selectedOrder.total)}</span>
+                  <span className="text-[#2E6A4B]">{formatPrice(selectedOrder.total)}</span>
                 </div>
               </div>
 

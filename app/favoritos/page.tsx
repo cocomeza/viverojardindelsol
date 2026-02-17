@@ -132,7 +132,7 @@ export default function FavoritosPage() {
       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2E6A4B] mx-auto"></div>
             <p className="mt-4 text-gray-600">Cargando favoritos...</p>
           </div>
         </div>
@@ -214,7 +214,7 @@ export default function FavoritosPage() {
                   <CardContent className="p-5 space-y-4">
                     {/* Título del producto */}
                     <div className="space-y-1">
-                      <h3 className="font-semibold text-lg line-clamp-2 group-hover:text-blue-600 transition-colors leading-tight text-gray-900">
+                      <h3 className="font-semibold text-lg line-clamp-2 group-hover:text-[#2E6A4B] transition-colors leading-tight text-gray-900">
                         {product.name}
                       </h3>
                       
@@ -272,7 +272,7 @@ export default function FavoritosPage() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className={`w-2 h-2 rounded-full ${
-                          product.stock > 10 ? 'bg-[#c82757]' : 
+                          product.stock > 10 ? 'bg-[#2E6A4B]' : 
                           product.stock > 0 ? 'bg-[#e87eb2]' : 'bg-[#19222d]'
                         }`} />
                         <span className="text-sm text-gray-600">
@@ -285,7 +285,7 @@ export default function FavoritosPage() {
                     <Button
                       onClick={() => handleAddToCart(product)}
                       disabled={product.stock === 0}
-                      className="w-full bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+                      className="w-full bg-gradient-to-r from-[#2E6A4B] to-[#166534] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                     >
                       <ShoppingCart className="w-4 h-4 mr-2" />
                       {product.stock === 0 ? 'Sin Stock' : 'Agregar al Carrito'}

@@ -43,6 +43,18 @@ export function CategoryGrid() {
     }
   }
 
+  // Categorías por defecto para el vivero cuando no hay ninguna en la base de datos
+  const DEFAULT_CATEGORIES: Category[] = [
+    { id: '', name: 'Plantas de interior' },
+    { id: '', name: 'Plantas de exterior' },
+    { id: '', name: 'Cactus y suculentas' },
+    { id: '', name: 'Flores' },
+    { id: '', name: 'Macetas y accesorios' },
+    { id: '', name: 'Sustratos y fertilizantes' },
+  ]
+
+  const displayCategories = categories.length > 0 ? categories : DEFAULT_CATEGORIES
+
   // Iconos por tipo de categoría - Plantas
   const getCategoryIcon = (category: Category) => {
     const name = category.name.toLowerCase()
@@ -81,10 +93,6 @@ export function CategoryGrid() {
     )
   }
 
-  if (categories.length === 0) {
-    return null
-  }
-
   return (
     <div className="w-full">
       <div className="flex items-center justify-between mb-6">
@@ -93,7 +101,7 @@ export function CategoryGrid() {
         </h2>
         <Link
           href="/productos"
-          className="flex items-center gap-2 text-[#16a34a] hover:text-[#15803d] font-semibold text-sm sm:text-base transition-colors"
+          className="flex items-center gap-2 text-[#2E6A4B] hover:text-[#166534] font-semibold text-sm sm:text-base transition-colors"
         >
           Ver todas
           <ArrowRight className="w-4 h-4" />
@@ -101,10 +109,10 @@ export function CategoryGrid() {
       </div>
       
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
-        {categories.map((category, index) => (
+        {displayCategories.map((category, index) => (
           <Link
-            key={category.id}
-            href={`/productos?categoria=${category.id}`}
+            key={category.id || `default-${index}`}
+            href={category.id ? `/productos?categoria=${category.id}` : '/productos'}
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}

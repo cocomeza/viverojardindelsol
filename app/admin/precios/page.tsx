@@ -297,7 +297,7 @@ export default function PreciosPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0]">
+    <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#f5e0e3] to-[#f0fdf4]">
       {/* Hero Header with Spotlight and TextGenerateEffect */}
       <div className="relative h-[40vh] w-full flex items-center justify-center overflow-hidden rounded-b-3xl shadow-xl">
         <Spotlight
@@ -322,7 +322,7 @@ export default function PreciosPage() {
         {message && (
           <div className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${
             message.type === 'success' 
-              ? 'bg-[#f8eff0] text-[#c82757] border border-[#c82757]' 
+              ? 'bg-[#f0fdf4] text-[#2E6A4B] border border-[#2E6A4B]' 
               : 'bg-red-50 text-red-800 border border-red-200'
           }`}>
             {message.type === 'success' ? (
@@ -344,7 +344,7 @@ export default function PreciosPage() {
                 transition={{ delay: 0.1, duration: 0.5 }}
               >
                 <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl">
-                  <CardHeader className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] text-white rounded-t-2xl">
+                  <CardHeader className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] text-white rounded-t-2xl">
                     <CardTitle className="flex items-center gap-2 text-xl font-bold">
                       <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                         <Percent className="w-5 h-5" />
@@ -371,7 +371,7 @@ export default function PreciosPage() {
                           ))}
                         </SelectContent>
                       </Select>
-                      <p className="text-sm text-[#c82757] mt-2 font-semibold flex items-center gap-1">
+                      <p className="text-sm text-[#2E6A4B] mt-2 font-semibold flex items-center gap-1">
                         <Package className="w-4 h-4" />
                         {getSelectedProductsCount()} productos seleccionados
                       </p>
@@ -385,7 +385,7 @@ export default function PreciosPage() {
                             onClick={() => setOperation('increase')}
                             className={`w-full sm:flex-1 py-3 rounded-xl transition-all duration-300 font-medium ${
                               operation === 'increase' 
-                                ? 'bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white shadow-lg hover:shadow-xl' 
+                                ? 'bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white shadow-lg hover:shadow-xl' 
                                 : 'bg-white border-gray-300 hover:bg-gray-50 hover:shadow-md'
                             }`}
                           >
@@ -428,13 +428,13 @@ export default function PreciosPage() {
                           <SelectValue placeholder="Selecciona el tipo de precio" />
                         </SelectTrigger>
                         <SelectContent className="max-h-[300px] w-full">
-                          <SelectItem value="wholesale" className="py-3 text-base cursor-pointer hover:bg-purple-50">
+                          <SelectItem value="wholesale" className="py-3 text-base cursor-pointer hover:bg-[#f0fdf4]">
                             Mayorista
                           </SelectItem>
-                          <SelectItem value="retail" className="py-3 text-base cursor-pointer hover:bg-purple-50">
+                          <SelectItem value="retail" className="py-3 text-base cursor-pointer hover:bg-[#f0fdf4]">
                             Minorista / Retail
                           </SelectItem>
-                          <SelectItem value="all" className="py-3 text-base cursor-pointer hover:bg-purple-50">
+                          <SelectItem value="all" className="py-3 text-base cursor-pointer hover:bg-[#f0fdf4]">
                             Ambos (Mayorista y Retail)
                           </SelectItem>
                         </SelectContent>
@@ -448,7 +448,7 @@ export default function PreciosPage() {
                       <Button
                         onClick={calculatePreview}
                         disabled={!percentage || loading}
-                        className="w-full bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+                        className="w-full bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                       >
                         {loading ? 'Generando...' : 'Generar Vista Previa'}
                       </Button>
@@ -459,7 +459,7 @@ export default function PreciosPage() {
                         <div className="space-y-3">
                           <div className="flex justify-between items-center">
                             <span className="font-medium text-gray-700">Productos a actualizar:</span>
-                            <Badge variant="secondary" className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] text-white">{preview.length}</Badge>
+                            <Badge variant="secondary" className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] text-white">{preview.length}</Badge>
                           </div>
                           <Button 
                             onClick={() => {
@@ -470,7 +470,7 @@ export default function PreciosPage() {
                               applyPriceChanges()
                             }} 
                             disabled={loading}
-                            className="w-full bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+                            className="w-full bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
                           >
                             {loading ? 'Actualizando...' : 'Aplicar Cambios'}
                           </Button>
@@ -492,7 +492,7 @@ export default function PreciosPage() {
                 transition={{ delay: 0.2, duration: 0.5 }}
               >
                 <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl">
-                  <CardHeader className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] text-white rounded-t-2xl">
+                  <CardHeader className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] text-white rounded-t-2xl">
                     <CardTitle className="flex items-center gap-2 text-xl font-bold">
                       <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
                         <Package className="w-5 h-5" />
@@ -528,7 +528,7 @@ export default function PreciosPage() {
                                     <span className="line-through text-gray-400">
                                       ${product.price.toLocaleString('es-AR')}
                                     </span>
-                                    <span className="font-semibold text-[#c82757]">
+                                    <span className="font-semibold text-[#2E6A4B]">
                                       ${product.new_retail_price?.toLocaleString('es-AR') || 'N/A'}
                                     </span>
                                   </div>
@@ -542,7 +542,7 @@ export default function PreciosPage() {
                                     <span className="line-through text-gray-400">
                                       ${product.wholesale_price.toLocaleString('es-AR')}
                                     </span>
-                                    <span className="font-semibold text-[#c82757]">
+                                    <span className="font-semibold text-[#2E6A4B]">
                                       ${product.new_wholesale_price?.toLocaleString('es-AR') || 'N/A'}
                                     </span>
                                   </div>

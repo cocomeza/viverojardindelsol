@@ -320,7 +320,7 @@ export default function DescontarStockPage() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 animate-spin text-purple-600" />
+          <Loader2 className="w-10 h-10 animate-spin text-[#2E6A4B]" />
           <p className="text-sm text-gray-600">Cargando herramientas de inventario...</p>
         </div>
       </div>
@@ -364,7 +364,7 @@ export default function DescontarStockPage() {
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Search className="w-4 h-4 text-purple-600" />
+              <Search className="w-4 h-4 text-[#2E6A4B]" />
               Buscar producto
             </CardTitle>
           </CardHeader>
@@ -385,8 +385,8 @@ export default function DescontarStockPage() {
                   onClick={() => setSelectedProductId(product.id)}
                   className={`w-full text-left p-3 rounded-lg border transition-colors ${
                     selectedProductId === product.id
-                      ? 'border-purple-500 bg-purple-50'
-                      : 'border-gray-200 hover:border-purple-300 hover:bg-purple-50/60'
+                      ? 'border-[#2E6A4B] bg-[#f0fdf4]'
+                      : 'border-gray-200 hover:border-[#2E6A4B]/50 hover:bg-[#f0fdf4]/60'
                   }`}
                 >
                   <p className="font-semibold text-sm text-gray-900">{product.name}</p>
@@ -417,7 +417,7 @@ export default function DescontarStockPage() {
             <CardContent className="space-y-4">
               {!selectedProduct ? (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <ShoppingBag className="w-12 h-12 text-purple-300 mb-3" />
+                  <ShoppingBag className="w-12 h-12 text-[#2E6A4B]/70 mb-3" />
                   <p className="text-sm text-gray-600">
                     Seleccioná un producto del listado para comenzar.
                   </p>

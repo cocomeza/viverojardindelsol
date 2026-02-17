@@ -1,9 +1,22 @@
 import type { Metadata, Viewport } from 'next'
+import dynamic from 'next/dynamic'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { LayoutWrapper } from '@/components/layout-wrapper'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+
+// Carga dinámica para reducir el chunk inicial y evitar ChunkLoadError (timeout)
+const LayoutWrapper = dynamic(
+  () => import('@/components/layout-wrapper').then((m) => ({ default: m.LayoutWrapper })),
+  {
+    ssr: true,
+    loading: () => (
+      <div className="min-h-screen flex items-center justify-center bg-[#F8F8F8]" aria-hidden="true">
+        <span className="text-[#2E6A4B] font-medium">Cargando...</span>
+      </div>
+    ),
+  }
+)
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -11,8 +24,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   colorScheme: 'light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#16a34a' },
-    { media: '(prefers-color-scheme: dark)', color: '#15803d' },
+    { media: '(prefers-color-scheme: light)', color: '#2E6A4B' },
+    { media: '(prefers-color-scheme: dark)', color: '#166534' },
   ],
 }
 
@@ -92,7 +105,7 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    'msapplication-TileColor': '#16a34a',
+    'msapplication-TileColor': '#2E6A4B',
   },
 }
 
@@ -106,10 +119,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${inter.variable} ${inter.className} antialiased`}>
         <LayoutWrapper>
           {children}
         </LayoutWrapper>

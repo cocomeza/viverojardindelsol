@@ -21,9 +21,11 @@ type ProductWithVariants = ProductRow & { product_variants?: ProductVariantRow[]
 
 interface ProductCardProps {
   product: ProductWithVariants
+  /** Nombre de la categoría (ej. "Plantas de interior") para mostrar en la tarjeta */
+  categoryName?: string | null
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, categoryName }: ProductCardProps) {
   const { addItem } = useCartStore()
   const { isAuthenticated } = useAuth()
   const { toggleFavorite, isFavorite, loading: favoritesLoading } = useFavorites()
@@ -453,50 +455,45 @@ export function ProductCard({ product }: ProductCardProps) {
     ? Math.round(((product.price - product.wholesale_price) / product.price) * 100)
     : 0
 
+  // Fondos sólidos por categoría (estilo referencia: coral, lavender, cream)
+  const cardBgColors = ['#E07B5B', '#E6B3D9', '#F0EAD6', '#dcfce7', '#F8F8F8']
+  const categoryIndex = (product.category_id?.slice(0, 8) ?? '').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
+  const imageBg = cardBgColors[categoryIndex % cardBgColors.length]
+
   return (
     <>
-      <Card className="overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 border-0 bg-gradient-to-br from-white to-gray-50 rounded-2xl relative shadow-lg hover:shadow-green-500/30 animate-in fade-in">
-        {/* Botón de favoritos - Solo para clientes, no para admins */}
+      <Card className="group overflow-hidden transition-all duration-300 hover:shadow-card-hover border border-gray-200 bg-white rounded-2xl relative shadow-card">
         {!isAdmin && (
-          <div
-            className="absolute top-4 right-4 z-40"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="absolute top-3 right-3 z-20" onClick={(e) => e.stopPropagation()}>
             <button
-              className={`w-10 h-10 p-0 bg-white hover:bg-gray-50 rounded-full shadow-lg border-2 transition-all duration-200 flex items-center justify-center pointer-events-auto ${
-                isFavorite(product.id) 
-                  ? 'text-red-500 border-red-200 bg-red-50 hover:bg-red-100' 
-                  : 'text-gray-400 border-gray-200 hover:text-red-400 hover:border-red-200'
+              className={`w-9 h-9 p-0 bg-white/90 rounded-full shadow border border-gray-200 flex items-center justify-center transition-colors ${
+                isFavorite(product.id) ? 'text-red-500' : 'text-gray-400 hover:text-red-400'
               }`}
               onClick={handleAddToFavorites}
               disabled={favoritesLoading}
               type="button"
-              title={isFavorite(product.id) ? 'Eliminar de favoritos' : 'Agregar a favoritos'}
+              title={isFavorite(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
             >
-              <Heart className={`w-5 h-5 ${isFavorite(product.id) ? 'fill-current' : ''}`} />
+              <Heart className={`w-4 h-4 ${isFavorite(product.id) ? 'fill-current' : ''}`} />
             </button>
           </div>
         )}
 
-        {/* Indicador de múltiples imágenes */}
         {hasMultipleImages && (
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-20">
-            <Badge className="bg-black/50 text-white font-bold px-2 py-1 text-xs rounded-full">
-              {images.length} fotos
-            </Badge>
+          <div className="absolute top-3 left-3 z-10">
+            <span className="bg-black/40 text-white text-xs px-2 py-0.5 rounded-full">{images.length} fotos</span>
           </div>
         )}
 
-        {/* Imagen del producto */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 mb-0 z-10">
+        <div className="relative overflow-hidden rounded-t-2xl z-10" style={{ backgroundColor: imageBg }}>
           {images.length > 0 ? (
             <OptimizedImage
               src={images[currentImageIndex]}
               alt={product.name}
-              className="w-full h-56 group-hover:scale-110 transition-transform duration-500"
+              className="w-full aspect-square object-contain p-4 group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-56 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+            <div className="w-full aspect-square flex items-center justify-center">
               <span className="text-gray-400 text-sm">Sin imagen</span>
             </div>
           )}
@@ -546,26 +543,18 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
           
-          {/* Botón de Vista Rápida - Aparece en hover */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
             <Button
-              onClick={(e) => {
-                e.stopPropagation()
-                setIsQuickViewOpen(true)
-              }}
-              className="bg-white text-green-600 hover:bg-green-50 font-semibold px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition-all pointer-events-auto"
+              onClick={(e) => { e.stopPropagation(); setIsQuickViewOpen(true) }}
+              className="bg-white text-[#2E6A4B] hover:bg-gray-50 font-medium px-4 py-2 rounded-xl shadow pointer-events-auto"
             >
-              <Eye className="w-5 h-5 mr-2" />
+              <Eye className="w-4 h-4 mr-2" />
               Vista Rápida
             </Button>
           </div>
-          
-          {/* Badge de descuento */}
           {hasDiscount && (
-            <div className="absolute bottom-4 left-4 z-20">
-              <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-3 py-1 text-sm rounded-full shadow-lg">
-                -{discountPercentage}%
-              </Badge>
+            <div className="absolute bottom-3 left-3 z-20">
+              <Badge className="bg-[#2E6A4B] text-white text-xs px-2 py-0.5 rounded-full">-{discountPercentage}%</Badge>
             </div>
           )}
 
@@ -579,84 +568,41 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
-        <CardContent className="p-5 space-y-4">
-
-          {/* Título del producto */}
-          <div className="space-y-1">
-            <h3 className="font-bold text-lg line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-green-600 group-hover:to-emerald-600 transition-all duration-300 leading-tight text-gray-900">
+        <CardContent className="p-4 space-y-3">
+          <div>
+            <h3 className="font-semibold text-gray-900 line-clamp-2 leading-tight">
               {product.name}
             </h3>
-            
+            {categoryName && (
+              <p className="text-xs text-gray-500 mt-0.5">{categoryName}</p>
+            )}
           </div>
 
-          {/* Precio - Sección */}
-          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#f0fdf4] border-2 border-[#22c55e]/30 p-4 shadow-sm hover:shadow-md transition-all duration-300">
-            {/* Decoración de fondo */}
-            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#4ade80]/30 to-[#22c55e]/30 rounded-full blur-2xl -mr-10 -mt-10"></div>
-            <div className="absolute bottom-0 left-0 w-16 h-16 bg-gradient-to-tr from-[#22c55e]/30 to-[#4ade80]/30 rounded-full blur-xl -ml-8 -mb-8"></div>
-            
-            <div className="relative space-y-3">
-              {/* Badge destacado */}
-              <div className="flex items-center justify-between">
-                <Badge className="bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-white font-bold px-3 py-1 text-xs shadow-md border-0">
-                  🌿 Precio
-                </Badge>
-                {hasDiscount && (
-                  <Badge className="bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white font-bold px-2 py-1 text-xs shadow-md border-0">
-                    Ahorra {discountPercentage}%
-                  </Badge>
-                )}
-              </div>
-
-              {/* Precio destacado */}
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold bg-gradient-to-r from-[#16a34a] to-[#22c55e] bg-clip-text text-transparent">
-                  {formatPrice(product.wholesale_price)}
-                </span>
-                <span className="text-sm font-medium text-[#16a34a]">por unidad</span>
-              </div>
-
-              {/* Precio regular tachado si hay descuento */}
-              {hasDiscount && (
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="text-gray-500 line-through">
-                    Precio regular: {formatPrice(product.price)}
-                  </span>
-                </div>
-              )}
-            </div>
+          <div className="flex items-baseline gap-1">
+            <span className="text-xl font-bold text-[#22c55e]">
+              {formatPrice(product.wholesale_price)}
+            </span>
+            {hasDiscount && (
+              <span className="text-xs text-gray-500 line-through">{formatPrice(product.price)}</span>
+            )}
           </div>
 
-          {/* Selección de Tamaño */}
           {showSizeOptions && (
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-900">
-                Tamaño: {selectedSizeLabel || 'Elegí'}
-                {selectedSizeLabel && (
-                  <span className="text-xs text-gray-500 ml-2">({availableStock} disponibles)</span>
-                )}
-              </label>
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-gray-600">Tamaño: {selectedSizeLabel || 'Elegí'}</label>
+              <div className="flex flex-wrap gap-1.5">
                 {sizeOptions.map((size) => {
                   const sizeDisabled = size.totalStock <= 0
                   return (
                     <button
                       key={size.key}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        if (sizeDisabled) return
-                        setSelectedSizeKey(size.key)
-                      }}
+                      onClick={(e) => { e.stopPropagation(); if (!sizeDisabled) setSelectedSizeKey(size.key) }}
                       disabled={sizeDisabled}
-                      className={`px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
-                        currentSizeKey === size.key
-                          ? 'border-[#16a34a] bg-[#f0fdf4] text-[#16a34a]'
-                          : 'border-gray-200 hover:border-gray-300 text-gray-700'
+                      className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium ${
+                        currentSizeKey === size.key ? 'border-[#2E6A4B] bg-[#f0fdf4] text-[#2E6A4B]' : 'border-gray-200 text-gray-600'
                       } ${sizeDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
-                      title={`Stock disponible: ${size.totalStock}`}
                     >
-                      <span className="block leading-none">{size.label}</span>
-                      <span className="block text-[10px] text-gray-500">{size.totalStock}</span>
+                      {size.label}
                     </button>
                   )
                 })}
@@ -664,86 +610,48 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
 
-          {/* Selección de Color */}
           {showColorOptions && (
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-900">
-                Color:{' '}
-                <span className="text-green-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
-                {selectedColorLabel && (
-                  <span className="text-xs text-gray-500 ml-2">({availableStock} disponibles)</span>
-                )}
-              </label>
-              {disableColorSelection && (
-                <p className="text-xs text-gray-500">Primero elegí un tamaño para ver los colores disponibles.</p>
-              )}
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-gray-600">Color: {selectedColorLabel || 'Elegí'}</label>
+              {disableColorSelection && <p className="text-xs text-gray-500">Elegí tamaño primero.</p>}
+              <div className="flex flex-wrap gap-1.5">
                 {colorOptions.map((color) => {
                   const colorDisabled = disableColorSelection || (hasVariants ? color.stock <= 0 : false)
                   return (
                     <button
                       key={color.key}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        if (colorDisabled) return
-                        setSelectedColorKey(color.key)
-                      }}
+                      onClick={(e) => { e.stopPropagation(); if (!colorDisabled) setSelectedColorKey(color.key) }}
                       disabled={colorDisabled}
-                      className={`w-10 h-10 rounded-full border-2 transition-all ${
-                        selectedColorKey === color.key
-                          ? 'border-green-600 scale-110 shadow-md'
-                          : 'border-gray-200 hover:border-gray-300'
+                      className={`w-8 h-8 rounded-full border-2 transition-all ${
+                        selectedColorKey === color.key ? 'border-[#2E6A4B] scale-105' : 'border-gray-200'
                       } ${colorDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
-                      title={`Stock disponible: ${color.stock}`}
                     >
-                      <div
-                        className="w-full h-full rounded-full"
-                        style={{ backgroundColor: getColorHex(color.label) }}
-                      />
+                      <div className="w-full h-full rounded-full" style={{ backgroundColor: getColorHex(color.label) }} />
                     </button>
                   )
                 })}
               </div>
-              <div className="flex flex-wrap gap-2 text-[10px] text-gray-500">
-                {colorOptions.map((color) => (
-                  <span key={`${color.key}-stock`} className="px-2 py-0.5 bg-gray-100 rounded-full">
-                    {color.label}: {color.stock}
-                  </span>
-                ))}
-              </div>
             </div>
           )}
 
-          {/* Stock Disponible */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className={`w-2 h-2 rounded-full ${
-                availableStock > 10 ? 'bg-[#16a34a]' :
-                availableStock > 0 ? 'bg-[#22c55e]' : 'bg-[#1a3d21]'
-              }`} />
-              <span className="text-sm text-gray-600">
-                {availableStock > 0 ? `${availableStock} disponibles` : 'Sin stock'}
-              </span>
-            </div>
+          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+            <div className={`w-1.5 h-1.5 rounded-full ${availableStock > 0 ? 'bg-[#22c55e]' : 'bg-gray-400'}`} />
+            {availableStock > 0 ? `${availableStock} disponibles` : 'Sin stock'}
           </div>
 
-          {/* Botón de agregar - Solo para clientes, no para admins */}
           {!isAdmin ? (
             <Button
               onClick={handleAddToCart}
               disabled={availableStock === 0}
-              className="w-full bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 hover:from-green-700 hover:via-emerald-700 hover:to-green-800 text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-green-500/30 transform hover:scale-105"
+              className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold py-2.5 rounded-xl text-sm"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
-              {availableStock === 0 ? 'Sin Stock' : 'Agregar al Carrito'}
+              {availableStock === 0 ? 'Sin stock' : 'Agregar al carrito'}
             </Button>
           ) : (
-            <Button
-              disabled
-              className="w-full bg-gray-400 text-white font-bold py-3 rounded-xl cursor-not-allowed"
-            >
+            <Button disabled className="w-full bg-gray-300 text-white py-2.5 rounded-xl text-sm cursor-not-allowed">
               <Shield className="w-4 h-4 mr-2" />
-              Modo Administrador
+              Modo admin
             </Button>
           )}
         </CardContent>

@@ -3,8 +3,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { ChevronDown, ChevronUp, Filter, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, X } from 'lucide-react'
 
 interface FilterProps {
   products: any[]
@@ -43,7 +42,7 @@ export function ProductFilters({ products, onFilterChange, categories, available
     ...(availableColors || [])
   ])].sort()
   
-  // Combinar talles de productos con talles disponibles (de custom_sizes y product_variants)
+  // Combinar tamaños de productos con tamaños disponibles (custom_sizes y product_variants)
   const productSizes = [...new Set(products.flatMap(p => p.sizes || []))]
   const allSizes = [...new Set([
     ...productSizes,
@@ -175,250 +174,146 @@ export function ProductFilters({ products, onFilterChange, categories, available
     (filters.priceMin || filters.priceMax ? 1 : 0)
 
   return (
-    <div className="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm">
-      {/* Header */}
-      <div className="bg-gray-800 text-white p-4 rounded-t-lg">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <Filter className="w-5 h-5" />
-            FILTROS
-            {activeFiltersCount > 0 && (
-              <Badge variant="secondary" className="bg-white text-gray-800">{activeFiltersCount}</Badge>
-            )}
-          </h2>
-          {activeFiltersCount > 0 && (
-            <Button variant="ghost" size="sm" onClick={clearFilters} className="text-white hover:bg-gray-700">
-              <X className="w-4 h-4" />
-            </Button>
-          )}
-        </div>
+    <div className="w-full space-y-4">
+      <div className="flex items-center justify-between">
+        {activeFiltersCount > 0 && (
+          <Button variant="ghost" size="sm" onClick={clearFilters} className="text-gray-500 hover:text-[#2E6A4B] text-xs h-8">
+            <X className="w-3 h-3 mr-1" />
+            Limpiar
+          </Button>
+        )}
       </div>
 
-      <div className="p-4 space-y-4">
-
-        {/* Categorías Generales - Todas las categorías disponibles */}
-        {/* Mostrar siempre la sección, incluso si no hay categorías */}
-        <div className="bg-white border-2 border-gray-200 rounded-lg">
-          <Button
-            variant="ghost"
-            className="w-full justify-between p-4 h-auto border-b border-gray-200"
-            onClick={() => toggleSection('categories')}
-          >
-            <span className="font-bold text-gray-800 text-left">
-              📂 CATEGORÍAS {allCategories.length > 0 ? `(${allCategories.length})` : '(0)'}
-            </span>
-            {expandedSections.categories ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-          </Button>
-          
-          {expandedSections.categories && (
-            <div className="p-4 space-y-2 max-h-96 overflow-y-auto">
-              {allCategories.length === 0 ? (
-                <div className="text-center py-4">
-                  <p className="text-sm text-gray-500 mb-2">No hay categorías disponibles</p>
-                  <p className="text-xs text-gray-400">Las categorías se cargarán automáticamente cuando estén disponibles</p>
-                </div>
-              ) : (
-                <>
-                  <Button
-                    variant={filters.category === '' ? 'default' : 'ghost'}
-                    size="sm"
-                    className={`w-full justify-start font-semibold ${
-                      filters.category === '' 
-                        ? 'bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:from-[#15803d] hover:to-[#166534] text-white border-0 focus-visible:ring-[#16a34a]' 
-                        : ''
-                    }`}
-                    onClick={() => {
-                      const clearedFilters = {
-                        ...filters,
-                        category: ''
-                      }
-                      setFilters(clearedFilters)
-                      onFilterChange(clearedFilters)
-                    }}
-                  >
-                    Todas las categorías
-                  </Button>
-                  {allCategories.map((category) => {
-                    const count = getCategoryCount(category.id)
-                    const isSelected = filters.category === category.id
-                    
-                    return (
-                      <div
-                        key={category.id}
-                        className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 transition-colors ${
-                          isSelected ? 'bg-green-50 border border-green-200' : ''
-                        }`}
-                        onClick={() => {
-                          const updatedFilters = {
-                            ...filters,
-                            category: isSelected ? '' : category.id
-                          }
-                          setFilters(updatedFilters)
-                          onFilterChange(updatedFilters)
-                        }}
-                      >
-                        <span className="font-medium text-sm">{category.name.toLowerCase()}</span>
-                        {count > 0 && (
-                          <Badge variant="secondary" className="bg-gray-200 text-gray-700 text-xs">
-                            {count}
-                          </Badge>
-                        )}
-                      </div>
-                    )
-                  })}
-                </>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Colores */}
-        {allColors.length > 0 && (
-          <div className="bg-white border-2 border-gray-200 rounded-lg">
-            <Button
-              variant="ghost"
-              className="w-full justify-between p-4 h-auto border-b border-gray-200"
-              onClick={() => toggleSection('colors')}
-            >
-              <span className="font-bold text-gray-800 text-left">
-                🎨 COLOR ({allColors.length})
-              </span>
-              {expandedSections.colors ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-            </Button>
-            
-            {expandedSections.colors && (
-              <div className="p-4 space-y-2 max-h-64 overflow-y-auto">
-                {allColors.map((color) => (
-                  <div
-                    key={color}
-                    className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.colors.includes(color) ? 'bg-green-50 border border-green-200' : ''
-                    }`}
-                    onClick={() => handleArrayFilterChange('colors', color)}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-4 h-4 rounded-full border border-gray-300"
-                        style={{ 
-                          backgroundColor: getColorHex(color),
-                          boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.1)'
-                        }}
-                      />
-                      <span className="font-medium">{color}</span>
-                    </div>
-                    <Badge variant="secondary" className="bg-gray-200 text-gray-700">
-                      {getColorCount(color)}
-                    </Badge>
-                  </div>
-                ))}
-                <Button variant="outline" className="w-full mt-3 text-sm">
-                  VER TODOS
-                </Button>
-              </div>
+      <div>
+        <Button
+          variant="ghost"
+          className="w-full justify-between py-2 px-0 h-auto font-semibold text-gray-900 text-sm"
+          onClick={() => toggleSection('categories')}
+        >
+          Categorías
+          {expandedSections.categories ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </Button>
+        {expandedSections.categories && (
+          <div className="space-y-0.5 mt-2 max-h-64 overflow-y-auto">
+            {allCategories.length === 0 ? (
+              <p className="text-sm text-gray-500 py-2">No hay categorías</p>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={`w-full text-left py-2 px-2 rounded-lg text-sm font-medium transition-colors ${
+                    filters.category === '' ? 'bg-[#f0fdf4] text-[#2E6A4B]' : 'text-gray-700 hover:bg-gray-50'
+                  }`}
+                  onClick={() => {
+                    setFilters({ ...filters, category: '' })
+                    onFilterChange({ ...filters, category: '' })
+                  }}
+                >
+                  Todos
+                </button>
+                {allCategories.map((category) => {
+                  const isSelected = filters.category === category.id
+                  const count = getCategoryCount(category.id)
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      className={`w-full text-left py-2 px-2 rounded-lg text-sm flex items-center justify-between transition-colors ${
+                        isSelected ? 'bg-[#f0fdf4] text-[#2E6A4B] font-medium' : 'text-gray-600 hover:bg-gray-50'
+                      }`}
+                      onClick={() => {
+                        const next = isSelected ? '' : category.id
+                        const updated = { ...filters, category: next }
+                        setFilters(updated)
+                        onFilterChange(updated)
+                      }}
+                    >
+                      <span>{category.name}</span>
+                      {count > 0 && <span className="text-xs text-gray-400">{count}</span>}
+                    </button>
+                  )
+                })}
+              </>
             )}
           </div>
         )}
+      </div>
 
-        {/* Tallas */}
-        {allSizes.length > 0 && (
-          <div className="bg-white border-2 border-gray-200 rounded-lg">
-            <Button
-              variant="ghost"
-              className="w-full justify-between p-4 h-auto border-b border-gray-200"
-              onClick={() => toggleSection('sizes')}
-            >
-              <span className="font-bold text-gray-800 text-left">
-                📏 TAMAÑO ({allSizes.length})
-              </span>
-              {expandedSections.sizes ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-            </Button>
-            
-            {expandedSections.sizes && (
-              <div className="p-4 space-y-2 max-h-64 overflow-y-auto">
-                {allSizes.map((size) => (
-                  <div
-                    key={size}
-                    className={`flex items-center justify-between p-2 rounded cursor-pointer hover:bg-gray-50 ${
-                      filters.sizes.includes(size) ? 'bg-green-50 border border-green-200' : ''
-                    }`}
-                    onClick={() => handleArrayFilterChange('sizes', size)}
-                  >
-                    <span className="font-medium">{size}</span>
-                    <Badge variant="secondary" className="bg-gray-200 text-gray-700">
-                      {getSizeCount(size)}
-                    </Badge>
-                  </div>
-                ))}
-                <Button variant="outline" className="w-full mt-3 text-sm">
-                  VER TODOS
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Precio */}
-        <div className="bg-white border-2 border-gray-200 rounded-lg">
-          <Button
-            variant="ghost"
-            className="w-full justify-between p-4 h-auto border-b border-gray-200"
-            onClick={() => toggleSection('price')}
-          >
-            <span className="font-bold text-gray-800 text-left">
-              💰 PRECIO
-            </span>
-            {expandedSections.price ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+      {allColors.length > 0 && (
+        <div>
+          <Button variant="ghost" className="w-full justify-between py-2 px-0 h-auto font-semibold text-gray-900 text-sm" onClick={() => toggleSection('colors')}>
+            Color {expandedSections.colors ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </Button>
-          
-          {expandedSections.price && (
-            <div className="p-4 space-y-3">
-              <div className="flex gap-2">
-                <div className="flex-1">
-                  <label className="text-sm font-medium text-gray-700 mb-1 block">Desde</label>
-                  <Input
-                    placeholder="6046"
-                    type="number"
-                    value={filters.priceMin}
-                    onChange={(e) => handleFilterChange('priceMin', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-[#16a34a]"
-                  />
+          {expandedSections.colors && (
+            <div className="mt-2 space-y-0.5 max-h-48 overflow-y-auto">
+              {allColors.map((color) => (
+                <div
+                  key={color}
+                  className={`flex items-center justify-between py-2 px-2 rounded-lg cursor-pointer text-sm ${
+                    filters.colors.includes(color) ? 'bg-[#f0fdf4] text-[#2E6A4B]' : 'text-gray-600 hover:bg-gray-50'
+                  }`}
+                  onClick={() => handleArrayFilterChange('colors', color)}
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-3.5 h-3.5 rounded-full border border-gray-200" style={{ backgroundColor: getColorHex(color) }} />
+                    <span>{color}</span>
+                  </div>
+                  {getColorCount(color) > 0 && <span className="text-xs text-gray-400">{getColorCount(color)}</span>}
                 </div>
-                <div className="flex-1">
-                  <label className="text-sm font-medium text-gray-700 mb-1 block">Hasta</label>
-                  <Input
-                    placeholder="110086"
-                    type="number"
-                    value={filters.priceMax}
-                    onChange={(e) => handleFilterChange('priceMax', e.target.value)}
-                    className="border-2 border-gray-300 focus:border-[#16a34a]"
-                  />
-                </div>
-              </div>
-              <Button className="w-full bg-gradient-to-r from-[#16a34a] to-[#15803d] hover:from-[#15803d] hover:to-[#166534] text-white">
-                →
-              </Button>
+              ))}
             </div>
           )}
         </div>
+      )}
 
-        {/* Botón Limpiar Filtros */}
-        <div className="pt-4 border-t border-gray-200">
-          <Button
-            variant="outline"
-            onClick={clearFilters}
-            className="w-full border-2 border-gray-300 hover:bg-gray-50 hover:border-gray-400 text-gray-700 font-semibold"
-            disabled={activeFiltersCount === 0}
-          >
-            <X className="w-4 h-4 mr-2" />
-            Limpiar Filtros
-            {activeFiltersCount > 0 && (
-              <Badge variant="secondary" className="ml-2 bg-gray-200 text-gray-700">
-                {activeFiltersCount}
-              </Badge>
-            )}
+      {allSizes.length > 0 && (
+        <div>
+          <Button variant="ghost" className="w-full justify-between py-2 px-0 h-auto font-semibold text-gray-900 text-sm" onClick={() => toggleSection('sizes')}>
+            Tamaño {expandedSections.sizes ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </Button>
+          {expandedSections.sizes && (
+            <div className="mt-2 space-y-0.5 max-h-48 overflow-y-auto">
+              {allSizes.map((size) => (
+                <div
+                  key={size}
+                  className={`flex items-center justify-between py-2 px-2 rounded-lg cursor-pointer text-sm ${
+                    filters.sizes.includes(size) ? 'bg-[#f0fdf4] text-[#2E6A4B]' : 'text-gray-600 hover:bg-gray-50'
+                  }`}
+                  onClick={() => handleArrayFilterChange('sizes', size)}
+                >
+                  <span>{size}</span>
+                  {getSizeCount(size) > 0 && <span className="text-xs text-gray-400">{getSizeCount(size)}</span>}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
+      )}
 
+      <div>
+        <Button variant="ghost" className="w-full justify-between py-2 px-0 h-auto font-semibold text-gray-900 text-sm" onClick={() => toggleSection('price')}>
+          Precio {expandedSections.price ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </Button>
+        {expandedSections.price && (
+          <div className="mt-2 space-y-2">
+            <div className="flex gap-2">
+              <Input
+                placeholder="Mín"
+                type="number"
+                value={filters.priceMin}
+                onChange={(e) => handleFilterChange('priceMin', e.target.value)}
+                className="h-9 text-sm border border-gray-200 rounded-lg focus:border-[#2E6A4B]"
+              />
+              <Input
+                placeholder="Máx"
+                type="number"
+                value={filters.priceMax}
+                onChange={(e) => handleFilterChange('priceMax', e.target.value)}
+                className="h-9 text-sm border border-gray-200 rounded-lg focus:border-[#2E6A4B]"
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )

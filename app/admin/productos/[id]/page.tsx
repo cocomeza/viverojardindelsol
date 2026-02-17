@@ -525,17 +525,17 @@ export default function EditarProductoPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#bbf7d0] flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
-            <div className="w-20 h-20 border-4 border-purple-200 rounded-full animate-spin"></div>
-            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-purple-600 rounded-full animate-spin"></div>
+            <div className="w-20 h-20 border-4 border-[#bbf7d0] rounded-full animate-spin"></div>
+            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-[#2E6A4B] rounded-full animate-spin"></div>
           </div>
           <p className="mt-6 text-gray-600 font-medium">Cargando producto...</p>
           <div className="mt-4 flex justify-center space-x-1">
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce"></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
           </div>
         </div>
       </div>
@@ -544,7 +544,7 @@ export default function EditarProductoPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#bbf7d0] flex items-center justify-center">
         <div className="text-center">
           <p className="text-gray-600 font-medium">Producto no encontrado</p>
           <Button onClick={() => router.push('/admin/productos')} className="mt-4">
@@ -556,11 +556,11 @@ export default function EditarProductoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#bbf7d0]">
       {/* Hero Header */}
       <div className="relative overflow-hidden">
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2E6A4B] via-[#256f4a] to-[#16a34a]"></div>
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -691,7 +691,7 @@ export default function EditarProductoPage() {
                         disabled={usingVariants}
                       />
                       {usingVariants && (
-                        <p className="text-xs text-purple-600 mt-1">
+                        <p className="text-xs text-[#2E6A4B] mt-1">
                           El stock total se calcula automáticamente a partir de las variantes ({totalVariantStock} unidades).
                         </p>
                       )}
@@ -834,7 +834,7 @@ export default function EditarProductoPage() {
                               id={`color-${color}`}
                               checked={formData.colors.includes(color)}
                               onCheckedChange={(checked) => handleColorChange(color, checked as boolean)}
-                              className="border-2 border-gray-400 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600 data-[state=checked]:text-white"
+                              className="border-2 border-gray-400 data-[state=checked]:bg-[#2E6A4B] data-[state=checked]:border-[#2E6A4B] data-[state=checked]:text-white"
                             />
                             <label htmlFor={`color-${color}`} className="text-xs font-semibold text-gray-800 cursor-pointer">
                               {color}
@@ -843,14 +843,14 @@ export default function EditarProductoPage() {
                         ))}
                         {/* Colores personalizados */}
                         {customColors.map(color => (
-                          <div key={`custom-${color}`} className="flex items-center space-x-2 p-2 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors border border-purple-200">
+                          <div key={`custom-${color}`} className="flex items-center space-x-2 p-2 bg-[#f0fdf4] rounded-lg hover:bg-[#dcfce7] transition-colors border border-[#bbf7d0]">
                             <Checkbox
                               id={`color-custom-${color}`}
                               checked={formData.colors.includes(color)}
                               onCheckedChange={(checked) => handleColorChange(color, checked as boolean)}
-                              className="border-2 border-purple-400 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600 data-[state=checked]:text-white"
+                              className="border-2 border-[#4ade80] data-[state=checked]:bg-[#2E6A4B] data-[state=checked]:border-[#2E6A4B] data-[state=checked]:text-white"
                             />
-                            <label htmlFor={`color-custom-${color}`} className="text-xs font-semibold text-purple-800 cursor-pointer">
+                            <label htmlFor={`color-custom-${color}`} className="text-xs font-semibold text-[#166534] cursor-pointer">
                               {color} ⭐
                             </label>
                           </div>
@@ -865,17 +865,17 @@ export default function EditarProductoPage() {
                     {usingVariants && (
                       <div className="space-y-3">
                         <h4 className="text-sm sm:text-base font-semibold text-gray-800 border-b pb-2">Stock por combinación</h4>
-                        <div className="rounded-xl border border-purple-100 bg-white/80 p-3 sm:p-4 shadow-sm">
+                        <div className="rounded-xl border border-[#dcfce7] bg-white/80 p-3 sm:p-4 shadow-sm">
                           <p className="text-xs text-gray-500 mb-3">
                             Actualizá el stock por talle y color para mantener la disponibilidad real del producto.
                           </p>
                           <div className="overflow-x-auto">
                             <table className="min-w-full text-xs sm:text-sm">
-                              <thead className="bg-purple-50">
+                              <thead className="bg-[#f0fdf4]">
                                 <tr>
-                                  {hasSizesSelected && <th className="px-3 py-2 text-left font-semibold text-purple-700">Talle</th>}
-                                  {hasColorsSelected && <th className="px-3 py-2 text-left font-semibold text-purple-700">Color</th>}
-                                  <th className="px-3 py-2 text-left font-semibold text-purple-700">Stock</th>
+                                  {hasSizesSelected && <th className="px-3 py-2 text-left font-semibold text-[#166534]">Talle</th>}
+                                  {hasColorsSelected && <th className="px-3 py-2 text-left font-semibold text-[#166534]">Color</th>}
+                                  <th className="px-3 py-2 text-left font-semibold text-[#166534]">Stock</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -907,7 +907,7 @@ export default function EditarProductoPage() {
                             </table>
                           </div>
                           <div className="mt-3 flex flex-wrap items-center gap-3">
-                            <Badge className="bg-purple-100 text-purple-700 border border-purple-200 font-semibold">
+                            <Badge className="bg-[#dcfce7] text-[#166534] border border-[#bbf7d0] font-semibold">
                               Total disponible: {totalVariantStock} unidades
                             </Badge>
                             <span className="text-xs text-gray-500">El stock general del producto se sincroniza con este total.</span>

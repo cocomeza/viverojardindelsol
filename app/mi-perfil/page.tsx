@@ -182,9 +182,9 @@ export default function MiPerfilPage() {
 
   if (loading || authLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#F8F8F8] via-[#f0fdf4] to-[#dcfce7] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-4 border-purple-600 border-t-transparent mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-[#2E6A4B] border-t-transparent mx-auto mb-4"></div>
           <p className="text-slate-600 font-medium">Cargando tu perfil...</p>
         </div>
       </div>
@@ -192,7 +192,7 @@ export default function MiPerfilPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-[#F8F8F8] via-[#f0fdf4] to-[#dcfce7]">
       {/* Header Ultra Moderno */}
       <div className="relative overflow-hidden bg-white border-b border-slate-200">
         {/* Background Pattern */}
@@ -202,7 +202,7 @@ export default function MiPerfilPage() {
           <div className="flex items-center justify-between mb-6">
             <Link 
               href="/productos" 
-              className="inline-flex items-center text-slate-600 hover:text-purple-600 transition-colors group"
+              className="inline-flex items-center text-slate-600 hover:text-[#2E6A4B] transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
               Volver
@@ -210,7 +210,7 @@ export default function MiPerfilPage() {
             <Button
               onClick={() => isEditing ? handleSaveProfile() : setIsEditing(true)}
               disabled={saving}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+              className="bg-gradient-to-r from-[#2E6A4B] to-[#166534] hover:from-[#166534] hover:to-[#15803d]"
             >
               {saving ? (
                 <>
@@ -234,7 +234,7 @@ export default function MiPerfilPage() {
           {/* Profile Header */}
           <div className="flex items-start gap-6">
             <div className="relative">
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-purple-400 to-indigo-600 flex items-center justify-center shadow-lg ring-4 ring-white">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] flex items-center justify-center shadow-lg ring-4 ring-white">
                 <User className="w-12 h-12 text-white" />
               </div>
               <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-green-500 rounded-full border-4 border-white flex items-center justify-center">
@@ -298,7 +298,7 @@ export default function MiPerfilPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-slate-600">Total Items</span>
-                    <span className="text-sm font-semibold text-purple-600">{getTotalItems()}</span>
+                    <span className="text-sm font-semibold text-[#2E6A4B]">{getTotalItems()}</span>
                   </div>
                 </div>
               </CardContent>
@@ -307,7 +307,7 @@ export default function MiPerfilPage() {
             {/* Carrito */}
             {cartItems.length > 0 && (
               <Card className="border-0 shadow-sm overflow-hidden">
-                <CardHeader className="bg-gradient-to-br from-orange-500 to-pink-500 text-white pb-3">
+                <CardHeader className="bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] text-white pb-3">
                   <CardTitle className="text-base flex items-center gap-2">
                     <ShoppingCart className="w-4 h-4" />
                     Carrito ({getTotalItems()})
@@ -329,7 +329,7 @@ export default function MiPerfilPage() {
                       <div className="flex-1 min-w-0">
                         <h4 className="font-medium text-sm truncate">{item.name}</h4>
                         <p className="text-xs text-slate-500">x{item.quantity}</p>
-                        <p className="text-xs font-semibold text-purple-600">
+                        <p className="text-xs font-semibold text-[#2E6A4B]">
                           ${(item.wholesale_price * item.quantity).toLocaleString('es-AR')}
                         </p>
                       </div>
@@ -346,13 +346,13 @@ export default function MiPerfilPage() {
                   <Separator />
                   <div className="flex justify-between items-center pt-2">
                     <span className="font-semibold text-sm">Total</span>
-                    <span className="font-bold text-purple-600">
+                    <span className="font-bold text-[#2E6A4B]">
                       ${getTotalWholesalePrice().toLocaleString('es-AR')}
                     </span>
                   </div>
                   <Button 
                     onClick={() => router.push('/checkout')}
-                    className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-sm"
+                    className="w-full bg-gradient-to-r from-[#2E6A4B] to-[#166534] hover:from-[#166534] hover:to-[#15803d] text-sm"
                   >
                     Ir a Checkout
                   </Button>
@@ -403,7 +403,7 @@ export default function MiPerfilPage() {
           <div className="lg:col-span-9 space-y-6">
             {/* Información Personal */}
             <Card className="border-0 shadow-sm">
-              <CardHeader className="bg-gradient-to-br from-blue-500 to-cyan-500 text-white">
+              <CardHeader className="bg-gradient-to-br from-[#2E6A4B] to-[#16a34a] text-white">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <User className="w-5 h-5" />
                   Información Personal

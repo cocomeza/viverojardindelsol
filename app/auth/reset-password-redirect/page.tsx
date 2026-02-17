@@ -30,9 +30,9 @@ export default function ResetPasswordRedirectPage() {
   }, [router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-4">
       <div className="text-center">
-        <div className="w-16 h-16 border-4 border-green-200 border-t-green-600 rounded-full animate-spin mx-auto mb-4"></div>
+        <div className="w-16 h-16 border-4 border-[#bbf7d0] border-t-[#2E6A4B] rounded-full animate-spin mx-auto mb-4"></div>
         <p className="text-gray-600">Redirigiendo a la página de recuperación...</p>
       </div>
     </div>

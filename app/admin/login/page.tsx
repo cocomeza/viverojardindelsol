@@ -101,10 +101,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <div className="mx-auto h-16 w-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 bg-gradient-to-br from-[#2E6A4B] to-[#166534] rounded-full flex items-center justify-center mb-4">
             <Shield className="h-8 w-8 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-gray-900">Panel Administrativo</h2>
@@ -127,8 +127,8 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@zingarito.com"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  placeholder="admin@jardindelsol.com"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E6A4B] focus:border-[#2E6A4B]"
                 />
               </div>
 
@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E6A4B] focus:border-[#2E6A4B]"
                 />
               </div>
 
@@ -155,7 +155,7 @@ export default function AdminLoginPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-md transition-colors"
+                className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white font-medium py-2 px-4 rounded-md transition-colors"
               >
                 {loading ? 'Iniciando sesión...' : 'Acceder al Panel Admin'}
               </Button>
@@ -184,19 +184,19 @@ export default function AdminLoginPage() {
                 </p>
               </div>
 
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h4 className="font-medium text-blue-900 mb-2">💡 ¿Problemas de acceso?</h4>
-                <p className="text-sm text-blue-800 mb-3">
+              <div className="p-4 bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg">
+                <h4 className="font-medium text-[#166534] mb-2">💡 ¿Problemas de acceso?</h4>
+                <p className="text-sm text-gray-800 mb-3">
                   Si estás teniendo problemas para iniciar sesión:
                 </p>
                 <Button
                   onClick={handleClearSession}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm"
+                  className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white text-sm"
                   size="sm"
                 >
                   Limpiar Sesión
                 </Button>
-                <p className="text-xs text-blue-700 mt-3">
+                <p className="text-xs text-gray-600 mt-3">
                   También intenta limpiar las cookies de tu navegador si el problema persiste.
                 </p>
               </div>

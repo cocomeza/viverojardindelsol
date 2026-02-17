@@ -2,28 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Variables CSS personalizadas para Boutique Local */
+/* ===================================================== */
+/* JARDÍN DEL SOL - Estilos globales (referencia imágenes) */
+/* ===================================================== */
+
 :root {
-  --primary: #e97341;
-  --primary-dark: #d85a2a;
-  --secondary: #a8957d;
-  --accent: #dc5277;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
+  --jardin-bg: #F8F8F8;
+  --jardin-bg-warm: #F5F5F5;
+  --jardin-green: #2E6A4B;
+  --jardin-green-bright: #22c55e;
+  --jardin-green-dark: #166534;
+  --jardin-text: #333333;
+  --jardin-text-muted: #6b7280;
+  --jardin-border: #e5e7eb;
+  --jardin-card-coral: #E07B5B;
+  --jardin-card-lavender: #E6B3D9;
+  --jardin-card-cream: #F0EAD6;
 }
 
-/* Estilos base modernos */
 * {
   box-sizing: border-box;
 }
@@ -31,62 +27,34 @@
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
-  color: var(--gray-900);
-  background-color: var(--gray-50);
+  color: var(--jardin-text);
+  background-color: var(--jardin-bg);
 }
 
-/* Componentes personalizados */
+/* Tipografía de marca */
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-serif-brand {
+  font-family: 'Lora', serif;
+}
+
+/* Botón principal estilo Jardín del Sol */
 @layer components {
-  .btn-primary {
-    @apply bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5;
+  .btn-jardin {
+    @apply bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold py-3 px-6 rounded-xl transition-colors duration-200;
   }
-  
-  .btn-secondary {
-    @apply bg-white border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300;
-  }
-  
-  .btn-success {
-    @apply bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5;
-  }
-  
-  .btn-warning {
-    @apply bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5;
-  }
-  
-  .card-modern {
-    @apply bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100;
-  }
-  
-  .input-modern {
-    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all duration-300 bg-white;
-  }
-  
-  .badge-modern {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
-  }
-  
-  .badge-primary {
-    @apply bg-primary-100 text-primary-800;
-  }
-  
-  .badge-success {
-    @apply bg-emerald-100 text-emerald-800;
-  }
-  
-  .badge-warning {
-    @apply bg-amber-100 text-amber-800;
-  }
-  
-  .badge-error {
-    @apply bg-red-100 text-red-800;
+  .btn-jardin-bright {
+    @apply bg-[#22c55e] hover:bg-[#16a34a] text-white font-semibold py-3 px-6 rounded-xl transition-colors duration-200;
   }
 }
 
-/* Animaciones personalizadas */
+/* Animaciones suaves */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -94,64 +62,14 @@ body {
   }
 }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
 .animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.5s ease-out;
 }
 
-.animate-slideInRight {
-  animation: slideInRight 0.6s ease-out;
-}
-
-.animate-pulse {
-  animation: pulse 2s infinite;
-}
-
-/* Gradientes personalizados */
-.gradient-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.gradient-secondary {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
-
-.gradient-success {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-}
-
-/* Efectos de hover modernos */
-.hover-lift {
-  transition: all 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Scrollbar personalizado */
+/* Scrollbar discreto */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -166,286 +84,4 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
-}
-
-/* Efectos de glassmorphism */
-.glass {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-/* Efectos de neumorphism */
-.neumorphism {
-  background: #f0f0f0;
-  box-shadow: 20px 20px 60px #d1d1d1, -20px -20px 60px #ffffff;
-}
-
-/* Responsive design mejorado */
-@media (max-width: 768px) {
-  .btn-primary, .btn-secondary, .btn-success, .btn-warning {
-    @apply py-2 px-4 text-sm;
-  }
-  
-  .card-modern {
-    @apply rounded-xl;
-  }
-}
-
-/* ===================================================== */
-/* DISTRIBUIDORA BA - ESTILOS GLOBALES */
-/* ===================================================== */
-
-@layer base {
-  :root {
-    /* Colores principales - Paleta Custom */
-    --primary: 200 39 87; /* #c82757 - Maroon Flush */
-    --secondary: 232 126 178; /* #e87eb2 - Carissma */
-    --accent: 25 34 45; /* #19222d - Mirage */
-    --background-light: 248 239 240; /* #f8eff0 - Dawn Pink */
-  }
-}
-
-@layer base {
-  * {
-    @apply border-gray-200;
-  }
-  
-  body {
-    @apply bg-white text-gray-900;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
-  
-  /* Fuentes personalizadas */
-  .font-brand {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  }
-}
-
-@layer components {
-  /* Componentes personalizados - DistribuidoraBA */
-  
-  /* Botones con estilo de marca */
-  .btn-primary {
-    @apply bg-[#c82757] text-white hover:bg-[#b0234d];
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium;
-    @apply transition-colors focus-visible:outline-none focus-visible:ring-2;
-    @apply focus-visible:ring-[#c82757] focus-visible:ring-offset-2;
-    @apply disabled:pointer-events-none disabled:opacity-50;
-  }
-  
-  .btn-secondary {
-    @apply bg-[#e87eb2] text-white hover:bg-[#d16a9e];
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium;
-    @apply transition-colors focus-visible:outline-none focus-visible:ring-2;
-    @apply focus-visible:ring-[#e87eb2] focus-visible:ring-offset-2;
-    @apply disabled:pointer-events-none disabled:opacity-50;
-  }
-  
-  .btn-accent {
-    @apply bg-yellow-500 text-black hover:bg-yellow-600;
-    @apply inline-flex items-center justify-center rounded-md text-sm font-medium;
-    @apply transition-colors focus-visible:outline-none focus-visible:ring-2;
-    @apply focus-visible:ring-yellow-500 focus-visible:ring-offset-2;
-    @apply disabled:pointer-events-none disabled:opacity-50;
-  }
-  
-  /* Gradientes del logo */
-  .text-gradient-brand {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .text-gradient-horizontal {
-    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .bg-gradient-brand {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-  }
-  
-  .bg-gradient-brand-horizontal {
-    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-  }
-  
-  /* Cards con hover effect */
-  .card-hover {
-    @apply transition-all duration-300 ease-in-out;
-  }
-  
-  .card-hover:hover {
-    @apply -translate-y-1 shadow-lg;
-  }
-  
-  /* Sombras personalizadas */
-  .shadow-brand {
-    box-shadow: 0 4px 20px -2px rgba(33, 37, 41, 0.3);
-  }
-  
-  .shadow-brand-lg {
-    box-shadow: 0 10px 40px -4px rgba(33, 37, 41, 0.4);
-  }
-}
-
-/* Estilos específicos para DistribuidoraBA */
-.brand-header {
-  @apply bg-gradient-brand-horizontal text-white;
-}
-
-.brand-logo {
-  @apply font-brand font-bold text-gradient-horizontal;
-}
-
-/* Responsive design */
-@media (max-width: 640px) {
-  .brand-logo {
-    @apply text-2xl;
-  }
-}
-
-@media (min-width: 641px) {
-  .brand-logo {
-    @apply text-4xl;
-  }
-}
-
-/* ===================================================== */
-/* ACETERNITY UI - ANIMACIONES ESPECTACULARES */
-/* ===================================================== */
-
-@keyframes pulse-spotlight {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-pulse-spotlight {
-  animation: pulse-spotlight 2s ease-in-out infinite alternate;
-}
-
-@keyframes tilt {
-  0%, 50%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(0.5deg);
-  }
-  75% {
-    transform: rotate(-0.5deg);
-  }
-}
-
-.animate-tilt {
-  animation: tilt 10s infinite linear;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.8);
-  }
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
-}
-
-/* Efectos de hover mejorados */
-.hover-glow:hover {
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
-  transition: box-shadow 0.3s ease;
-}
-
-.hover-scale:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease;
-}
-
-.hover-rotate:hover {
-  transform: rotate(5deg);
-  transition: transform 0.3s ease;
-}
-
-/* Gradientes animados */
-.bg-gradient-animated {
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradient-shift 15s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Efectos de partículas */
-.particles {
-  position: relative;
-  overflow: hidden;
-}
-
-.particles::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-  animation: particles-move 20s linear infinite;
-}
-
-@keyframes particles-move {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-100%);
-  }
 }

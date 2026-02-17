@@ -57,20 +57,20 @@ export default function RecuperarPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="shadow-2xl border-0 bg-white">
+        <Card className="shadow-card border border-gray-200 rounded-2xl bg-white">
           <CardHeader className="text-center pb-6 pt-8">
             <div className="flex items-center justify-between mb-4">
-              <Link href="/auth/login" className="text-gray-500 hover:text-gray-700">
+              <Link href="/auth/login" className="text-gray-500 hover:text-[#2E6A4B]">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <CardTitle className="text-2xl font-bold text-gray-900">
+              <CardTitle className="text-2xl font-bold font-serif text-[#2E6A4B]">
                 Recuperar Contraseña
               </CardTitle>
               <div className="w-5"></div> {/* Spacer */}
@@ -104,7 +104,7 @@ export default function RecuperarPasswordPage() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-lg transition-colors"
+                    className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold py-3 rounded-xl transition-colors"
                     disabled={loading}
                   >
                     {loading ? 'Enviando...' : 'Enviar Email'}
@@ -116,7 +116,7 @@ export default function RecuperarPasswordPage() {
                     ¿Recordaste tu contraseña?{' '}
                     <Link 
                       href="/auth/login"
-                      className="text-blue-600 hover:text-blue-700 font-medium"
+                      className="text-[#2E6A4B] hover:text-[#166534] font-medium"
                     >
                       Volver al Login
                     </Link>
@@ -125,8 +125,8 @@ export default function RecuperarPasswordPage() {
               </>
             ) : (
               <div className="text-center py-4">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-10 h-10 text-green-600" />
+                <div className="w-16 h-16 bg-[#f0fdf4] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="w-10 h-10 text-[#2E6A4B]" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   ¡Email Enviado!
@@ -141,7 +141,7 @@ export default function RecuperarPasswordPage() {
                 <div className="space-y-3">
                   <Button 
                     onClick={() => router.push('/auth/login')}
-                    className="w-full bg-blue-600 hover:bg-blue-700"
+                    className="w-full bg-[#2E6A4B] hover:bg-[#166534] rounded-xl"
                   >
                     Volver al Login
                   </Button>

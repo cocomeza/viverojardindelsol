@@ -2,9 +2,8 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ShoppingCart, X, Plus, Minus, Trash2, MessageCircle } from 'lucide-react'
+import { ShoppingCart, X, Plus, Minus, Trash2, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCartStore } from '@/lib/stores/cart'
 import { useAuth } from '@/lib/hooks/useAuth'
 import { supabase } from '@/lib/supabase/client'
@@ -258,124 +257,109 @@ Por favor, ¿me confirmás si está todo correcto para proceder con el pago?
       {/* Drawer con animación CSS pura */}
       {isOpen && (
         <>
-          {/* Overlay */}
-          <div 
-            className="fixed inset-0 bg-black/50 z-40 animate-in fade-in"
-            onClick={() => setIsOpen(false)}
+          <div
+            className="fixed inset-0 bg-black/40 z-40"
+            onClick={handleClose}
+            aria-hidden
           />
-
-          {/* Drawer */}
-          <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
-            <CardHeader className="flex flex-row items-center justify-between border-b">
-              <CardTitle>Carrito de Compras</CardTitle>
-              <Button
-                variant="ghost"
-                size="sm"
+          <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white rounded-l-2xl shadow-xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
+            <div className="flex items-center justify-between p-4 border-b border-gray-200">
+              <h2 className="text-xl font-semibold text-gray-900">Tu Carrito</h2>
+              <button
                 onClick={handleClose}
+                className="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                aria-label="Cerrar"
               >
-                <X className="w-4 h-4" />
-              </Button>
-            </CardHeader>
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
-            <CardContent className="flex-1 overflow-y-auto p-4">
+            <div className="flex-1 overflow-y-auto p-4">
               {items.length === 0 ? (
-                <div className="text-center py-8">
-                  <ShoppingCart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-600 mb-2">
-                    Tu carrito está vacío
-                  </h3>
-                  <p className="text-gray-500">
-                    Agregá productos para comenzar tu pedido
-                  </p>
+                <div className="text-center py-12">
+                  <ShoppingCart className="w-14 h-14 text-gray-300 mx-auto mb-4" />
+                  <h3 className="font-semibold text-gray-700 mb-2">Tu carrito está vacío</h3>
+                  <p className="text-sm text-gray-500">Agregá productos para comenzar tu pedido</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className="flex gap-3 p-3 border rounded-lg hover:bg-gray-50 transition-colors animate-in fade-in"
+                      className="flex gap-3 p-3 rounded-xl border border-gray-100 hover:bg-gray-50/50 transition-colors"
                     >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-16 h-16 object-cover rounded"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/placeholder.png'
-                        }}
-                      />
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-sm">{item.name}</h4>
-                        {(item.size || item.color) && (
-                          <p className="text-xs text-gray-500">
-                            {item.size && <span>Talle: {item.size}</span>}
-                            {item.size && item.color && <span className="mx-1">|</span>}
-                            {item.color && <span>Color: {item.color}</span>}
-                          </p>
-                        )}
-                        <p className="text-sm font-semibold text-[#c82757]">
+                      <div className="w-20 h-20 rounded-xl bg-[#F0EAD6] overflow-hidden flex-shrink-0">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = '/placeholder.png'
+                          }}
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold text-gray-900 text-sm">{item.name}</h4>
+                        <p className="text-xs text-gray-500 mt-0.5">
+                          {item.size || item.color ? [item.size, item.color].filter(Boolean).join(' · ') : 'Interior'}
+                        </p>
+                        <p className="text-xs text-gray-500">Cant: {item.quantity}</p>
+                        <p className="text-sm font-semibold text-[#22c55e] mt-1">
                           ${(item.wholesale_price * item.quantity).toLocaleString('es-AR')}
                         </p>
                       </div>
-                      <div className="flex flex-col items-end gap-2">
+                      <div className="flex flex-col items-end justify-between">
+                        <button
+                          onClick={() => removeItem(item.id)}
+                          className="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors"
+                          aria-label="Eliminar"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                         <div className="flex items-center gap-1">
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="w-6 h-6 p-0"
+                            className="w-7 h-7 p-0 border-gray-200"
                           >
                             <Minus className="w-3 h-3" />
                           </Button>
-                          <span className="w-8 text-center text-sm">{item.quantity}</span>
+                          <span className="w-6 text-center text-sm text-gray-600">{item.quantity}</span>
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="w-6 h-6 p-0"
+                            className="w-7 h-7 p-0 border-gray-200"
                           >
                             <Plus className="w-3 h-3" />
                           </Button>
                         </div>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => removeItem(item.id)}
-                          className="text-red-500 hover:text-red-700 p-1"
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </Button>
                       </div>
                     </div>
                   ))}
                 </div>
               )}
-            </CardContent>
+            </div>
 
             {items.length > 0 && (
-              <div className="border-t p-4 space-y-4">
-                <div className="bg-gradient-to-r from-[#f8eff0] to-[#f5e0e3] rounded-xl p-3 border border-[#e87eb2]/30 mb-3">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-lg font-semibold text-gray-700">Total:</span>
-                    <span className="text-xl font-bold text-[#c82757]">
-                      ${total.toLocaleString('es-AR')}
-                    </span>
-                  </div>
+              <div className="border-t border-gray-200 p-4 space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="font-semibold text-gray-700">Total</span>
+                  <span className="text-lg font-bold text-gray-900">
+                    ${total.toLocaleString('es-AR')}
+                  </span>
                 </div>
-                
                 <div className="flex gap-2">
-                  <Button
-                    onClick={clearCart}
-                    variant="outline"
-                    className="flex-1"
-                  >
-                    Vaciar Carrito
+                  <Button onClick={clearCart} variant="outline" className="flex-1 border-gray-200 text-gray-600">
+                    Vaciar
                   </Button>
                   <Button
                     onClick={abrirWhatsApp}
-                    className="flex-1 h-11 font-bold transition-all duration-200 bg-gradient-to-r from-[#e87eb2] to-[#c82757] hover:from-[#d16a9e] hover:to-[#b0234d] text-white shadow-lg hover:shadow-xl"
+                    className="flex-1 h-12 bg-[#22c55e] hover:bg-[#16a34a] text-white font-semibold rounded-xl"
                   >
-                    <MessageCircle className="w-4 h-4 mr-2" />
-                    Pedir por WhatsApp
+                    <Phone className="w-4 h-4 mr-2" />
+                    Finalizar por
                   </Button>
                 </div>
               </div>

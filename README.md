@@ -6,6 +6,12 @@ Plataforma e-commerce moderna para Jardin del Sol, vivero de plantas en Villa Ra
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
 
+## 📋 Documentación para el cliente
+
+**Antes de arrancar el desarrollo**, necesitás reunir datos y contenido del cliente. En el archivo **[DOCUMENTACION-PARA-CLIENTE.md](./DOCUMENTACION-PARA-CLIENTE.md)** está el checklist completo: datos del negocio, redes, textos, imágenes, catálogo inicial, cuenta admin y dominio. Incluye un texto listo para copiar y enviar por WhatsApp o email.
+
+---
+
 ## 🚀 Inicio Rápido
 
 > **Demo**: Esta aplicación es una demostración de un e-commerce completo. Puede ser utilizada como base para proyectos reales, pero requiere configuración adicional para producción.

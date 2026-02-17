@@ -38,10 +38,10 @@ export default function EnviarConfirmacionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-4">
+      <Card className="w-full max-w-md shadow-card border border-gray-200 rounded-2xl">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 font-serif text-[#2E6A4B]">
             <Mail className="w-5 h-5" />
             Reenviar Email de Confirmación
           </CardTitle>
@@ -60,7 +60,7 @@ export default function EnviarConfirmacionPage() {
             <Button 
               onClick={handleResend}
               disabled={loading}
-              className="w-full"
+              className="w-full bg-[#2E6A4B] hover:bg-[#166534] rounded-xl"
             >
               {loading ? 'Enviando...' : 'Reenviar Email'}
             </Button>

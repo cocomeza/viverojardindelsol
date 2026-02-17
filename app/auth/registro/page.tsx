@@ -239,20 +239,20 @@ function RegisterPageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-lg"
       >
-        <Card className="shadow-2xl border-0 bg-white max-h-[90vh] overflow-y-auto">
+        <Card className="shadow-card border border-gray-200 rounded-2xl bg-white max-h-[90vh] overflow-y-auto">
           <CardHeader className="text-center pb-6 pt-8 sticky top-0 bg-white z-10 border-b">
             <div className="flex items-center justify-between mb-4">
-              <Link href="/productos" className="text-gray-500 hover:text-gray-700">
+              <Link href="/productos" className="text-gray-500 hover:text-[#2E6A4B]">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <CardTitle className="text-2xl font-bold text-gray-900">
+              <CardTitle className="text-2xl font-bold font-serif text-[#2E6A4B]">
                 Registro
               </CardTitle>
               <div className="w-5"></div> {/* Spacer */}
@@ -454,15 +454,15 @@ function RegisterPageContent() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </Button>
                 </div>
-                <div className="bg-blue-50 border border-blue-200 rounded-md p-3 mt-2">
-                  <p className="text-xs font-semibold text-blue-900 mb-2">📋 Requisitos de la contraseña:</p>
-                  <ul className="text-xs text-blue-800 space-y-1 list-disc list-inside">
+                <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg p-3 mt-2">
+                  <p className="text-xs font-semibold text-[#166534] mb-2">📋 Requisitos de la contraseña:</p>
+                  <ul className="text-xs text-gray-700 space-y-1 list-disc list-inside">
                     <li>Mínimo <strong>6 caracteres</strong></li>
                     <li>Debe contener al menos <strong>una letra</strong> (a-z, A-Z)</li>
                     <li>Debe contener al menos <strong>un número</strong> (0-9)</li>
                     <li>Es <strong>alfanumérica</strong> (letras y números combinados)</li>
                   </ul>
-                  <p className="text-xs text-blue-700 mt-2 italic">
+                  <p className="text-xs text-gray-600 mt-2 italic">
                     💡 Ejemplos válidos: <span className="font-mono font-semibold">MiPass123</span> o <span className="font-mono font-semibold">cliente2024</span>
                   </p>
                 </div>
@@ -486,7 +486,7 @@ function RegisterPageContent() {
 
               <Button
                 type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-colors"
+                className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold py-3 rounded-xl transition-colors"
                 disabled={loading}
               >
                 {loading ? 'Creando cuenta...' : 'Crear Cuenta'}
@@ -502,7 +502,7 @@ function RegisterPageContent() {
                 ¿Ya tienes cuenta?{' '}
                 <Link 
                   href={`/auth/login?redirect=${encodeURIComponent(redirectTo)}`}
-                  className="text-green-600 hover:text-green-700 font-medium"
+                  className="text-[#2E6A4B] hover:text-[#166534] font-medium"
                 >
                   Inicia sesión aquí
                 </Link>

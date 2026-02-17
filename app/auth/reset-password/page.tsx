@@ -409,20 +409,20 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="shadow-2xl border-0 bg-white">
+        <Card className="shadow-card border border-gray-200 rounded-2xl bg-white">
           <CardHeader className="text-center pb-6 pt-8">
             <div className="flex items-center justify-between mb-4">
-              <Link href="/productos" className="text-gray-500 hover:text-gray-700">
+              <Link href="/productos" className="text-gray-500 hover:text-[#2E6A4B]">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <CardTitle className="text-2xl font-bold text-gray-900">
+              <CardTitle className="text-2xl font-bold font-serif text-[#2E6A4B]">
                 Nueva Contraseña
               </CardTitle>
               <div className="w-5"></div> {/* Spacer */}
@@ -435,13 +435,13 @@ export default function ResetPasswordPage() {
           <CardContent className="px-6 pb-6">
             {initializing ? (
               <div className="text-center py-8">
-                <div className="w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full animate-spin mx-auto mb-4"></div>
+                <div className="w-8 h-8 border-4 border-[#bbf7d0] border-t-[#2E6A4B] rounded-full animate-spin mx-auto mb-4"></div>
                 <p className="text-gray-600">Verificando enlace de recuperación...</p>
               </div>
             ) : error ? (
               <div className="text-center py-8">
-                <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <AlertCircle className="w-10 h-10 text-red-600" />
+                <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <AlertCircle className="w-10 h-10 text-red-500" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   Error de Recuperación
@@ -462,7 +462,7 @@ export default function ResetPasswordPage() {
                 <div className="space-y-3">
                   <Button 
                     onClick={() => router.push('/auth/recuperar-password')}
-                    className="w-full bg-orange-600 hover:bg-orange-700"
+                    className="w-full bg-[#2E6A4B] hover:bg-[#166534] rounded-xl"
                   >
                     Solicitar Nuevo Enlace
                   </Button>
@@ -526,9 +526,9 @@ export default function ResetPasswordPage() {
                     </div>
                   </div>
 
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                    <h4 className="text-sm font-semibold text-green-800 mb-2">Requisitos de contraseña:</h4>
-                    <ul className="text-xs text-green-700 space-y-1">
+                  <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-lg p-4">
+                    <h4 className="text-sm font-semibold text-[#166534] mb-2">Requisitos de contraseña:</h4>
+                    <ul className="text-xs text-gray-700 space-y-1">
                       <li>✓ Mínimo 6 caracteres</li>
                       <li>✓ Mejor si combinas letras y números</li>
                       <li>✓ No uses información personal</li>
@@ -537,7 +537,7 @@ export default function ResetPasswordPage() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-colors"
+                    className="w-full bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold py-3 rounded-xl transition-colors"
                     disabled={loading}
                   >
                     {loading ? 'Actualizando...' : 'Actualizar Contraseña'}
@@ -547,7 +547,7 @@ export default function ResetPasswordPage() {
                 <div className="mt-6 text-center">
                   <Link 
                     href="/auth/login"
-                    className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                    className="text-sm text-[#2E6A4B] hover:text-[#166534] font-medium"
                   >
                     ← Volver al Login
                   </Link>
@@ -555,8 +555,8 @@ export default function ResetPasswordPage() {
               </>
             ) : (
               <div className="text-center py-8">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-10 h-10 text-green-600" />
+                <div className="w-16 h-16 bg-[#f0fdf4] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="w-10 h-10 text-[#2E6A4B]" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   ¡Contraseña Actualizada!
@@ -565,7 +565,7 @@ export default function ResetPasswordPage() {
                   Tu contraseña ha sido actualizada correctamente. Serás redirigido al login...
                 </p>
                 <div className="flex items-center justify-center">
-                  <div className="w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full animate-spin"></div>
+                  <div className="w-8 h-8 border-4 border-[#bbf7d0] border-t-[#2E6A4B] rounded-full animate-spin"></div>
                 </div>
               </div>
             )}

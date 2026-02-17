@@ -342,14 +342,14 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
   const handleAddToCart = () => {
     if (hasVariants) {
       if (showSizeOptions && !currentSizeKey) {
-        toast.error('Elegí un talle disponible antes de agregar al carrito')
+        toast.error('Elegí un tamaño disponible antes de agregar al carrito')
         return
       }
 
       if (showColorOptions && !selectedColorKey) {
         toast.error(
           disableColorSelection
-            ? 'Elegí un talle para ver los colores disponibles'
+            ? 'Elegí un tamaño para ver los colores disponibles'
             : 'Elegí un color disponible antes de agregar al carrito'
         )
         return
@@ -625,8 +625,8 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                       {showSizeOptions && (
                         <div className="col-span-2 space-y-2">
                           <p className="text-sm font-semibold text-gray-700">
-                            Talle:{' '}
-                            <span className="text-pink-600">{selectedSizeLabel || 'Elegí'}</span>
+                            Tamaño:{' '}
+                            <span className="text-[#2E6A4B]">{selectedSizeLabel || 'Elegí'}</span>
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {sizeOptions.map((size) => {
@@ -641,7 +641,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                                   disabled={disabled}
                                   className={`px-3 py-2 rounded-lg border-2 text-sm font-medium transition-all ${
                                     currentSizeKey === size.key
-                                      ? 'border-pink-600 bg-pink-50 text-pink-600'
+                                      ? 'border-[#2E6A4B] bg-[#f0fdf4] text-[#2E6A4B]'
                                       : 'border-gray-200 hover:border-gray-300 text-gray-700'
                                   } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                                   title={`Stock disponible: ${size.totalStock}`}
@@ -659,10 +659,10 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         <div className="col-span-2 space-y-2">
                           <p className="text-sm font-semibold text-gray-700">
                             Color:{' '}
-                            <span className="text-pink-600 capitalize">{selectedColorLabel || 'Elegí'}</span>
+                            <span className="text-[#2E6A4B] capitalize">{selectedColorLabel || 'Elegí'}</span>
                           </p>
                           {disableColorSelection && (
-                            <p className="text-xs text-gray-500">Primero seleccioná un talle para ver los colores disponibles.</p>
+                            <p className="text-xs text-gray-500">Primero seleccioná un tamaño para ver los colores disponibles.</p>
                           )}
                           <div className="flex flex-wrap gap-2">
                             {colorOptions.map((color) => {
@@ -677,8 +677,8 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                                   disabled={disabled}
                                   className={`w-10 h-10 rounded-full border-2 transition-all ${
                                     selectedColorKey === color.key
-                                      ? 'border-[#c82757] scale-110 shadow-md'
-                                      : 'border-gray-200 hover-border-gray-300'
+                                      ? 'border-[#2E6A4B] scale-110 shadow-md'
+                                      : 'border-gray-200 hover:border-gray-300'
                                   } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
                                   title={`Stock disponible: ${color.stock}`}
                                 >
@@ -702,10 +702,10 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                     </div>
 
                     {/* Precios */}
-                    <div className="space-y-2 bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-lg">
+                    <div className="space-y-2 bg-gradient-to-r from-[#f0fdf4] to-[#dcfce7] p-4 rounded-lg">
                       <div className="flex items-center justify-between">
                         <span className="text-gray-600">Precio:</span>
-                        <span className="text-2xl font-bold text-[#c82757]">
+                        <span className="text-2xl font-bold text-[#2E6A4B]">
                           ${formatPrice(product.wholesale_price || product.price)}
                         </span>
                       </div>

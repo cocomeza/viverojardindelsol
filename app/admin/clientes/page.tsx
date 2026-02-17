@@ -710,7 +710,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#2E6A4B]"></div>
       </div>
     )
   }
@@ -802,21 +802,21 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {filteredCustomers.map((customer) => (
-            <Card key={customer.id} className="hover:shadow-xl transition-all duration-300 border-2 hover:border-purple-300 group">
+            <Card key={customer.id} className="hover:shadow-xl transition-all duration-300 border-2 hover:border-[#2E6A4B]/50 group">
               <CardContent className="p-4 sm:p-6">
                 {/* Header con avatar y acciones */}
                 <div className="flex items-start justify-between mb-4 gap-3">
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-purple-200">
-                      <Users className="w-6 h-6 text-purple-600" />
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#f0fdf4] to-[#dcfce7] rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-[#bbf7d0]">
+                      <Users className="w-6 h-6 text-[#2E6A4B]" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-bold text-gray-900 truncate group-hover:text-purple-600 transition-colors">
+                      <h3 className="font-bold text-gray-900 truncate group-hover:text-[#2E6A4B] transition-colors">
                         {customer.full_name || 'Sin nombre'}
                       </h3>
                       <p className="text-sm text-gray-500 truncate">{customer.email}</p>
                       {customer.company_name && (
-                        <p className="text-xs text-purple-600 font-medium truncate mt-1">
+                        <p className="text-xs text-[#2E6A4B] font-medium truncate mt-1">
                           🏢 {customer.company_name}
                         </p>
                       )}
@@ -827,7 +827,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                     size="sm" 
                       variant="ghost"
                     onClick={() => setSelectedCustomer(customer)}
-                      className="h-8 w-8 p-0 hover:bg-purple-50 hover:text-purple-600"
+                      className="h-8 w-8 p-0 hover:bg-[#f0fdf4] hover:text-[#2E6A4B]"
                       title="Ver detalles"
                   >
                     <Eye className="w-4 h-4" />
@@ -848,7 +848,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                 <div className="space-y-2 text-sm mb-4">
                   {customer.phone && (
                     <div className="flex items-center gap-2 text-gray-600 bg-gray-50 rounded-lg p-2">
-                      <Phone className="w-4 h-4 flex-shrink-0 text-purple-600" />
+                      <Phone className="w-4 h-4 flex-shrink-0 text-[#2E6A4B]" />
                       <span className="break-all text-xs">{customer.phone}</span>
                     </div>
                   )}
@@ -880,12 +880,12 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
 
                 {/* Información de pedidos */}
                 {(customer.ordersCount !== undefined && customer.ordersCount > 0) && (
-                  <div className="mb-4 p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                  <div className="mb-4 p-3 bg-gradient-to-r from-[#f0fdf4] to-[#dcfce7] rounded-lg border border-[#bbf7d0]">
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="flex items-center gap-1">
-                        <ShoppingBag className="w-3 h-3 text-purple-600" />
+                        <ShoppingBag className="w-3 h-3 text-[#2E6A4B]" />
                         <span className="text-gray-600">Pedidos:</span>
-                        <span className="font-bold text-purple-700">{customer.ordersCount}</span>
+                        <span className="font-bold text-[#166534]">{customer.ordersCount}</span>
                       </div>
                       {customer.totalSpent !== undefined && customer.totalSpent > 0 && (
                         <div className="flex items-center gap-1">
@@ -913,7 +913,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                   <Button 
                     size="sm" 
                     variant="outline" 
-                    className="w-full sm:w-auto hover:bg-purple-50 hover:text-purple-700 hover:border-purple-300"
+                    className="w-full sm:w-auto hover:bg-[#f0fdf4] hover:text-[#166534] hover:border-[#2E6A4B]/50"
                     onClick={() => handleOpenCustomerOrders(customer, setSelectedCustomer, setCustomerOrders, setLoadingOrders, setUpdatingStatusId, setUpdatingPaymentId)}
                   >
                     <ShoppingBag className="w-4 h-4 mr-1" />
@@ -926,10 +926,10 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
         </div>
 
         {filteredCustomers.length === 0 && (
-          <Card className="bg-gradient-to-br from-purple-50 via-indigo-50 to-pink-50 border-2 border-purple-200">
+          <Card className="bg-gradient-to-br from-[#f0fdf4] via-[#dcfce7] to-[#bbf7d0] border-2 border-[#bbf7d0]">
             <CardContent className="p-12 text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center mx-auto mb-6 ring-4 ring-purple-100">
-                <Users className="w-12 h-12 text-purple-600" />
+              <div className="w-24 h-24 bg-gradient-to-br from-[#dcfce7] to-[#bbf7d0] rounded-full flex items-center justify-center mx-auto mb-6 ring-4 ring-[#bbf7d0]">
+                <Users className="w-12 h-12 text-[#2E6A4B]" />
               </div>
               <h3 className="text-2xl font-bold text-gray-800 mb-3">
               No se encontraron clientes
@@ -941,7 +941,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                 <Button 
                   variant="outline"
                   onClick={() => setSearchTerm('')}
-                  className="text-purple-600 border-purple-200 hover:bg-purple-50"
+                  className="text-[#2E6A4B] border-[#bbf7d0] hover:bg-[#f0fdf4]"
                 >
                   Limpiar búsqueda
                 </Button>
@@ -1095,8 +1095,8 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                       const statusMap: Record<string, { label: string; color: string; bg: string }> = {
                         pendiente: { label: 'PENDIENTE', color: 'text-yellow-700', bg: 'bg-yellow-50' },
                         confirmado: { label: 'CONFIRMADO', color: 'text-blue-700', bg: 'bg-blue-50' },
-                        preparando: { label: 'PREPARANDO', color: 'text-purple-700', bg: 'bg-purple-50' },
-                        en_preparacion: { label: 'EN PREPARACIÓN', color: 'text-purple-700', bg: 'bg-purple-50' },
+                        preparando: { label: 'PREPARANDO', color: 'text-[#166534]', bg: 'bg-[#f0fdf4]' },
+                        en_preparacion: { label: 'EN PREPARACIÓN', color: 'text-[#166534]', bg: 'bg-[#f0fdf4]' },
                         enviado: { label: 'ENVIADO', color: 'text-indigo-700', bg: 'bg-indigo-50' },
                         entregado: { label: 'ENTREGADO', color: 'text-green-700', bg: 'bg-green-50' },
                         cancelado: { label: 'CANCELADO', color: 'text-red-700', bg: 'bg-red-50' }
@@ -1119,7 +1119,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                     }
                     
                     return (
-                    <Card key={order.id} className="border border-gray-200 hover:border-purple-300 transition">
+                    <Card key={order.id} className="border border-gray-200 hover:border-[#2E6A4B]/50 transition">
                       <CardContent className="p-4 space-y-3">
                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                           <div>
@@ -1129,7 +1129,7 @@ const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null)
                           </div>
                           <div className="text-right">
                             <p className="text-xs text-gray-500 uppercase">Total</p>
-                            <p className="text-lg font-bold text-purple-600">{formatPrice(order.total)}</p>
+                            <p className="text-lg font-bold text-[#2E6A4B]">{formatPrice(order.total)}</p>
                           </div>
                         </div>
                         

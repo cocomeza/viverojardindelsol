@@ -2,7 +2,7 @@
 
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Search, ArrowUpDown } from 'lucide-react'
+import { Search } from 'lucide-react'
 
 interface SearchSortProps {
   searchTerm: string
@@ -22,21 +22,18 @@ export function SearchSort({
   onSortOrderChange 
 }: SearchSortProps) {
   return (
-    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-      {/* Búsqueda */}
-      <div className="relative flex-1 max-w-md">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center flex-1">
+      <div className="relative flex-1 max-w-sm">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
         <Input
-          placeholder="¿Qué estás buscando?"
+          placeholder="Buscar plantas..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="pl-10 border-2 border-gray-300 focus:border-pink-500"
+          className="pl-9 h-10 bg-white border border-gray-200 rounded-xl focus:border-[#2E6A4B] focus:ring-1 focus:ring-[#2E6A4B]/20"
         />
       </div>
-
-      {/* Ordenamiento */}
-      <div className="flex gap-2 items-center">
-        <ArrowUpDown className="w-4 h-4 text-gray-500" />
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-gray-500 whitespace-nowrap">Ordenar por</span>
         <Select value={`${sortBy}-${sortOrder}`} onValueChange={(value) => {
           const [newSortBy, newSortOrder] = value.split('-')
           if (newSortBy && newSortOrder) {
@@ -44,16 +41,16 @@ export function SearchSort({
             onSortOrderChange(newSortOrder)
           }
         }}>
-          <SelectTrigger className="w-48 border-2 border-gray-300 focus:border-pink-500">
+          <SelectTrigger className="w-44 h-10 bg-white border border-gray-200 rounded-xl focus:border-[#2E6A4B] focus:ring-1 focus:ring-[#2E6A4B]/20">
             <SelectValue placeholder="Ordenar por" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="name-asc">Nombre A-Z</SelectItem>
             <SelectItem value="name-desc">Nombre Z-A</SelectItem>
-            <SelectItem value="price-asc">Precio Menor a Mayor</SelectItem>
-            <SelectItem value="price-desc">Precio Mayor a Menor</SelectItem>
-            <SelectItem value="stock-desc">Más Stock</SelectItem>
-            <SelectItem value="stock-asc">Menos Stock</SelectItem>
+            <SelectItem value="price-asc">Precio menor a mayor</SelectItem>
+            <SelectItem value="price-desc">Precio mayor a menor</SelectItem>
+            <SelectItem value="stock-desc">Más stock</SelectItem>
+            <SelectItem value="stock-asc">Menos stock</SelectItem>
           </SelectContent>
         </Select>
       </div>

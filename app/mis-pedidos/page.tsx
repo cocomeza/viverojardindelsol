@@ -593,7 +593,7 @@ export default function MisPedidosPage() {
   if (loading || authLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center" data-testid="loading-orders">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#2E6A4B]"></div>
       </div>
     )
   }
@@ -636,7 +636,7 @@ export default function MisPedidosPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Panel de Filtros */}
           <Card className="h-fit sticky top-4" data-testid="filters-panel">
-            <CardHeader className="bg-gradient-to-r from-purple-50 to-indigo-50">
+            <CardHeader className="bg-gradient-to-r from-[#f0fdf4] to-[#dcfce7]">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Filter className="w-5 h-5" />
                 Filtros
@@ -737,7 +737,7 @@ export default function MisPedidosPage() {
                   {orders.length === 0 && (
                     <div className="space-y-3">
                       <Link href="/productos">
-                        <Button className="bg-purple-600 hover:bg-purple-700 w-full sm:w-auto">
+                        <Button className="bg-[#2E6A4B] hover:bg-[#166534] w-full sm:w-auto">
                           Ver Productos
                         </Button>
                       </Link>
@@ -764,13 +764,13 @@ export default function MisPedidosPage() {
               </Card>
             ) : (
               filteredOrders.map((order) => (
-                <Card key={order.id} className="hover:shadow-lg transition-all border-l-4 border-l-blue-500" data-testid={`order-card-${order.id}`}>
+                <Card key={order.id} className="hover:shadow-lg transition-all border-l-4 border-l-[#2E6A4B]" data-testid={`order-card-${order.id}`}>
                   <CardContent className="p-6">
                     {/* Header del Pedido */}
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center">
-                          <FileText className="w-6 h-6 text-blue-600" />
+                        <div className="w-12 h-12 bg-[#f0fdf4] rounded-full flex items-center justify-center">
+                          <FileText className="w-6 h-6 text-[#2E6A4B]" />
                         </div>
                         <div>
                           <p className="font-bold text-gray-900" data-testid={`order-number-${order.id}`}>{order.order_number}</p>
@@ -794,8 +794,8 @@ export default function MisPedidosPage() {
                         order.status === 'entregado' 
                           ? 'bg-green-50 border-green-200' 
                           : order.status === 'en_preparacion' || order.status === 'preparando'
-                          ? 'bg-purple-50 border-purple-200'
-                          : 'bg-blue-50 border-blue-200'
+                          ? 'bg-[#f0fdf4] border-[#bbf7d0]'
+                          : 'bg-blue-50 border-[#bbf7d0]'
                       }`}>
                         {order.status === 'entregado' ? (
                           <div className="flex items-center gap-2">
@@ -806,15 +806,15 @@ export default function MisPedidosPage() {
                           </div>
                         ) : order.status === 'en_preparacion' || order.status === 'preparando' ? (
                           <div className="flex items-center gap-2">
-                            <Package className="w-5 h-5 text-purple-600" />
-                            <p className="text-sm font-semibold text-purple-800">
+                            <Package className="w-5 h-5 text-[#2E6A4B]" />
+                            <p className="text-sm font-semibold text-[#166534]">
                               📦 Tu pedido está EN PREPARACIÓN - Te notificaremos cuando esté listo
                             </p>
                           </div>
                         ) : (
                           <div className="flex items-center gap-2">
-                            <CheckCircle className="w-5 h-5 text-blue-600" />
-                            <p className="text-sm font-semibold text-blue-800">
+                            <CheckCircle className="w-5 h-5 text-[#2E6A4B]" />
+                            <p className="text-sm font-semibold text-[#166534]">
                               💳 Pago confirmado - Tu pedido está siendo procesado
                             </p>
                           </div>
@@ -866,7 +866,7 @@ export default function MisPedidosPage() {
                     <div className="flex items-center justify-between pt-4 border-t" data-testid="order-totals">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-sm text-gray-600" data-testid="order-subtotal">
-                          <DollarSign className="w-4 h-4 text-blue-600" />
+                          <DollarSign className="w-4 h-4 text-[#2E6A4B]" />
                           <span>Subtotal: {formatPrice(order.subtotal)}</span>
                         </div>
                         {order.discount > 0 && (
@@ -886,7 +886,7 @@ export default function MisPedidosPage() {
                       <div className="flex items-center gap-2">
                         <Button
                           onClick={() => handlePrintOrder(order)}
-                          className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white"
+                          className="flex items-center gap-2 bg-[#2E6A4B] hover:bg-[#166534] text-white"
                           title="Imprimir o descargar PDF del pedido"
                           data-testid="print-order-button"
                         >

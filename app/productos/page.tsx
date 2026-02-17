@@ -8,12 +8,6 @@ import { SearchSort } from '@/components/productos/SearchSort'
 import { ProductCard } from '@/components/productos/ProductCard'
 import { ProductsGridSkeleton } from '@/components/productos/ProductCardSkeleton'
 import { Filter } from 'lucide-react'
-import dynamic from 'next/dynamic'
-
-// Lazy load de componentes pesados
-const Spotlight = dynamic(() => import('@/components/ui/spotlight').then(mod => ({ default: mod.Spotlight })), { ssr: false })
-const TextGenerateEffect = dynamic(() => import('@/components/ui/text-generate-effect').then(mod => ({ default: mod.TextGenerateEffect })), { ssr: false })
-const BackgroundBeams = dynamic(() => import('@/components/ui/background-beams').then(mod => ({ default: mod.BackgroundBeams })), { ssr: false })
 import { Database } from '@/lib/types/database'
 
 type ProductRow = Database['public']['Tables']['products']['Row']
@@ -365,42 +359,19 @@ export default function ProductosPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50">
-        {/* Hero Skeleton */}
-        <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-pink-600 via-rose-600 to-pink-700"></div>
-          <div className="relative container mx-auto px-4 py-12 sm:py-16 md:py-20 text-center">
-            <div className="animate-pulse">
-              <div className="h-8 sm:h-10 md:h-12 bg-white/20 rounded-lg mb-4 w-64 mx-auto"></div>
-              <div className="h-6 sm:h-8 bg-white/10 rounded-lg mb-6 w-96 mx-auto"></div>
-              <div className="h-16 bg-white/10 rounded-2xl max-w-xl mx-auto"></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Content Skeleton */}
+      <div className="min-h-screen bg-[#F8F8F8]">
         <div className="container mx-auto px-4 py-8">
           <div className="animate-pulse mb-8">
-            <div className="h-8 bg-gray-300 rounded-lg mb-2 w-48"></div>
-            <div className="h-4 bg-gray-200 rounded w-64"></div>
+            <div className="h-8 bg-gray-200 rounded w-56 mb-2"></div>
+            <div className="h-4 bg-gray-100 rounded w-80"></div>
           </div>
-          
-          {/* Filtros y productos skeleton */}
-          <div className="flex flex-col lg:flex-row gap-6 sm:gap-8">
-            {/* Filtros skeleton - Desktop */}
-            <div className="hidden lg:block lg:w-80 flex-shrink-0">
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <div key={i} className="mb-4">
-                    <div className="h-6 bg-gray-300 rounded w-3/4 mb-2"></div>
-                    <div className="h-4 bg-gray-200 rounded w-full"></div>
-                    <div className="h-4 bg-gray-200 rounded w-full mt-1"></div>
-                  </div>
-                ))}
-              </div>
+          <div className="flex flex-col lg:flex-row gap-8">
+            <div className="hidden lg:block w-56 flex-shrink-0">
+              <div className="h-6 bg-gray-200 rounded w-24 mb-4"></div>
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="h-8 bg-gray-100 rounded mb-2"></div>
+              ))}
             </div>
-
-            {/* Productos skeleton */}
             <div className="flex-1">
               <ProductsGridSkeleton count={12} />
             </div>
@@ -412,18 +383,13 @@ export default function ProductosPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center">
         <div className="text-center">
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 max-w-md mx-auto">
-            <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-2xl">⚠️</span>
-            </div>
+          <div className="bg-white rounded-2xl p-8 shadow-card max-w-md mx-auto">
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 text-red-600 text-2xl">⚠️</div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">Error al cargar productos</h3>
             <p className="text-gray-600 mb-6">{error}</p>
-            <Button 
-              onClick={loadData} 
-              className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
+            <Button onClick={loadData} className="bg-[#2E6A4B] hover:bg-[#166534] text-white font-semibold px-6 py-3 rounded-xl">
               Reintentar
             </Button>
           </div>
@@ -433,83 +399,44 @@ export default function ProductosPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-pink-50">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        {/* Background Effects */}
-        <BackgroundBeams className="opacity-30" />
-        <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="white" />
-        
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-pink-600 via-rose-600 to-pink-700"></div>
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}></div>
-        
-        <div className="relative container mx-auto px-4 py-12 sm:py-16 md:py-20 text-center">
-          <div className="animate-fadeInUp">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 sm:mb-4 leading-tight text-white">
-              <TextGenerateEffect 
-                words="Catálogo de Productos" 
-                className="text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-200 to-purple-200"
-                duration={0.1}
-              />
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl mb-4 sm:mb-6 max-w-2xl mx-auto text-white/90 font-light px-4">
-              Ropa de calidad premium para toda la familia
-            </p>
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 max-w-xl mx-auto hover:bg-white/20 transition-all duration-300 mx-4">
-              <p className="text-white font-semibold text-base sm:text-lg mb-2">
-                🛍️ {filteredProducts.length} de {allProducts.length} productos disponibles
-              </p>
-              <p className="text-white/90 text-sm sm:text-base">
-                Precios competitivos - Sin límite de compra
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div className="min-h-screen bg-[#F8F8F8]">
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2 text-gray-800">Filtros y Búsqueda</h2>
-            <p className="text-sm sm:text-base text-gray-600">
-              Encuentra exactamente lo que buscas
-            </p>
-          </div>
-          
-          {/* Búsqueda y Ordenamiento */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
-            <SearchSort
-              searchTerm={filters.search}
-              onSearchChange={(value) => handleFilterChange('search', value)}
-              sortBy={filters.sortBy}
-              onSortChange={(value) => handleFilterChange('sortBy', value)}
-              sortOrder={filters.sortOrder}
-              onSortOrderChange={(value) => handleFilterChange('sortOrder', value)}
-            />
-            
-            {/* Botón de filtros móvil */}
-            <Button
-              variant="outline"
-              onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden bg-white/80 backdrop-blur-sm border-white/20 hover:bg-white hover:shadow-lg transition-all duration-300 w-full sm:w-auto"
-            >
-              <Filter className="w-4 h-4 mr-2" />
-              Filtros
-            </Button>
-          </div>
+        {/* Header estilo referencia */}
+        <div className="mb-8">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#2E6A4B] mb-2 font-serif">
+            Nuestras plantas
+          </h1>
+          <p className="text-gray-600">
+            Explorá plantas de interior y exterior, elegí y pedí por WhatsApp.
+          </p>
         </div>
 
+        {/* Barra búsqueda y ordenar */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+          <SearchSort
+            searchTerm={filters.search}
+            onSearchChange={(value) => handleFilterChange('search', value)}
+            sortBy={filters.sortBy}
+            onSortChange={(value) => handleFilterChange('sortBy', value)}
+            sortOrder={filters.sortOrder}
+            onSortOrderChange={(value) => handleFilterChange('sortOrder', value)}
+          />
+          <Button
+            variant="outline"
+            onClick={() => setShowFilters(!showFilters)}
+            className="lg:hidden border-gray-200"
+          >
+            <Filter className="w-4 h-4 mr-2" />
+            Filtros
+          </Button>
+        </div>
 
-        {/* Contenido principal */}
-        <div className="flex flex-col lg:flex-row gap-6 sm:gap-8">
-          {/* Filtros - Desktop */}
-          <div className="hidden lg:block lg:w-80 flex-shrink-0">
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg border border-white/20">
+        {/* Contenido: sidebar Categorías + grid */}
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Sidebar Categorías - estilo referencia */}
+          <aside className="hidden lg:block w-56 flex-shrink-0">
+            <h2 className="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wide">Categorías</h2>
+            <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-card">
             <ProductFilters
               products={allProducts}
               onFilterChange={applyFilters}
@@ -518,45 +445,37 @@ export default function ProductosPage() {
               availableSizes={allAvailableSizes}
             />
             </div>
-          </div>
+          </aside>
 
-          {/* Filtros - Mobile */}
           {showFilters && (
-            <div className="lg:hidden">
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg border border-white/20">
+            <div className="lg:hidden bg-white rounded-xl border border-gray-200 p-4 shadow-card">
               <ProductFilters
                 products={allProducts}
                 onFilterChange={applyFilters}
                 categories={categories}
                 availableColors={allAvailableColors}
+                availableSizes={allAvailableSizes}
               />
-              </div>
             </div>
           )}
 
-          {/* Productos */}
           <div className="flex-1">
             {filteredProducts.length === 0 ? (
-              <div className="text-center py-12 sm:py-16">
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 shadow-lg border border-white/20 max-w-md mx-auto">
-                  <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🔍</span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2">
-                  No se encontraron productos
-                </h3>
-                  <p className="text-gray-600 text-sm sm:text-base">
-                  {allProducts.length === 0 
-                    ? 'No hay productos disponibles en este momento' 
-                    : 'Intenta ajustar los filtros de búsqueda'
-                  }
+              <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
+                <span className="text-4xl mb-4 block">🌿</span>
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">No se encontraron plantas</h3>
+                <p className="text-gray-600">
+                  {allProducts.length === 0 ? 'No hay plantas en catálogo por ahora.' : 'Probá ajustar los filtros.'}
                 </p>
-                </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    categoryName={categories.find((c) => c.id === product.category_id)?.name}
+                  />
                 ))}
               </div>
             )}

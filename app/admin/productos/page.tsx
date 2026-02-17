@@ -192,14 +192,14 @@ export default function AdminProductos() {
       <div className="min-h-screen bg-gradient-to-br from-[#f8eff0] via-[#f5e0e3] to-[#f8eff0] flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
-            <div className="w-20 h-20 border-4 border-purple-200 rounded-full animate-spin"></div>
-            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-purple-600 rounded-full animate-spin"></div>
+            <div className="w-20 h-20 border-4 border-[#bbf7d0] rounded-full animate-spin"></div>
+            <div className="absolute top-0 left-0 w-20 h-20 border-4 border-transparent border-t-[#2E6A4B] rounded-full animate-spin"></div>
           </div>
           <p className="mt-6 text-gray-600 font-medium">Cargando productos...</p>
           <div className="mt-4 flex justify-center space-x-1">
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce"></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+            <div className="w-2 h-2 bg-[#2E6A4B] rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
           </div>
         </div>
       </div>
@@ -211,7 +211,7 @@ export default function AdminProductos() {
       {/* Hero Header */}
       <div className="relative overflow-hidden">
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#c82757] via-[#d4607a] to-[#e87eb2]"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2E6A4B] via-[#256f4a] to-[#16a34a]"></div>
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="absolute inset-0" style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -276,7 +276,7 @@ export default function AdminProductos() {
                 Nuevo Producto
               </Button>
               <Button 
-                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white hover:text-indigo-600 font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl transition-all duration-300 w-full sm:w-auto"
+                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white hover:text-[#2E6A4B] font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-xl transition-all duration-300 w-full sm:w-auto"
                 onClick={() => setShowInactive(!showInactive)}
               >
                 {showInactive ? <EyeOff className="w-4 h-4 sm:w-5 sm:h-5 mr-2" /> : <Eye className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />}
@@ -335,7 +335,7 @@ export default function AdminProductos() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs sm:text-sm font-bold text-blue-800">Precio Mayorista</label>
+                      <label className="text-xs sm:text-sm font-bold text-[#166534]">Precio Mayorista</label>
                       <Input
                         type="number"
                         value={editingProduct.wholesale_price}
@@ -343,7 +343,7 @@ export default function AdminProductos() {
                           ...editingProduct,
                           wholesale_price: parseFloat(e.target.value)
                         })}
-                        className="text-sm sm:text-base border-blue-300 focus:border-blue-500 focus:ring-blue-500"
+                        className="text-sm sm:text-base border-gray-300 focus:border-[#2E6A4B] focus:ring-[#2E6A4B]"
                       />
                     </div>
                     <div>
@@ -389,9 +389,9 @@ export default function AdminProductos() {
                         </Badge>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600">
-                        <div className="bg-blue-50 p-2 rounded-lg border border-blue-200">
-                          <span className="font-bold text-blue-800">Precio Mayorista:</span>
-                          <br /><span className="text-lg font-bold text-blue-900">${formatPrice(product.wholesale_price)}</span>
+                        <div className="bg-[#f0fdf4] p-2 rounded-lg border border-[#bbf7d0]">
+                          <span className="font-bold text-[#166534]">Precio Mayorista:</span>
+                          <br /><span className="text-lg font-bold text-[#166534]">${formatPrice(product.wholesale_price)}</span>
                         </div>
                         <div>
                           <span className="font-medium">Stock:</span>
@@ -407,7 +407,7 @@ export default function AdminProductos() {
                       <Button 
                         size="sm" 
                         onClick={() => router.push(`/admin/productos/${product.id}`)}
-                        className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:w-auto"
+                        className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:w-auto"
                       >
                         <Edit className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                         Editar
@@ -427,7 +427,7 @@ export default function AdminProductos() {
                       <Button 
                         size="sm" 
                         onClick={() => handleDelete(product)}
-                        className="bg-gradient-to-r from-[#c82757] to-[#e87eb2] hover:from-[#b0234d] hover:to-[#d16a9e] text-white font-semibold px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:w-auto"
+                        className="bg-gradient-to-r from-[#2E6A4B] to-[#16a34a] hover:from-[#166534] hover:to-[#15803d] text-white font-semibold px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl w-full sm:w-auto"
                       >
                         <Trash2 className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                         Eliminar
